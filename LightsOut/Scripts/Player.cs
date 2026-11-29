@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using MonoGame.Extended.Graphics;
+using MonoGame.Extended.Input;
 using MonoGameLibrary;
 
 namespace LightsOut.Scripts;
@@ -16,7 +17,7 @@ public class Player : Entity
     public Vector2 PlayerPosition { get { return entityPosition; } set { entityPosition = value; } }
 
     public Player() {
-        entitySpeed = 3;
+        entitySpeed = 10;
     }
 
     public override void LoadContent(ContentManager content)
@@ -139,14 +140,15 @@ public class Player : Entity
 
     private void CheckKeyboardInput()
     {
+        KeyboardStateExtended keyboardState = KeyboardExtended.GetState();
         float speed = entitySpeed;
 
         if (inputMovement.Length() > 0) prevMovement = inputMovement;
         inputMovement = new Vector2(
-            (Core.Input.Keyboard.IsKeyDown(Keys.A) || Core.Input.Keyboard.IsKeyDown(Keys.Left) ? -1 : 0) +
-            (Core.Input.Keyboard.IsKeyDown(Keys.D) || Core.Input.Keyboard.IsKeyDown(Keys.Right) ? 1 : 0),
-            (Core.Input.Keyboard.IsKeyDown(Keys.W) || Core.Input.Keyboard.IsKeyDown(Keys.Up) ? -1 : 0) +
-            (Core.Input.Keyboard.IsKeyDown(Keys.S) || Core.Input.Keyboard.IsKeyDown(Keys.Down) ? 1 : 0)
+            (keyboardState.IsKeyDown(Keys.A) || keyboardState.IsKeyDown(Keys.Left) ? -1 : 0) +
+            (keyboardState.IsKeyDown(Keys.D) || keyboardState.IsKeyDown(Keys.Right) ? 1 : 0),
+            (keyboardState.IsKeyDown(Keys.W) || keyboardState.IsKeyDown(Keys.Up) ? -1 : 0) +
+            (keyboardState.IsKeyDown(Keys.S) || keyboardState.IsKeyDown(Keys.Down) ? 1 : 0)
         );
 
         entityPosition += NormalizeSafe(inputMovement) * speed;

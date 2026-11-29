@@ -1,6 +1,7 @@
 using LightsOut.Scripts.Screens;
 using Microsoft.Xna.Framework;
 using MonoGame.Extended.Screens;
+using MonoGame.Extended.Input;
 using MonoGameLibrary;
 
 namespace LightsOut;
@@ -31,6 +32,7 @@ public class Game1 : Core
 
     protected override void Update(GameTime gameTime)
     {
+        KeyboardExtended.Update();
         base.Update(gameTime);
     }
 
