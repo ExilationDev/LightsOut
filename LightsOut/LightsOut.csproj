@@ -36,6 +36,9 @@
   <ItemGroup>
     <Folder Include="Scripts\Effects\" />
   </ItemGroup>
+  <ItemGroup>
+    <None Update="config\game.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
   <PropertyGroup>
     <MonoGameExtendedPipelineReferencePath>$(MSBuildThisFileDirectory)pipeline-references</MonoGameExtendedPipelineReferencePath>
   </PropertyGroup>

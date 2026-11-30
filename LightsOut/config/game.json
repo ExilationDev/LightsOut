@@ -1,0 +1,128 @@
+{
+  "window": {
+    "title": "Lights Out",
+    "width": 1920,
+    "height": 1080,
+    "fullScreen": false,
+    "borderless": true,
+    "allowUserResizing": true
+  },
+  "scene": {
+    "width": 192,
+    "height": 108,
+    "clearColor": "#000000"
+  },
+  "menu": {
+    "backgroundPath": "ui/starting_screen",
+    "backgroundFrameSeconds": 0.1,
+    "title": "LIGHTS OUT",
+    "titleScale": 2,
+    "titleY": 4,
+    "buttonWidth": 56,
+    "buttonHeight": 15,
+    "visualScale": 1.0,
+    "iconSlotWidth": 12,
+    "iconInset": 3,
+    "iconTextGap": 2,
+    "iconVerticalPadding": 2,
+    "labelVerticalNudge": 1,
+    "labelShadowOffset": 1,
+    "hoverSpeed": 5.0,
+    "hoverLetterDelay": 0.9,
+    "hoverAmplitude": 1.6,
+    "iconGlowOpacity": 0.4,
+    "textColor": "#FFFFFF",
+    "shadowColor": "#150808",
+    "iconGlowColor": "#FFFFFF",
+    "buttons": [
+      {
+        "label": "NEW GAME",
+        "x": 68,
+        "y": 24,
+        "iconPath": "ui/buttons_newgame",
+        "action": "play"
+      },
+      {
+        "label": "LOAD GAME",
+        "x": 68,
+        "y": 41,
+        "iconPath": "ui/buttons_loadgame",
+        "action": "play"
+      },
+      {
+        "label": "SETTINGS",
+        "x": 38,
+        "y": 62,
+        "iconPath": "ui/buttons_settings",
+        "action": "none"
+      },
+      {
+        "label": "QUIT",
+        "x": 98,
+        "y": 62,
+        "iconPath": "ui/buttons_exit",
+        "action": "quit"
+      }
+    ]
+  },
+  "gameplay": {
+    "viewWidth": 640,
+    "viewHeight": 360,
+    "cameraSmoothing": 10.0,
+    "clearColor": "#6495ED"
+  },
+  "player": {
+    "speed": 2.0,
+    "atlasPath": "sprites/data/jessiee",
+    "spriteSheetPath": "sprites/jessiee_spritesheet",
+    "startAnimation": "idle_back",
+    "startX": 0,
+    "startY": 0,
+    "initialFacingX": 0,
+    "initialFacingY": 1,
+    "animations": {
+      "idle_back": {
+        "framePrefix": "jessiee_idle_back_",
+        "frameCount": 7,
+        "isLooping": true,
+        "firstFrameSeconds": 0.4,
+        "frameSeconds": 0.2
+      },
+      "idle_side": {
+        "framePrefix": "jessiee_idle_side_",
+        "frameCount": 7,
+        "isLooping": true,
+        "firstFrameSeconds": 0.4,
+        "frameSeconds": 0.2
+      },
+      "idle_front": {
+        "framePrefix": "jessiee_idle_front_",
+        "frameCount": 7,
+        "isLooping": true,
+        "firstFrameSeconds": 0.4,
+        "frameSeconds": 0.2
+      },
+      "walk_back": {
+        "framePrefix": "jessiee_walk_back_",
+        "frameCount": 6,
+        "isLooping": true,
+        "firstFrameSeconds": 0.2,
+        "frameSeconds": 0.2
+      },
+      "walk_side": {
+        "framePrefix": "jessiee_walk_side_",
+        "frameCount": 6,
+        "isLooping": true,
+        "firstFrameSeconds": 0.2,
+        "frameSeconds": 0.2
+      },
+      "walk_front": {
+        "framePrefix": "jessiee_walk_front_",
+        "frameCount": 6,
+        "isLooping": true,
+        "firstFrameSeconds": 0.2,
+        "frameSeconds": 0.2
+      }
+    }
+  }
+}
