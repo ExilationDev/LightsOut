@@ -24,8 +24,8 @@ public class GameplayScreen : GameScreen
         worldGeneration = new WorldGeneration();
         base.Initialize();
 
-        BoxingViewportAdapter viewportAdapter = new BoxingViewportAdapter(Game.Window, GraphicsDevice, 480, 270);
-        // BoxingViewportAdapter viewportAdapter = new BoxingViewportAdapter(Game.Window, GraphicsDevice, 4000, 2000); // temporary
+        // BoxingViewportAdapter viewportAdapter = new BoxingViewportAdapter(Game.Window, GraphicsDevice, 480, 270);
+        BoxingViewportAdapter viewportAdapter = new BoxingViewportAdapter(Game.Window, GraphicsDevice, 8000, 4000); // temporary
         camera = new OrthographicCamera(viewportAdapter);
     }
 

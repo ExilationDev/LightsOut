@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using DelaunatorSharp;
 using Microsoft.Xna.Framework;
@@ -14,6 +15,8 @@ namespace LightsOut.Scripts.WorldGen;
 class DungeonGenerator
 {
     public List<DungeonObject> Rooms { get; private set; }
+    public List<DungeonObject> CandidateRooms { get; private set; }
+    public List<DungeonObject> Pathway { get; private set; }
 
     // The generator
     public DungeonGrid Generate(int width, int height, int seed, int roomCount = 25, int minRoomSize = 4, int maxRoomSize = 9)
@@ -25,7 +28,12 @@ class DungeonGenerator
 
         SeparateRooms(rooms, rng);
 
-        foreach (DungeonObject room in rooms)
+        Rooms = rooms;
+        CandidateRooms = new List<DungeonObject>();
+        Pathway = new List<DungeonObject>();
+        ListMainRooms();
+
+        foreach (DungeonObject room in CandidateRooms)
         {
             if (IsInsideGrid(room, width, height))
             {
@@ -33,7 +41,13 @@ class DungeonGenerator
             }
         }
 
-        Rooms = rooms;
+        foreach (DungeonObject room in Pathway)
+        {
+            if (IsInsideGrid(room, width, height))
+            {
+                CarvePathway(grid, room);
+            }
+        }
 
         return grid;
     }
@@ -74,6 +88,17 @@ class DungeonGenerator
             for (int x = room.GridX; x < room.GridRight; x++)
             {
                 grid.SetTile(x, y, DungeonTile.Room);
+            }
+        }
+    }
+
+    private void CarvePathway(DungeonGrid grid, DungeonObject pathway)
+    {
+        for (int y = pathway.GridY; y < pathway.GridBottom; y++)
+        {
+            for (int x = pathway.GridX; x < pathway.GridRight; x++)
+            {
+                grid.SetTile(x, y, DungeonTile.Path);
             }
         }
     }
@@ -140,11 +165,36 @@ class DungeonGenerator
         }
     }
 
+    private void ListMainRooms()
+    {
+        int widthMean = 0;
+        int heightMean = 0;
+        foreach (DungeonObject room in Rooms)
+        {
+            widthMean += room.Width;
+            heightMean += room.Height;
+        }
+        widthMean /= Rooms.Count;
+        heightMean /= Rooms.Count;
+
+        foreach (DungeonObject room in Rooms)
+        {
+            if (room.Width > widthMean * 1.25f && room.Height > heightMean * 1.25f) CandidateRooms.Add(room);
+            else Pathway.Add(room);
+        }
+    }
+
     // Delaunay Triangulation
     public void DrawTriangulate(SpriteBatch spriteBatch, float tileSize)
     {
-        if (Rooms.Count < 1) throw new Exception("Could not draw triangulation edges of the dungeon structure because there are no rooms. Did you forget to call DungeonGenerator.Generate() before drawing?");
-        IPoint[] points = Rooms
+        if (Rooms.Count < 1)
+            throw new Exception("""
+                Could not draw triangulation edges of the dungeon structure because there are no rooms.
+                Did you forget to call DungeonGenerator.Generate() before drawing?
+                Or did you forget to tweak room size and set necessary rooms?
+            """);
+
+        IPoint[] points = CandidateRooms
             .Select(p => (IPoint)new DelaunatorSharp.Point(p.CenterX, p.CenterY))
             .ToArray();
 
@@ -166,7 +216,7 @@ class DungeonGenerator
                 pixel,
                 start,
                 null,
-                Color.Blue,
+                Color.LimeGreen,
                 rotation,
                 new Vector2(0f, 0.5f),
                 new Vector2(length, 5),
@@ -174,5 +224,46 @@ class DungeonGenerator
                 0f
             );
         });
+    }
+
+    public void DrawTriangulateWithMST(SpriteBatch spriteBatch, float tileSize)
+    {
+        // TODO: Implement MST from a Delaunay Graph
+        if (Rooms.Count < 1)
+            throw new Exception("""
+                Could not draw triangulation edges of the dungeon structure because there are no rooms.
+                Did you forget to call DungeonGenerator.Generate() before drawing?
+                Or did you forget to tweak room size and set necessary rooms?
+            """);
+
+        IPoint[] points = CandidateRooms
+            .Select(p => (IPoint)new DelaunatorSharp.Point(p.CenterX, p.CenterY))
+            .ToArray();
+
+        Delaunator delaunator = new Delaunator(points);
+        List<(Vector2, Vector2)> mstLines = DelaunayMST.BuildMST(delaunator, tileSize);
+
+        Texture2D pixel = new Texture2D(Core.GraphicsDevice, 1, 1);
+        pixel.SetData([Color.White]);
+
+        List<Edge> edges = new List<Edge>();
+        foreach ((Vector2 start, Vector2 end) in mstLines)
+        {
+            Vector2 delta = end - start;
+            float length = delta.Length();
+            float rotation = (float)Math.Atan2(delta.Y, delta.X);
+
+            spriteBatch.Draw(
+                pixel,
+                start,
+                null,
+                Color.LimeGreen,
+                rotation,
+                new Vector2(0f, 0.5f),
+                new Vector2(length, 5),
+                SpriteEffects.None,
+                0f
+            );
+        }
     }
 }

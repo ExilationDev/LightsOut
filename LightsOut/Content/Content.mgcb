@@ -26,12 +26,6 @@
 /processorParam:Version=6.1.1.0
 /build:sprites/data/jessiee.json
 
-#begin sprites/data/prototype.tsx
-/importer:TilemapTilesetImporter
-/processor:TilemapTilesetProcessor
-/processorParam:Version=6.1.1.0
-/build:sprites/data/prototype.tsx
-
 #begin sprites/jessiee_atlas.xml
 /copy:sprites/jessiee_atlas.xml
 
@@ -61,7 +55,7 @@
 /processorParam:Version=3.8.5.1
 /build:sprites/prototype/dungeon_tileset.png;sprites/prototype/dungeon_tileset
 
-#begin sprites/prototype/dungeongen_tileset.png
+#begin sprites/prototype/dungeongen_tileset1.png
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -72,7 +66,7 @@
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
-/build:sprites/prototype/dungeongen_tileset.png;sprites/prototype/dungeongen_tileset
+/build:sprites/prototype/dungeongen_tileset1.png
 
 #begin sprites/prototype/player_idle_spritesheet.png
 /importer:TextureImporter
@@ -86,7 +80,4 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:sprites/prototype/player_idle_spritesheet.png
-
-#begin sprites/prototype/prototype_tileset.xml
-/copy:sprites/prototype/prototype_tileset.xml
 
