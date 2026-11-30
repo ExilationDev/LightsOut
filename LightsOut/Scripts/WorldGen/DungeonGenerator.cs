@@ -14,24 +14,35 @@ namespace LightsOut.Scripts.WorldGen;
 /// </summary>
 class DungeonGenerator
 {
+    public Delaunator Delaunator { get; private set; }
     public List<DungeonObject> Rooms { get; private set; }
     public List<DungeonObject> CandidateRooms { get; private set; }
     public List<DungeonObject> Pathway { get; private set; }
+    public Random MasterRng { get; private set; }
+
+    private List<(Vector2, Vector2)> mstLines;
+    private int tileSize;
 
     // The generator
-    public DungeonGrid Generate(int width, int height, int seed, int roomCount = 25, int minRoomSize = 4, int maxRoomSize = 9)
+    public DungeonGenerator(Random rng, int tileSize)
     {
-        var grid = new DungeonGrid(width, height);
-        var rng = new Random(seed);
+        MasterRng = rng;
+        this.tileSize = tileSize;
+    }
 
-        List<DungeonObject> rooms = SpawnClusteredRooms(width, height, roomCount, minRoomSize, maxRoomSize, rng);
+    public DungeonGrid Generate(int width, int height, int roomCount = 25, int minRoomSize = 4, int maxRoomSize = 9, double excessThreshold = 0.15)
+    {
+        DungeonGrid grid = new DungeonGrid(width, height);
 
-        SeparateRooms(rooms, rng);
+        List<DungeonObject> rooms = SpawnClusteredRooms(width, height, roomCount, minRoomSize, maxRoomSize, MasterRng);
+
+        SeparateRooms(rooms, MasterRng);
 
         Rooms = rooms;
         CandidateRooms = new List<DungeonObject>();
         Pathway = new List<DungeonObject>();
         ListMainRooms();
+        BuildTriangulate(excessThreshold);
 
         foreach (DungeonObject room in CandidateRooms)
         {
@@ -185,7 +196,17 @@ class DungeonGenerator
     }
 
     // Delaunay Triangulation
-    public void DrawTriangulate(SpriteBatch spriteBatch, float tileSize)
+    private void BuildTriangulate(double excessThreshold)
+    {
+        IPoint[] points = CandidateRooms
+            .Select(p => (IPoint)new DelaunatorSharp.Point(p.CenterX, p.CenterY))
+            .ToArray();
+
+        Delaunator = new Delaunator(points);
+        mstLines = DelaunayMST.BuildMST(Delaunator, tileSize, excessThreshold, MasterRng);
+    }
+
+    public void DrawTriangulate(SpriteBatch spriteBatch)
     {
         if (Rooms.Count < 1)
             throw new Exception("""
@@ -194,16 +215,10 @@ class DungeonGenerator
                 Or did you forget to tweak room size and set necessary rooms?
             """);
 
-        IPoint[] points = CandidateRooms
-            .Select(p => (IPoint)new DelaunatorSharp.Point(p.CenterX, p.CenterY))
-            .ToArray();
-
-        Delaunator delaunator = new Delaunator(points);
-
         Texture2D pixel = new Texture2D(Core.GraphicsDevice, 1, 1);
         pixel.SetData([Color.White]);
 
-        delaunator.ForEachTriangleEdge(e =>
+        Delaunator.ForEachTriangleEdge(e =>
         {
             Vector2 start = new Vector2((float)e.P.X * tileSize, (float)e.P.Y * tileSize);
             Vector2 end = new Vector2((float)e.Q.X * tileSize, (float)e.Q.Y * tileSize);
@@ -226,7 +241,7 @@ class DungeonGenerator
         });
     }
 
-    public void DrawTriangulateWithMST(SpriteBatch spriteBatch, float tileSize)
+    public void DrawTriangulateWithMST(SpriteBatch spriteBatch)
     {
         // TODO: Implement MST from a Delaunay Graph
         if (Rooms.Count < 1)
@@ -235,13 +250,6 @@ class DungeonGenerator
                 Did you forget to call DungeonGenerator.Generate() before drawing?
                 Or did you forget to tweak room size and set necessary rooms?
             """);
-
-        IPoint[] points = CandidateRooms
-            .Select(p => (IPoint)new DelaunatorSharp.Point(p.CenterX, p.CenterY))
-            .ToArray();
-
-        Delaunator delaunator = new Delaunator(points);
-        List<(Vector2, Vector2)> mstLines = DelaunayMST.BuildMST(delaunator, tileSize);
 
         Texture2D pixel = new Texture2D(Core.GraphicsDevice, 1, 1);
         pixel.SetData([Color.White]);

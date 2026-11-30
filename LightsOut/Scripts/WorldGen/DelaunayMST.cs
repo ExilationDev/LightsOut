@@ -70,7 +70,7 @@ public static class DelaunayMST
         return mst;
     }
 
-    public static List<(Vector2 Start, Vector2 End)> BuildMST(Delaunator delaunator, float tileSize)
+    public static List<(Vector2 Start, Vector2 End)> BuildMST(Delaunator delaunator, int tileSize, double excessThreshold, Random random)
     {
         Dictionary<IPoint, int> pointIndex = new Dictionary<IPoint, int>();
         for (int i = 0; i < delaunator.Points.Length; i++) pointIndex[delaunator.Points[i]] = i;
@@ -89,21 +89,27 @@ public static class DelaunayMST
         // Do the Kruskal's Algorithm
         edges.Sort();
         DisjointSet disjointSet = new DisjointSet(delaunator.Points.Length);
-        List<(Vector2 Start, Vector2 End)> mstLines = new List<(Vector2 Start, Vector2 End)>(delaunator.Points.Length);
+
+        List<Edge> finalEdges = new List<Edge>();
+        List<Edge> leftoverEdges = new List<Edge>();
 
         foreach (Edge edge in edges)
         {
-            if (disjointSet.Union(edge.U, edge.V))
-            {
-                IPoint p = delaunator.Points[edge.U];
-                IPoint q = delaunator.Points[edge.V];
+            if (disjointSet.Union(edge.U, edge.V)) finalEdges.Add(edge);
+            else leftoverEdges.Add(edge);
+        }
 
-                Vector2 start = new Vector2((float)p.X * tileSize, (float)p.Y * tileSize);
-                Vector2 end = new Vector2((float)q.X * tileSize, (float)q.Y * tileSize);
-                mstLines.Add((start, end));
+        foreach (Edge edge in leftoverEdges) if (random.NextDouble() < excessThreshold) finalEdges.Add(edge);
 
-                if (mstLines.Count == delaunator.Points.Length - 1) break;
-            }
+        List<(Vector2 Start, Vector2 End)> mstLines = new List<(Vector2 Start, Vector2 End)>(delaunator.Points.Length);
+        foreach (Edge edge in finalEdges)
+        {
+            IPoint p = delaunator.Points[edge.U];
+            IPoint q = delaunator.Points[edge.V];
+
+            Vector2 start = new Vector2((float)p.X * tileSize, (float)p.Y * tileSize);
+            Vector2 end = new Vector2((float)q.X * tileSize, (float)q.Y * tileSize);
+            mstLines.Add((start, end));
         }
         return mstLines;
     }

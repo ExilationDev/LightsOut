@@ -5,6 +5,7 @@ using Microsoft.Xna.Framework.Graphics;
 using MonoGame.Extended;
 using MonoGame.Extended.Graphics;
 using MonoGame.Extended.Tilemaps;
+using MonoGameLibrary;
 
 namespace LightsOut.Scripts.WorldGen;
 
@@ -13,21 +14,26 @@ class WorldGeneration
     DungeonGrid grid;
     DungeonGenerator generator;
     TilemapTileset tileSet;
+    Random masterRng;
 
-    public WorldGeneration() {}
+    int tileSize;
+
+    public WorldGeneration(int seed, int tileSize = 16) {
+        masterRng = new Random(seed);
+        this.tileSize = tileSize;
+    }
 
     public void LoadContent(ContentManager content)
     {
         tileSet = content.Load<TilemapTileset>("sprites/data/dungeongen_tileset1");
-        generator = new DungeonGenerator();
-        grid = generator.Generate(500, 500, 50, 100, 3, 40);
+        generator = new DungeonGenerator(masterRng, tileSize);
+        grid = generator.Generate(500, 500, 100, 3, 40, 0.15);
     }
 
     public void Update(GameTime gameTime) { }
 
     public void Draw(SpriteBatch spriteBatch, OrthographicCamera cam)
     {
-        const int tileSize = 16;
         RectangleF view = cam.BoundingRectangle;
 
         int left = (int)MathF.Max(0, MathF.Floor(view.Left / tileSize));
@@ -49,6 +55,6 @@ class WorldGeneration
             }
         }
 
-        generator.DrawTriangulateWithMST(spriteBatch, tileSize);
+        generator.DrawTriangulateWithMST(spriteBatch);
     }
 }

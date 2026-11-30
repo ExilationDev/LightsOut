@@ -21,7 +21,7 @@ public class GameplayScreen : GameScreen
     public override void Initialize()
     {
         player = new Player();
-        worldGeneration = new WorldGeneration();
+        worldGeneration = new WorldGeneration(50);
         base.Initialize();
 
         // BoxingViewportAdapter viewportAdapter = new BoxingViewportAdapter(Game.Window, GraphicsDevice, 480, 270);
