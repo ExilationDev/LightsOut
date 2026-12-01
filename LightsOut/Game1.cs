@@ -1,6 +1,7 @@
 using LightsOut.Scripts.Screens;
 using Microsoft.Xna.Framework;
 using MonoGame.Extended.Screens;
+using MonoGame.Extended.Input;
 using MonoGameLibrary;
 
 namespace LightsOut;
@@ -10,7 +11,8 @@ public class Game1 : Core
 
     private ScreenManager screenManager;
 
-    public Game1() : base("Lights Out", 1920, 1080, false) {
+    public Game1() : base("Lights Out", 1920, 1080, false)
+    {
         Window.AllowUserResizing = true;
 
         screenManager = new ScreenManager();
@@ -30,6 +32,7 @@ public class Game1 : Core
 
     protected override void Update(GameTime gameTime)
     {
+        KeyboardExtended.Update();
         base.Update(gameTime);
     }
 

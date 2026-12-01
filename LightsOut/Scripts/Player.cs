@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using MonoGame.Extended.Graphics;
+using MonoGame.Extended.Input;
 using MonoGameLibrary;
 
 namespace LightsOut.Scripts;
@@ -16,7 +17,7 @@ public class Player : Entity
     public Vector2 PlayerPosition { get => entityPosition; set => entityPosition = value; }
 
     public Player() {
-        entitySpeed = 2;
+        entitySpeed = 10;
     }
 
     public override void LoadContent(ContentManager content)
@@ -38,6 +39,29 @@ public class Player : Entity
     public override void Draw(SpriteBatch spriteBatch)
     {
         spriteBatch.Draw(animatedSprite, entityPosition, 0, Vector2.One);
+    }
+
+    private void UpdateAnimation()
+    {
+        bool isMoving = inputMovement.LengthSquared() > 0;
+        Vector2 dir = isMoving ? inputMovement : prevMovement;
+
+        animatedSprite.Effect = dir.X < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+
+        string action = isMoving ? "walk" : "idle";
+        string facing = dir.Y switch
+        {
+            > 0 => "back",
+            < 0 => "front",
+            _ => "side"
+        };
+
+        string nextAnimation = $"{action}_{facing}";
+        if (currentAnimation != nextAnimation)
+        {
+            currentAnimation = nextAnimation;
+            animatedSprite.SetAnimation(nextAnimation);
+        }
     }
 
     private void DefineAnimations(ContentManager content, SpriteSheet spriteSheet)
@@ -140,14 +164,15 @@ public class Player : Entity
 
     private void CheckKeyboardInput()
     {
+        KeyboardStateExtended keyboardState = KeyboardExtended.GetState();
         float speed = entitySpeed;
 
         if (inputMovement.LengthSquared() > 0) prevMovement = inputMovement;
         inputMovement = new Vector2(
-            (Core.Input.Keyboard.IsKeyDown(Keys.A) || Core.Input.Keyboard.IsKeyDown(Keys.Left) ? -1 : 0) +
-            (Core.Input.Keyboard.IsKeyDown(Keys.D) || Core.Input.Keyboard.IsKeyDown(Keys.Right) ? 1 : 0),
-            (Core.Input.Keyboard.IsKeyDown(Keys.W) || Core.Input.Keyboard.IsKeyDown(Keys.Up) ? -1 : 0) +
-            (Core.Input.Keyboard.IsKeyDown(Keys.S) || Core.Input.Keyboard.IsKeyDown(Keys.Down) ? 1 : 0)
+            (keyboardState.IsKeyDown(Keys.A) || keyboardState.IsKeyDown(Keys.Left) ? -1 : 0) +
+            (keyboardState.IsKeyDown(Keys.D) || keyboardState.IsKeyDown(Keys.Right) ? 1 : 0),
+            (keyboardState.IsKeyDown(Keys.W) || keyboardState.IsKeyDown(Keys.Up) ? -1 : 0) +
+            (keyboardState.IsKeyDown(Keys.S) || keyboardState.IsKeyDown(Keys.Down) ? 1 : 0)
         );
 
         entityPosition += NormalizeSafe(inputMovement) * speed;
