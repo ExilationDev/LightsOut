@@ -27,7 +27,7 @@ class WorldGeneration
     {
         tileSet = content.Load<TilemapTileset>("sprites/data/dungeongen_tileset1");
         generator = new DungeonGenerator(masterRng, tileSize);
-        grid = generator.Generate(500, 500, 100, 3, 40, 0.15);
+        grid = generator.Generate(750, 750, 100, 5, 40, 0.15);
     }
 
     public void Update(GameTime gameTime) { }

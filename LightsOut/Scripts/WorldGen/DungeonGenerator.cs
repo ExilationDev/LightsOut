@@ -36,7 +36,7 @@ class DungeonGenerator
 
         List<DungeonObject> rooms = SpawnClusteredRooms(width, height, roomCount, minRoomSize, maxRoomSize, MasterRng);
 
-        SeparateRooms(rooms, MasterRng);
+        SeparateRooms(rooms);
 
         Rooms = rooms;
         CandidateRooms = new List<DungeonObject>();
@@ -59,6 +59,23 @@ class DungeonGenerator
                 CarvePathway(grid, room);
             }
         }
+
+        // carve l-shaped pathways
+        Dictionary<IPoint, int> pointIndex = new Dictionary<IPoint, int>();
+        for (int i = 0; i < Delaunator.Points.Length; i++) pointIndex[Delaunator.Points[i]] = i;
+
+        List<Edge> edges = new List<Edge>();
+        foreach (IEdge edge in Delaunator.GetEdges())
+        {
+            int u = pointIndex[edge.P];
+            int v = pointIndex[edge.Q];
+
+            float dx = (float)(edge.Q.X - edge.P.X);
+            float dy = (float)(edge.Q.Y - edge.P.Y);
+            edges.Add(new Edge(u, v, dx * dx + dy * dy));
+        }
+
+        DungeonPathwayCarver.CarvePathways(grid, Delaunator, edges, MasterRng, 10);
 
         return grid;
     }
@@ -115,7 +132,7 @@ class DungeonGenerator
     }
 
     // Separation Steering
-    private void SeparateRooms(List<DungeonObject> rooms, Random rng, float buffer = 1f, float stepSpeed = 0.5f, int maxIterations = 500)
+    private void SeparateRooms(List<DungeonObject> rooms, float buffer = 1f, float stepSpeed = 0.5f, int maxIterations = 500)
     {
         for (int iter = 0; iter < maxIterations; iter++)
         {
@@ -143,7 +160,7 @@ class DungeonGenerator
 
                         if (away.LengthSquared() < 0.0001f)
                         {
-                            double jitterAngle = rng.NextDouble() * Math.PI * 2.0;
+                            double jitterAngle = MasterRng.NextDouble() * Math.PI * 2.0;
                             away = new Vector2(MathF.Cos((float)jitterAngle), MathF.Sin((float)jitterAngle));
                         }
                         else
@@ -176,6 +193,7 @@ class DungeonGenerator
         }
     }
 
+    // List all Candidate Rooms by mean size
     private void ListMainRooms()
     {
         int widthMean = 0;
@@ -254,7 +272,6 @@ class DungeonGenerator
         Texture2D pixel = new Texture2D(Core.GraphicsDevice, 1, 1);
         pixel.SetData([Color.White]);
 
-        List<Edge> edges = new List<Edge>();
         foreach ((Vector2 start, Vector2 end) in mstLines)
         {
             Vector2 delta = end - start;
