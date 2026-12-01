@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using LightsOut.Scripts.WorldGen;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;

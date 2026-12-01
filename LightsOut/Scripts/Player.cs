@@ -14,7 +14,7 @@ public class Player : Entity
     private Vector2 inputMovement;
     private Vector2 prevMovement;
 
-    public Vector2 PlayerPosition { get { return entityPosition; } set { entityPosition = value; } }
+    public Vector2 PlayerPosition { get => entityPosition; set => entityPosition = value; }
 
     public Player() {
         entitySpeed = 10;
@@ -138,12 +138,36 @@ public class Player : Entity
         animatedSprite = new AnimatedSprite(spriteSheet, "idle_back");
     }
 
+    private void UpdateAnimation()
+    {
+        bool isMoving = inputMovement.LengthSquared() > 0;
+        Vector2 dir = isMoving ? inputMovement : prevMovement;
+
+        animatedSprite.Effect = dir.X < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+
+        string action = isMoving ? "walk" : "idle";
+        string facing = dir.Y switch
+        {
+            > 0 => "back",
+            < 0 => "front",
+            _ => "side"
+        };
+
+        string nextAnimation = $"{action}_{facing}";
+        if (currentAnimation != nextAnimation)
+        {
+            currentAnimation = nextAnimation;
+            animatedSprite.SetAnimation(nextAnimation);
+            // animatedSprite.Controller.Speed = entitySpeed;
+        }
+    }
+
     private void CheckKeyboardInput()
     {
         KeyboardStateExtended keyboardState = KeyboardExtended.GetState();
         float speed = entitySpeed;
 
-        if (inputMovement.Length() > 0) prevMovement = inputMovement;
+        if (inputMovement.LengthSquared() > 0) prevMovement = inputMovement;
         inputMovement = new Vector2(
             (keyboardState.IsKeyDown(Keys.A) || keyboardState.IsKeyDown(Keys.Left) ? -1 : 0) +
             (keyboardState.IsKeyDown(Keys.D) || keyboardState.IsKeyDown(Keys.Right) ? 1 : 0),
