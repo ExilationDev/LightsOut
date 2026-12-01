@@ -70,7 +70,7 @@ public static class DelaunayMST
         return mst;
     }
 
-    public static List<(Vector2 Start, Vector2 End)> BuildMST(Delaunator delaunator, int tileSize, double excessThreshold, Random random)
+    public static (List<(Vector2 Start, Vector2 End)> mstLines, List<Edge> finalEdges) BuildMST(Delaunator delaunator, int tileSize, double excessThreshold, Random random)
     {
         Dictionary<IPoint, int> pointIndex = new Dictionary<IPoint, int>();
         for (int i = 0; i < delaunator.Points.Length; i++) pointIndex[delaunator.Points[i]] = i;
@@ -111,6 +111,6 @@ public static class DelaunayMST
             Vector2 end = new Vector2((float)q.X * tileSize, (float)q.Y * tileSize);
             mstLines.Add((start, end));
         }
-        return mstLines;
+        return (mstLines, finalEdges);
     }
 }

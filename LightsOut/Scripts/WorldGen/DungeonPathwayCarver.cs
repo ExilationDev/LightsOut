@@ -45,7 +45,7 @@ public static class DungeonPathwayCarver
         int maxX = Math.Max(x1, x2);
         int halfWidth = width / 2;
 
-        for (int x = minX - halfWidth; x <= maxX + halfWidth; x++)
+        for (int x = minX - halfWidth; x < maxX + halfWidth; x++)
         {
             for (int w = 0; w < width; w++)
             {
@@ -60,7 +60,7 @@ public static class DungeonPathwayCarver
         int maxY = Math.Max(y1, y2);
         int halfWidth = width / 2;
 
-        for (int y = minY - halfWidth; y <= maxY + halfWidth; y++)
+        for (int y = minY - halfWidth; y < maxY + halfWidth; y++)
         {
             for (int w = 0; w < width; w++)
             {

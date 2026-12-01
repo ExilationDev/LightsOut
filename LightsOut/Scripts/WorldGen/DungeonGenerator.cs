@@ -21,6 +21,7 @@ class DungeonGenerator
     public Random MasterRng { get; private set; }
 
     private List<(Vector2, Vector2)> mstLines;
+    private List<Edge> finalEdges;
     private int tileSize;
 
     // The generator
@@ -52,30 +53,16 @@ class DungeonGenerator
             }
         }
 
-        foreach (DungeonObject room in Pathway)
-        {
-            if (IsInsideGrid(room, width, height))
-            {
-                CarvePathway(grid, room);
-            }
-        }
+        //foreach (DungeonObject room in Pathway)
+        //{
+        //    if (IsInsideGrid(room, width, height))
+        //    {
+        //        CarvePathway(grid, room);
+        //    }
+        //}
 
         // carve l-shaped pathways
-        Dictionary<IPoint, int> pointIndex = new Dictionary<IPoint, int>();
-        for (int i = 0; i < Delaunator.Points.Length; i++) pointIndex[Delaunator.Points[i]] = i;
-
-        List<Edge> edges = new List<Edge>();
-        foreach (IEdge edge in Delaunator.GetEdges())
-        {
-            int u = pointIndex[edge.P];
-            int v = pointIndex[edge.Q];
-
-            float dx = (float)(edge.Q.X - edge.P.X);
-            float dy = (float)(edge.Q.Y - edge.P.Y);
-            edges.Add(new Edge(u, v, dx * dx + dy * dy));
-        }
-
-        DungeonPathwayCarver.CarvePathways(grid, Delaunator, edges, MasterRng, 10);
+        DungeonPathwayCarver.CarvePathways(grid, Delaunator, finalEdges, MasterRng, 10);
 
         return grid;
     }
@@ -221,7 +208,7 @@ class DungeonGenerator
             .ToArray();
 
         Delaunator = new Delaunator(points);
-        mstLines = DelaunayMST.BuildMST(Delaunator, tileSize, excessThreshold, MasterRng);
+        (mstLines, finalEdges) = DelaunayMST.BuildMST(Delaunator, tileSize, excessThreshold, MasterRng);
     }
 
     public void DrawTriangulate(SpriteBatch spriteBatch)
