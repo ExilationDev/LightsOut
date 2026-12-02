@@ -103,6 +103,8 @@ public sealed record MenuButtonConfig
     public required int Y { get; init; }
     public required string IconPath { get; init; }
     public required MenuAction Action { get; init; }
+    // [C#] Optional flag with default value for data-driven sign-plate button layout.
+    public bool TextOnIcon { get; init; } = false;
 }
 
 public enum MenuAction

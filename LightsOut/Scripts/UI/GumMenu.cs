@@ -165,7 +165,7 @@ public partial class GumMenu
     // [C#] Private state classes keep button data out of Game1.
     private sealed class GumButton
     {
-        public SpriteRuntime IconGlow;
+        public SpriteRuntime IconGlow;z
         public bool Hovered;
         public readonly List<GumLetter> Letters = new();
     }
