@@ -23,6 +23,34 @@ public static class DungeonPathwayCarver
         }
     }
 
+    public static void FilterCarveRooms(DungeonGrid grid, List<DungeonObject> noncandidateRooms, int minOverlaps = 2)
+    {
+        List<DungeonObject> includedRooms = new List<DungeonObject>();
+        foreach (DungeonObject room in noncandidateRooms)
+        {
+            if (OverlapsPathway(grid, room, minOverlaps))
+            {
+                includedRooms.Add(room);
+            }
+        }
+
+        foreach (DungeonObject room in includedRooms)
+        {
+            CarveRoom(grid, room, DungeonTile.Path);
+        }
+    }
+
+    public static void CarveRoom(DungeonGrid grid, DungeonObject room, DungeonTile tile)
+    {
+        for (int y = room.GridY; y < room.GridBottom; y++)
+        {
+            for (int x = room.GridX; x < room.GridRight; x++)
+            {
+                grid.SetTile(x, y, tile);
+            }
+        }
+    }
+
     private static void CarveLShapedCorridor(DungeonGrid grid, Vector2 start, Vector2 end, Random rng, int corridorWidth)
     {
         if (rng.Next(2) == 0)
@@ -49,7 +77,7 @@ public static class DungeonPathwayCarver
         {
             for (int w = 0; w < width; w++)
             {
-                grid.SetTile(x, y + w - halfWidth, DungeonTile.Path);
+                if (grid.GetTile(x, y + w - halfWidth) != DungeonTile.Room) grid.SetTile(x, y + w - halfWidth, DungeonTile.Path);
             }
         }
     }
@@ -64,8 +92,25 @@ public static class DungeonPathwayCarver
         {
             for (int w = 0; w < width; w++)
             {
-                grid.SetTile(x + w - halfWidth, y, DungeonTile.Path);
+                if (grid.GetTile(x + w - halfWidth, y) != DungeonTile.Room) grid.SetTile(x + w - halfWidth, y, DungeonTile.Path);
             }
         }
+    }
+
+    private static bool OverlapsPathway(DungeonGrid grid, DungeonObject room, int minOverlaps)
+    {
+        int overlaps = 0;
+        for (int y = room.GridY; y < room.GridBottom; y++)
+        {
+            for (int x = room.GridX; x < room.GridRight; x++)
+            {
+                if (grid.GetTile(x, y) == DungeonTile.Path)
+                {
+                    overlaps++;
+                    if (overlaps >= minOverlaps) return true;
+                }
+            }
+        }
+        return false;
     }
 }

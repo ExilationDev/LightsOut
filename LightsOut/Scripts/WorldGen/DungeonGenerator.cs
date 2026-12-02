@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 using DelaunatorSharp;
 using Microsoft.Xna.Framework;
@@ -17,7 +16,7 @@ class DungeonGenerator
     public Delaunator Delaunator { get; private set; }
     public List<DungeonObject> Rooms { get; private set; }
     public List<DungeonObject> CandidateRooms { get; private set; }
-    public List<DungeonObject> Pathway { get; private set; }
+    public List<DungeonObject> PathwayRooms { get; private set; }
     public Random MasterRng { get; private set; }
 
     private List<(Vector2, Vector2)> mstLines;
@@ -41,7 +40,7 @@ class DungeonGenerator
 
         Rooms = rooms;
         CandidateRooms = new List<DungeonObject>();
-        Pathway = new List<DungeonObject>();
+        PathwayRooms = new List<DungeonObject>();
         ListMainRooms();
         BuildTriangulate(excessThreshold);
 
@@ -49,20 +48,13 @@ class DungeonGenerator
         {
             if (IsInsideGrid(room, width, height))
             {
-                CarveRoom(grid, room);
+                DungeonPathwayCarver.CarveRoom(grid, room, DungeonTile.Room);
             }
         }
 
-        //foreach (DungeonObject room in Pathway)
-        //{
-        //    if (IsInsideGrid(room, width, height))
-        //    {
-        //        CarvePathway(grid, room);
-        //    }
-        //}
-
         // carve l-shaped pathways
-        DungeonPathwayCarver.CarvePathways(grid, Delaunator, finalEdges, MasterRng, 10);
+        DungeonPathwayCarver.CarvePathways(grid, Delaunator, finalEdges, MasterRng, 8);
+        DungeonPathwayCarver.FilterCarveRooms(grid, PathwayRooms, 5);
 
         return grid;
     }
@@ -94,28 +86,6 @@ class DungeonGenerator
                room.GridY >= 1 &&
                room.GridRight <= gridWidth - 1 &&
                room.GridBottom <= gridHeight - 1;
-    }
-
-    private void CarveRoom(DungeonGrid grid, DungeonObject room)
-    {
-        for (int y = room.GridY; y < room.GridBottom; y++)
-        {
-            for (int x = room.GridX; x < room.GridRight; x++)
-            {
-                grid.SetTile(x, y, DungeonTile.Room);
-            }
-        }
-    }
-
-    private void CarvePathway(DungeonGrid grid, DungeonObject pathway)
-    {
-        for (int y = pathway.GridY; y < pathway.GridBottom; y++)
-        {
-            for (int x = pathway.GridX; x < pathway.GridRight; x++)
-            {
-                grid.SetTile(x, y, DungeonTile.Path);
-            }
-        }
     }
 
     // Separation Steering
@@ -196,7 +166,7 @@ class DungeonGenerator
         foreach (DungeonObject room in Rooms)
         {
             if (room.Width > widthMean * 1.25f && room.Height > heightMean * 1.25f) CandidateRooms.Add(room);
-            else Pathway.Add(room);
+            else PathwayRooms.Add(room);
         }
     }
 

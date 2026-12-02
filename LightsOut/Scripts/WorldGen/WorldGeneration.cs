@@ -5,7 +5,6 @@ using Microsoft.Xna.Framework.Graphics;
 using MonoGame.Extended;
 using MonoGame.Extended.Graphics;
 using MonoGame.Extended.Tilemaps;
-using MonoGameLibrary;
 
 namespace LightsOut.Scripts.WorldGen;
 
@@ -16,6 +15,8 @@ class WorldGeneration
     TilemapTileset tileSet;
     Random masterRng;
 
+    DungeonObject mainRoom;
+
     int tileSize;
 
     public WorldGeneration(int seed, int tileSize = 16) {
@@ -23,11 +24,14 @@ class WorldGeneration
         this.tileSize = tileSize;
     }
 
+    public DungeonObject GetMainRoom() => mainRoom;
+
     public void LoadContent(ContentManager content)
     {
         tileSet = content.Load<TilemapTileset>("sprites/data/dungeongen_tileset1");
         generator = new DungeonGenerator(masterRng, tileSize);
-        grid = generator.Generate(750, 750, 100, 5, 40, 0.15);
+        grid = generator.Generate(300, 300, 100, 5, 20, 0.15);
+        mainRoom = generator.CandidateRooms[masterRng.Next(generator.CandidateRooms.Count)];
     }
 
     public void Update(GameTime gameTime) { }
@@ -46,7 +50,6 @@ class WorldGeneration
             for (int j = top; j <= bottom; j++)
             {
                 int localId = (int)grid.GetTile(i, j);
-                if (localId < 0) continue;
 
                 Texture2DRegion region = new Texture2DRegion(tileSet.Texture, tileSet.GetTileRegion(localId));
                 Vector2 worldPos = new Vector2(i * tileSize, j * tileSize);
@@ -55,6 +58,6 @@ class WorldGeneration
             }
         }
 
-        generator.DrawTriangulateWithMST(spriteBatch);
+        // generator.DrawTriangulateWithMST(spriteBatch);
     }
 }

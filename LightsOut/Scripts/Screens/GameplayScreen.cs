@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 using LightsOut.Scripts.WorldGen;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -21,11 +22,11 @@ public class GameplayScreen : GameScreen
     public override void Initialize()
     {
         player = new Player();
-        worldGeneration = new WorldGeneration(50);
+        worldGeneration = new WorldGeneration(0);
         base.Initialize();
 
-        // BoxingViewportAdapter viewportAdapter = new BoxingViewportAdapter(Game.Window, GraphicsDevice, 480, 270);
-        BoxingViewportAdapter viewportAdapter = new BoxingViewportAdapter(Game.Window, GraphicsDevice, 8000, 4000); // temporary
+        BoxingViewportAdapter viewportAdapter = new BoxingViewportAdapter(Game.Window, GraphicsDevice, 480, 270);
+        // BoxingViewportAdapter viewportAdapter = new BoxingViewportAdapter(Game.Window, GraphicsDevice, 8000, 4000); // temporary
         camera = new OrthographicCamera(viewportAdapter);
     }
 
@@ -33,6 +34,7 @@ public class GameplayScreen : GameScreen
     {
         player.LoadContent(Content);
         worldGeneration.LoadContent(Content);
+        player.PlayerPosition = new Vector2(worldGeneration.GetMainRoom().GridCenterX * 16, worldGeneration.GetMainRoom().GridCenterY * 16);
         base.LoadContent();
     }
 
