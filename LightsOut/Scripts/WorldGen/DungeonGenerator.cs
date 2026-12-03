@@ -61,8 +61,8 @@ class DungeonGenerator
 
     private List<DungeonObject> SpawnClusteredRooms(int gridWidth, int gridHeight, int count, int minSize, int maxSize, Random rng)
     {
-        var rooms = new List<DungeonObject>(count);
-        var gridCenter = new Vector2(gridWidth * 0.5f, gridHeight * 0.5f);
+        List<DungeonObject> rooms = new List<DungeonObject>(count);
+        Vector2 gridCenter = new Vector2(gridWidth * 0.5f, gridHeight * 0.5f);
         float spawnRadius = MathF.Min(gridWidth, gridHeight) * 0.15f;
 
         for (int i = 0; i < count; i++)

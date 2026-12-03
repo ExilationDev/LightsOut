@@ -17,7 +17,7 @@ public class Player : Entity
     public Vector2 PlayerPosition { get => entityPosition; set => entityPosition = value; }
 
     public Player() {
-        entitySpeed = 2;
+        entitySpeed = 1;
     }
 
     public override void LoadContent(ContentManager content)

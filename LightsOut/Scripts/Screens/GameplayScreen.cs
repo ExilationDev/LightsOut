@@ -7,14 +7,23 @@ using MonoGame.Extended;
 using MonoGame.Extended.Screens;
 using MonoGame.Extended.ViewportAdapters;
 using MonoGameLibrary;
+using RenderingLibrary;
 
 namespace LightsOut.Scripts.Screens;
 
 public class GameplayScreen : GameScreen
 {
+    private const int fixedWidth = 480;
+    private const int fixedHeight = 270;
+
     private Player player;
     private OrthographicCamera camera;
-    Vector2 lerpCamPos;
+
+    private BoxingViewportAdapter viewportAdapter;
+    private RenderTarget2D renderTarget;
+    private Vector2 cameraPos;
+    private Vector2 subpixelOffset;
+
     WorldGeneration worldGeneration;
 
     public GameplayScreen(Game game) : base(game) {}
@@ -23,19 +32,20 @@ public class GameplayScreen : GameScreen
     {
         player = new Player();
         worldGeneration = new WorldGeneration(0);
-        base.Initialize();
 
-        BoxingViewportAdapter viewportAdapter = new BoxingViewportAdapter(Game.Window, GraphicsDevice, 480, 270);
+        viewportAdapter = new BoxingViewportAdapter(Game.Window, GraphicsDevice, fixedWidth, fixedHeight);
         // BoxingViewportAdapter viewportAdapter = new BoxingViewportAdapter(Game.Window, GraphicsDevice, 8000, 4000); // temporary
-        camera = new OrthographicCamera(viewportAdapter);
+        camera = new OrthographicCamera(new FixedViewportAdapter(GraphicsDevice, fixedWidth + 2, fixedHeight + 2));
+        // camera.Origin = new Vector2((fixedWidth + 2f) / 2f, (fixedHeight + 2f) / 2f);
     }
 
     public override void LoadContent()
     {
         player.LoadContent(Content);
         worldGeneration.LoadContent(Content);
-        player.PlayerPosition = new Vector2(worldGeneration.GetMainRoom().GridCenterX * 16, worldGeneration.GetMainRoom().GridCenterY * 16);
-        base.LoadContent();
+        player.PlayerPosition = new Vector2(worldGeneration.GetMainRoom().CenterX * 16, worldGeneration.GetMainRoom().CenterY * 16);
+
+        renderTarget = new RenderTarget2D(GraphicsDevice, fixedWidth + 2, fixedHeight + 2);
     }
 
     public override void Update(GameTime gameTime)
@@ -43,29 +53,92 @@ public class GameplayScreen : GameScreen
         float dt = (float)gameTime.ElapsedGameTime.TotalSeconds; // delta time
         player.Update(gameTime);
 
-        float t = 1f - MathF.Exp(-10f * dt); // time
-        // camera.LookAt(player.PlayerPosition);
-        // camera.LookAt(Vector2.Lerp(camera.Center, player.PlayerPosition, t));
-        Vector2 targetTopLeft = player.PlayerPosition - new Vector2(
-            camera.BoundingRectangle.Width / 2f,
-            camera.BoundingRectangle.Height / 2f
-        );
-        lerpCamPos = Vector2.Lerp(lerpCamPos, targetTopLeft, t);
+        float t = 1f - MathF.Exp(-10f * dt); // amount w/ delta time
 
-        camera.Position = new Vector2(
-            MathF.Round(lerpCamPos.X),
-            MathF.Round(lerpCamPos.Y)
+        cameraPos = Vector2.Lerp(cameraPos, player.PlayerPosition, t);
+
+        Vector2 roundedPos = new Vector2(
+            MathF.Round(cameraPos.X),
+            MathF.Round(cameraPos.Y)
         );
+
+        subpixelOffset = cameraPos - roundedPos;
+
+        camera.LookAt(roundedPos);
+        Debug.WriteLine(camera.Position);
+        Debug.WriteLine(player.PlayerPosition);
     }
 
     public override void Draw(GameTime gameTime)
     {
+        GraphicsDevice.SetRenderTarget(renderTarget);
         GraphicsDevice.Clear(Color.CornflowerBlue);
+
         Core.SpriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: camera.GetViewMatrix());
         {
             worldGeneration.Draw(Core.SpriteBatch, camera);
+            // player.Draw(Core.SpriteBatch);
+        }
+        Core.SpriteBatch.End();
+
+        GraphicsDevice.SetRenderTarget(null);
+        viewportAdapter.Reset();
+        GraphicsDevice.Clear(Color.Black);
+
+        float scale = (float)GraphicsDevice.Viewport.Width / fixedWidth;
+
+        Vector2 drawPos = new Vector2(
+            -(1f + subpixelOffset.X * camera.Zoom) * scale,
+            -(1f + subpixelOffset.Y * camera.Zoom) * scale
+        );
+
+        Core.SpriteBatch.Begin(samplerState: SamplerState.PointClamp);
+        Core.SpriteBatch.Draw(
+            renderTarget,
+            drawPos,
+            null,
+            Color.White,
+            0f,
+            Vector2.Zero,
+            scale,
+            SpriteEffects.None,
+            0f
+        );
+        Core.SpriteBatch.End();
+
+        Matrix entityMatrix = GetSmoothEntityMatrix(scale);
+        Core.SpriteBatch.Begin(sortMode: SpriteSortMode.Deferred, samplerState: SamplerState.PointClamp, transformMatrix: entityMatrix);
+        {
             player.Draw(Core.SpriteBatch);
         }
         Core.SpriteBatch.End();
     }
+
+    private Matrix GetSmoothEntityMatrix(float scale)
+    {
+        return
+            Matrix.CreateTranslation(-cameraPos.X, -cameraPos.Y, 0f) *
+            Matrix.CreateScale(camera.Zoom * scale, camera.Zoom * scale, 1f) *
+            Matrix.CreateTranslation(
+                (fixedWidth * 0.5f) * scale,
+                (fixedHeight * 0.5f) * scale,
+                0f
+            );
+    }
+}
+
+public class FixedViewportAdapter : ViewportAdapter
+{
+    public override int VirtualWidth { get; }
+    public override int VirtualHeight { get; }
+    public override int ViewportWidth => VirtualWidth;
+    public override int ViewportHeight => VirtualHeight;
+
+    public FixedViewportAdapter(GraphicsDevice graphicsDevice, int width, int height) : base(graphicsDevice)
+    {
+        VirtualWidth = width;
+        VirtualHeight = height;
+    }
+
+    public override Matrix GetScaleMatrix() => Matrix.Identity;
 }

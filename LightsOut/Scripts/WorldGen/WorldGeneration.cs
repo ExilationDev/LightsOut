@@ -3,8 +3,8 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using MonoGame.Extended;
-using MonoGame.Extended.Graphics;
 using MonoGame.Extended.Tilemaps;
+using MonoGameLibrary;
 
 namespace LightsOut.Scripts.WorldGen;
 
@@ -51,10 +51,10 @@ class WorldGeneration
             {
                 int localId = (int)grid.GetTile(i, j);
 
-                Texture2DRegion region = new Texture2DRegion(tileSet.Texture, tileSet.GetTileRegion(localId));
+                Rectangle sourceRect = tileSet.GetTileRegion(localId);
                 Vector2 worldPos = new Vector2(i * tileSize, j * tileSize);
 
-                spriteBatch.Draw(region, worldPos, Color.White);
+                spriteBatch.Draw(tileSet.Texture, worldPos, sourceRect, Color.White);
             }
         }
 
