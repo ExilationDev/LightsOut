@@ -17,7 +17,7 @@ public class Player : Entity
     public Vector2 PlayerPosition { get => entityPosition; set => entityPosition = value; }
 
     public Player() {
-        entitySpeed = 10;
+        entitySpeed = 1;
     }
 
     public override void LoadContent(ContentManager content)
@@ -136,30 +136,6 @@ public class Player : Entity
         });
 
         animatedSprite = new AnimatedSprite(spriteSheet, "idle_back");
-    }
-
-    private void UpdateAnimation()
-    {
-        bool isMoving = inputMovement.LengthSquared() > 0;
-        Vector2 dir = isMoving ? inputMovement : prevMovement;
-
-        animatedSprite.Effect = dir.X < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-
-        string action = isMoving ? "walk" : "idle";
-        string facing = dir.Y switch
-        {
-            > 0 => "back",
-            < 0 => "front",
-            _ => "side"
-        };
-
-        string nextAnimation = $"{action}_{facing}";
-        if (currentAnimation != nextAnimation)
-        {
-            currentAnimation = nextAnimation;
-            animatedSprite.SetAnimation(nextAnimation);
-            // animatedSprite.Controller.Speed = entitySpeed;
-        }
     }
 
     private void CheckKeyboardInput()

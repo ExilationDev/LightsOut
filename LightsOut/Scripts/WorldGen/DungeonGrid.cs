@@ -2,9 +2,10 @@
 
 public enum DungeonTile
 {
-    Void = 0,
-    Room = 1,
-    Path = 2
+    None = -1,
+    Void = 3,
+    Room = 5,
+    Path = 10
 }
 
 public class DungeonGrid
@@ -18,6 +19,13 @@ public class DungeonGrid
         Width = width;
         Height = height;
         tiles = new DungeonTile[width, height];
+        for (int i = 0; i < width; i++)
+        {
+            for (int j = 0; j < height; j++)
+            {
+                SetTile(i, j, DungeonTile.Void);
+            }
+        }
     }
 
     public DungeonTile GetTile(int x, int y) => tiles[x, y];
