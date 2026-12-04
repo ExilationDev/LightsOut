@@ -40,17 +40,20 @@
       <Value xsi:type="xsd:float">34</Value>
     </Variable>
     <Variable Type="float" Name="HitArea3.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">11</Value>
+      <Value xsi:type="xsd:float">14</Value>
     </Variable>
     <Variable Type="string" Name="HitArea3.Parent" SetsValue="true">
       <Value xsi:type="xsd:string">QUITButton</Value>
     </Variable>
+    <Variable Type="float" Name="HitArea3.Rotation" SetsValue="true">
+      <Value xsi:type="xsd:float">5.779471</Value>
+    </Variable>
     <Variable Type="float" Name="HitArea3.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">15</Value>
+      <Value xsi:type="xsd:float">17</Value>
     </Variable>
     <Variable Type="Blend" Name="Icon.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="Icon.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">12</Value>
+      <Value xsi:type="xsd:float">19</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Icon.HeightUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
@@ -65,13 +68,19 @@
       <Value xsi:type="xsd:int">1</Value>
     </Variable>
     <Variable Type="int" Name="Icon.TextureHeight" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:int">13</Value>
+      <Value xsi:type="xsd:int">27</Value>
+    </Variable>
+    <Variable Type="int" Name="Icon.TextureLeft" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="int" Name="Icon.TextureTop" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="int" Name="Icon.TextureWidth" Category="Source" SetsValue="true">
       <Value xsi:type="xsd:int">26</Value>
     </Variable>
     <Variable Type="float" Name="Icon.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">20</Value>
+      <Value xsi:type="xsd:float">22</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Icon.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
@@ -79,9 +88,12 @@
     <Variable Type="float" Name="Icon.X" SetsValue="true">
       <Value xsi:type="xsd:float">2</Value>
     </Variable>
+    <Variable Type="float" Name="Icon.Y" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
     <Variable Type="Blend" Name="Icon1.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="Icon1.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">12</Value>
+      <Value xsi:type="xsd:float">17</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Icon1.HeightUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
@@ -96,7 +108,13 @@
       <Value xsi:type="xsd:int">1</Value>
     </Variable>
     <Variable Type="int" Name="Icon1.TextureHeight" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
+      <Value xsi:type="xsd:int">12</Value>
+    </Variable>
+    <Variable Type="int" Name="Icon1.TextureLeft" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="int" Name="Icon1.TextureTop" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="int" Name="Icon1.TextureWidth" Category="Source" SetsValue="true">
       <Value xsi:type="xsd:int">16</Value>
@@ -109,7 +127,7 @@
     </Variable>
     <Variable Type="Blend" Name="Icon2.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="Icon2.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">10</Value>
+      <Value xsi:type="xsd:float">13</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Icon2.HeightUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
@@ -121,20 +139,29 @@
       <Value xsi:type="xsd:string">EmbeddedTexture19.png</Value>
     </Variable>
     <Variable Type="float" Name="Icon2.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">8</Value>
+      <Value xsi:type="xsd:float">12</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Icon2.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
+    <Variable Type="float" Name="Icon2.X" SetsValue="true">
+      <Value xsi:type="xsd:float">10</Value>
+    </Variable>
+    <Variable Type="float" Name="Icon2.Y" SetsValue="true">
+      <Value xsi:type="xsd:float">-2</Value>
+    </Variable>
     <Variable Type="Blend" Name="Icon3.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="Icon3.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">11</Value>
+      <Value xsi:type="xsd:float">14</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Icon3.HeightUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="string" Name="Icon3.Parent" SetsValue="true">
       <Value xsi:type="xsd:string">QUITButton</Value>
+    </Variable>
+    <Variable Type="float" Name="Icon3.Rotation" SetsValue="true">
+      <Value xsi:type="xsd:float">5.779471</Value>
     </Variable>
     <Variable Type="string" Name="Icon3.SourceFile" Category="Source" SetsValue="true">
       <Value xsi:type="xsd:string">EmbeddedTexture23.png</Value>
@@ -143,7 +170,7 @@
       <Value xsi:type="xsd:int">1</Value>
     </Variable>
     <Variable Type="int" Name="Icon3.TextureHeight" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:int">19</Value>
+      <Value xsi:type="xsd:int">21</Value>
     </Variable>
     <Variable Type="int" Name="Icon3.TextureLeft" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
@@ -155,10 +182,16 @@
       <Value xsi:type="xsd:int">15</Value>
     </Variable>
     <Variable Type="float" Name="Icon3.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">15</Value>
+      <Value xsi:type="xsd:float">17</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Icon3.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="float" Name="Icon3.X" SetsValue="true">
+      <Value xsi:type="xsd:float">-1.1006998</Value>
+    </Variable>
+    <Variable Type="float" Name="Icon3.Y" SetsValue="true">
+      <Value xsi:type="xsd:float">1.0050831</Value>
     </Variable>
     <Variable Type="int" Name="IconGlow.Alpha" Category="Rendering" SetsValue="true">
       <Value xsi:type="xsd:int">102</Value>
@@ -171,7 +204,7 @@
       <Value xsi:type="xsd:int">102</Value>
     </Variable>
     <Variable Type="float" Name="IconGlow.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">11</Value>
+      <Value xsi:type="xsd:float">19</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="IconGlow.HeightUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
@@ -189,7 +222,7 @@
       <Value xsi:type="xsd:int">1</Value>
     </Variable>
     <Variable Type="int" Name="IconGlow.TextureHeight" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:int">13</Value>
+      <Value xsi:type="xsd:int">27</Value>
     </Variable>
     <Variable Type="int" Name="IconGlow.TextureWidth" Category="Source" SetsValue="true">
       <Value xsi:type="xsd:int">26</Value>
@@ -220,7 +253,7 @@
       <Value xsi:type="xsd:int">102</Value>
     </Variable>
     <Variable Type="float" Name="IconGlow1.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">11</Value>
+      <Value xsi:type="xsd:float">17</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="IconGlow1.HeightUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
@@ -238,19 +271,25 @@
       <Value xsi:type="xsd:int">1</Value>
     </Variable>
     <Variable Type="int" Name="IconGlow1.TextureHeight" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
+      <Value xsi:type="xsd:int">12</Value>
+    </Variable>
+    <Variable Type="int" Name="IconGlow1.TextureLeft" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="int" Name="IconGlow1.TextureTop" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="int" Name="IconGlow1.TextureWidth" Category="Source" SetsValue="true">
       <Value xsi:type="xsd:int">16</Value>
     </Variable>
     <Variable Type="float" Name="IconGlow1.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">18</Value>
+      <Value xsi:type="xsd:float">24</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="IconGlow1.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="IconGlow1.X" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">0</Value>
     </Variable>
     <Variable Type="int" Name="IconGlow2.Alpha" Category="Rendering" SetsValue="true">
       <Value xsi:type="xsd:int">102</Value>
@@ -263,7 +302,7 @@
       <Value xsi:type="xsd:int">102</Value>
     </Variable>
     <Variable Type="float" Name="IconGlow2.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">10</Value>
+      <Value xsi:type="xsd:float">13</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="IconGlow2.HeightUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
@@ -281,10 +320,16 @@
       <Value xsi:type="xsd:boolean">false</Value>
     </Variable>
     <Variable Type="float" Name="IconGlow2.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">8</Value>
+      <Value xsi:type="xsd:float">12</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="IconGlow2.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="float" Name="IconGlow2.X" SetsValue="true">
+      <Value xsi:type="xsd:float">10</Value>
+    </Variable>
+    <Variable Type="float" Name="IconGlow2.Y" SetsValue="true">
+      <Value xsi:type="xsd:float">-2</Value>
     </Variable>
     <Variable Type="int" Name="IconGlow3.Alpha" Category="Rendering" SetsValue="true">
       <Value xsi:type="xsd:int">102</Value>
@@ -297,7 +342,7 @@
       <Value xsi:type="xsd:int">102</Value>
     </Variable>
     <Variable Type="float" Name="IconGlow3.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">11</Value>
+      <Value xsi:type="xsd:float">14</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="IconGlow3.HeightUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
@@ -308,6 +353,9 @@
     <Variable Type="int" Name="IconGlow3.Red" Category="Rendering" SetsValue="true">
       <Value xsi:type="xsd:int">102</Value>
     </Variable>
+    <Variable Type="float" Name="IconGlow3.Rotation" SetsValue="true">
+      <Value xsi:type="xsd:float">5.779471</Value>
+    </Variable>
     <Variable Type="string" Name="IconGlow3.SourceFile" Category="Source" SetsValue="true">
       <Value xsi:type="xsd:string">EmbeddedTexture23.png</Value>
     </Variable>
@@ -315,23 +363,29 @@
       <Value xsi:type="xsd:int">1</Value>
     </Variable>
     <Variable Type="int" Name="IconGlow3.TextureHeight" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:int">11</Value>
+      <Value xsi:type="xsd:int">21</Value>
     </Variable>
     <Variable Type="int" Name="IconGlow3.TextureWidth" Category="Source" SetsValue="true">
       <Value xsi:type="xsd:int">15</Value>
     </Variable>
     <Variable Type="bool" Name="IconGlow3.Visible" Category="States and Visibility" SetsValue="true">
-      <Value xsi:type="xsd:boolean">false</Value>
+      <Value xsi:type="xsd:boolean">true</Value>
     </Variable>
     <Variable Type="float" Name="IconGlow3.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">15</Value>
+      <Value xsi:type="xsd:float">17</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="IconGlow3.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
+    <Variable Type="float" Name="IconGlow3.X" SetsValue="true">
+      <Value xsi:type="xsd:float">-1.1006998</Value>
+    </Variable>
+    <Variable Type="float" Name="IconGlow3.Y" SetsValue="true">
+      <Value xsi:type="xsd:float">1.0050831</Value>
+    </Variable>
     <Variable Type="Blend" Name="Letter0.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="Letter0.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">2.6</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter0.HeightUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
@@ -340,23 +394,23 @@
       <Value xsi:type="xsd:string">NEWGAMEButton</Value>
     </Variable>
     <Variable Type="string" Name="Letter0.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture9.png</Value>
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/N.png</Value>
     </Variable>
     <Variable Type="float" Name="Letter0.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
+      <Value xsi:type="xsd:float">2.2</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter0.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="Letter0.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">5</Value>
+      <Value xsi:type="xsd:float">8.4</Value>
     </Variable>
     <Variable Type="float" Name="Letter0.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">5</Value>
+      <Value xsi:type="xsd:float">2.1</Value>
     </Variable>
     <Variable Type="Blend" Name="Letter01.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="Letter01.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">2.6</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter01.HeightUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
@@ -365,20 +419,23 @@
       <Value xsi:type="xsd:string">LOADGAMEButton</Value>
     </Variable>
     <Variable Type="string" Name="Letter01.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture16.png</Value>
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/L.png</Value>
     </Variable>
     <Variable Type="float" Name="Letter01.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
+      <Value xsi:type="xsd:float">2.2</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter01.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
+    <Variable Type="float" Name="Letter01.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">3.9</Value>
+    </Variable>
     <Variable Type="float" Name="Letter01.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">3</Value>
+      <Value xsi:type="xsd:float">3.1</Value>
     </Variable>
     <Variable Type="Blend" Name="Letter02.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="Letter02.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">2.7</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter02.HeightUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
@@ -387,23 +444,23 @@
       <Value xsi:type="xsd:string">SETTINGSButton</Value>
     </Variable>
     <Variable Type="string" Name="Letter02.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture20.png</Value>
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/S.png</Value>
     </Variable>
     <Variable Type="float" Name="Letter02.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
+      <Value xsi:type="xsd:float">2.2</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter02.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="Letter02.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">10</Value>
+      <Value xsi:type="xsd:float">7.6</Value>
     </Variable>
     <Variable Type="float" Name="Letter02.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">3</Value>
+      <Value xsi:type="xsd:float">3.6</Value>
     </Variable>
     <Variable Type="Blend" Name="Letter03.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="Letter03.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">2.3593998</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter03.HeightUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
@@ -412,26 +469,26 @@
       <Value xsi:type="xsd:string">QUITButton</Value>
     </Variable>
     <Variable Type="float" Name="Letter03.Rotation" SetsValue="true">
-      <Value xsi:type="xsd:float">29.859015</Value>
+      <Value xsi:type="xsd:float">30</Value>
     </Variable>
     <Variable Type="string" Name="Letter03.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture24.png</Value>
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/Q.png</Value>
     </Variable>
     <Variable Type="float" Name="Letter03.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
+      <Value xsi:type="xsd:float">1.7023578</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter03.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="Letter03.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
+      <Value xsi:type="xsd:float">3.5</Value>
     </Variable>
     <Variable Type="float" Name="Letter03.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">5</Value>
+      <Value xsi:type="xsd:float">4.8660254</Value>
     </Variable>
     <Variable Type="Blend" Name="Letter1.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="Letter1.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">2.6</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter1.HeightUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
@@ -440,23 +497,23 @@
       <Value xsi:type="xsd:string">NEWGAMEButton</Value>
     </Variable>
     <Variable Type="string" Name="Letter1.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture10.png</Value>
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/E.png</Value>
     </Variable>
     <Variable Type="float" Name="Letter1.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
+      <Value xsi:type="xsd:float">2.2</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter1.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="Letter1.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">7</Value>
+      <Value xsi:type="xsd:float">11.9</Value>
     </Variable>
     <Variable Type="float" Name="Letter1.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">5</Value>
+      <Value xsi:type="xsd:float">2.1</Value>
     </Variable>
     <Variable Type="Blend" Name="Letter11.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="Letter11.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">2.6</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter11.HeightUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
@@ -465,23 +522,23 @@
       <Value xsi:type="xsd:string">LOADGAMEButton</Value>
     </Variable>
     <Variable Type="string" Name="Letter11.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture17.png</Value>
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/O.png</Value>
     </Variable>
     <Variable Type="float" Name="Letter11.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
+      <Value xsi:type="xsd:float">2.2</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter11.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="Letter11.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
+      <Value xsi:type="xsd:float">7.3999996</Value>
     </Variable>
     <Variable Type="float" Name="Letter11.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">3.1</Value>
     </Variable>
     <Variable Type="Blend" Name="Letter12.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="Letter12.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">2.7</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter12.HeightUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
@@ -490,23 +547,23 @@
       <Value xsi:type="xsd:string">SETTINGSButton</Value>
     </Variable>
     <Variable Type="string" Name="Letter12.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture10.png</Value>
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/E.png</Value>
     </Variable>
     <Variable Type="float" Name="Letter12.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
+      <Value xsi:type="xsd:float">2.2</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter12.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="Letter12.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">13</Value>
+      <Value xsi:type="xsd:float">10</Value>
     </Variable>
     <Variable Type="float" Name="Letter12.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">3</Value>
+      <Value xsi:type="xsd:float">3.6</Value>
     </Variable>
     <Variable Type="Blend" Name="Letter13.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="Letter13.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">2.3593998</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter13.HeightUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
@@ -515,26 +572,26 @@
       <Value xsi:type="xsd:string">QUITButton</Value>
     </Variable>
     <Variable Type="float" Name="Letter13.Rotation" SetsValue="true">
-      <Value xsi:type="xsd:float">47.642544</Value>
+      <Value xsi:type="xsd:float">30</Value>
     </Variable>
     <Variable Type="string" Name="Letter13.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture25.png</Value>
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/U.png</Value>
     </Variable>
     <Variable Type="float" Name="Letter13.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
+      <Value xsi:type="xsd:float">1.7023578</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter13.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="Letter13.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">5.5</Value>
     </Variable>
     <Variable Type="float" Name="Letter13.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">3.8660254</Value>
     </Variable>
     <Variable Type="Blend" Name="Letter2.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="Letter2.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">2.6</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter2.HeightUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
@@ -543,23 +600,23 @@
       <Value xsi:type="xsd:string">NEWGAMEButton</Value>
     </Variable>
     <Variable Type="string" Name="Letter2.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture11.png</Value>
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/W.png</Value>
     </Variable>
     <Variable Type="float" Name="Letter2.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
+      <Value xsi:type="xsd:float">2.2</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter2.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="Letter2.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">9</Value>
+      <Value xsi:type="xsd:float">15.4</Value>
     </Variable>
     <Variable Type="float" Name="Letter2.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">5</Value>
+      <Value xsi:type="xsd:float">2.1</Value>
     </Variable>
     <Variable Type="Blend" Name="Letter21.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="Letter21.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">2.6</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter21.HeightUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
@@ -568,23 +625,23 @@
       <Value xsi:type="xsd:string">LOADGAMEButton</Value>
     </Variable>
     <Variable Type="string" Name="Letter21.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture13.png</Value>
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/A.png</Value>
     </Variable>
     <Variable Type="float" Name="Letter21.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
+      <Value xsi:type="xsd:float">2.2</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter21.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="Letter21.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">10.9</Value>
     </Variable>
     <Variable Type="float" Name="Letter21.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">5</Value>
+      <Value xsi:type="xsd:float">3.1</Value>
     </Variable>
     <Variable Type="Blend" Name="Letter22.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="Letter22.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">2.7</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter22.HeightUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
@@ -593,23 +650,23 @@
       <Value xsi:type="xsd:string">SETTINGSButton</Value>
     </Variable>
     <Variable Type="string" Name="Letter22.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture21.png</Value>
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/T.png</Value>
     </Variable>
     <Variable Type="float" Name="Letter22.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
+      <Value xsi:type="xsd:float">2.2</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter22.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="Letter22.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">16</Value>
+      <Value xsi:type="xsd:float">12.4</Value>
     </Variable>
     <Variable Type="float" Name="Letter22.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">3</Value>
+      <Value xsi:type="xsd:float">3.6</Value>
     </Variable>
     <Variable Type="Blend" Name="Letter23.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="Letter23.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">3</Value>
+      <Value xsi:type="xsd:float">2.3593998</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter23.HeightUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
@@ -618,26 +675,26 @@
       <Value xsi:type="xsd:string">QUITButton</Value>
     </Variable>
     <Variable Type="float" Name="Letter23.Rotation" SetsValue="true">
-      <Value xsi:type="xsd:float">39.207203</Value>
+      <Value xsi:type="xsd:float">30</Value>
     </Variable>
     <Variable Type="string" Name="Letter23.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture22.png</Value>
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/I.png</Value>
     </Variable>
     <Variable Type="float" Name="Letter23.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
+      <Value xsi:type="xsd:float">1.7023578</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter23.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="Letter23.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">7</Value>
+      <Value xsi:type="xsd:float">7.500001</Value>
     </Variable>
     <Variable Type="float" Name="Letter23.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">3</Value>
+      <Value xsi:type="xsd:float">2.8660254</Value>
     </Variable>
     <Variable Type="Blend" Name="Letter3.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="Letter3.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">2.6</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter3.HeightUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
@@ -646,23 +703,23 @@
       <Value xsi:type="xsd:string">LOADGAMEButton</Value>
     </Variable>
     <Variable Type="string" Name="Letter3.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture18.png</Value>
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/D.png</Value>
     </Variable>
     <Variable Type="float" Name="Letter3.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
+      <Value xsi:type="xsd:float">2.2</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter3.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="Letter3.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">7</Value>
+      <Value xsi:type="xsd:float">14.4</Value>
     </Variable>
     <Variable Type="float" Name="Letter3.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">5</Value>
+      <Value xsi:type="xsd:float">3.1</Value>
     </Variable>
     <Variable Type="Blend" Name="Letter31.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="Letter31.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">2.7</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter31.HeightUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
@@ -671,23 +728,23 @@
       <Value xsi:type="xsd:string">SETTINGSButton</Value>
     </Variable>
     <Variable Type="string" Name="Letter31.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture21.png</Value>
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/T.png</Value>
     </Variable>
     <Variable Type="float" Name="Letter31.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
+      <Value xsi:type="xsd:float">2.2</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter31.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="Letter31.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">19</Value>
+      <Value xsi:type="xsd:float">14.8</Value>
     </Variable>
     <Variable Type="float" Name="Letter31.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">3</Value>
+      <Value xsi:type="xsd:float">3.6</Value>
     </Variable>
     <Variable Type="Blend" Name="Letter32.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="Letter32.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">3</Value>
+      <Value xsi:type="xsd:float">2.3593998</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter32.HeightUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
@@ -696,26 +753,26 @@
       <Value xsi:type="xsd:string">QUITButton</Value>
     </Variable>
     <Variable Type="float" Name="Letter32.Rotation" SetsValue="true">
-      <Value xsi:type="xsd:float">42.58049</Value>
+      <Value xsi:type="xsd:float">30</Value>
     </Variable>
     <Variable Type="string" Name="Letter32.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture21.png</Value>
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/T.png</Value>
     </Variable>
     <Variable Type="float" Name="Letter32.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
+      <Value xsi:type="xsd:float">1.7023578</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter32.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="Letter32.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">9</Value>
+      <Value xsi:type="xsd:float">9.5</Value>
     </Variable>
     <Variable Type="float" Name="Letter32.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
+      <Value xsi:type="xsd:float">1.8660254</Value>
     </Variable>
     <Variable Type="Blend" Name="Letter4.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="Letter4.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">2.6</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter4.HeightUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
@@ -724,23 +781,23 @@
       <Value xsi:type="xsd:string">NEWGAMEButton</Value>
     </Variable>
     <Variable Type="string" Name="Letter4.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture12.png</Value>
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/G.png</Value>
     </Variable>
     <Variable Type="float" Name="Letter4.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
+      <Value xsi:type="xsd:float">2.2</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter4.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="Letter4.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">13</Value>
+      <Value xsi:type="xsd:float">3.9</Value>
     </Variable>
     <Variable Type="float" Name="Letter4.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">5</Value>
+      <Value xsi:type="xsd:float">5.8</Value>
     </Variable>
     <Variable Type="Blend" Name="Letter41.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="Letter41.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">2.7</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter41.HeightUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
@@ -749,23 +806,23 @@
       <Value xsi:type="xsd:string">SETTINGSButton</Value>
     </Variable>
     <Variable Type="string" Name="Letter41.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture22.png</Value>
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/I.png</Value>
     </Variable>
     <Variable Type="float" Name="Letter41.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
+      <Value xsi:type="xsd:float">2.2</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter41.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="Letter41.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">22</Value>
+      <Value xsi:type="xsd:float">17.2</Value>
     </Variable>
     <Variable Type="float" Name="Letter41.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">3</Value>
+      <Value xsi:type="xsd:float">3.6</Value>
     </Variable>
     <Variable Type="Blend" Name="Letter5.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="Letter5.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">2.6</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter5.HeightUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
@@ -774,23 +831,23 @@
       <Value xsi:type="xsd:string">NEWGAMEButton</Value>
     </Variable>
     <Variable Type="string" Name="Letter5.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture13.png</Value>
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/A.png</Value>
     </Variable>
     <Variable Type="float" Name="Letter5.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
+      <Value xsi:type="xsd:float">2.2</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter5.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="Letter5.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">16</Value>
+      <Value xsi:type="xsd:float">7.3999996</Value>
     </Variable>
     <Variable Type="float" Name="Letter5.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">5</Value>
+      <Value xsi:type="xsd:float">5.8</Value>
     </Variable>
     <Variable Type="Blend" Name="Letter51.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="Letter51.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">2.6</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter51.HeightUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
@@ -799,23 +856,23 @@
       <Value xsi:type="xsd:string">LOADGAMEButton</Value>
     </Variable>
     <Variable Type="string" Name="Letter51.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture12.png</Value>
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/G.png</Value>
     </Variable>
     <Variable Type="float" Name="Letter51.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
+      <Value xsi:type="xsd:float">2.2</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter51.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="Letter51.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">11</Value>
+      <Value xsi:type="xsd:float">7.9</Value>
     </Variable>
     <Variable Type="float" Name="Letter51.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">6.8</Value>
     </Variable>
     <Variable Type="Blend" Name="Letter52.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="Letter52.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">2.7</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter52.HeightUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
@@ -824,23 +881,23 @@
       <Value xsi:type="xsd:string">SETTINGSButton</Value>
     </Variable>
     <Variable Type="string" Name="Letter52.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture9.png</Value>
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/N.png</Value>
     </Variable>
     <Variable Type="float" Name="Letter52.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
+      <Value xsi:type="xsd:float">2.2</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter52.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="Letter52.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">25</Value>
+      <Value xsi:type="xsd:float">19.6</Value>
     </Variable>
     <Variable Type="float" Name="Letter52.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">3</Value>
+      <Value xsi:type="xsd:float">3.6</Value>
     </Variable>
     <Variable Type="Blend" Name="Letter6.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="Letter6.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">2.6</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter6.HeightUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
@@ -849,23 +906,23 @@
       <Value xsi:type="xsd:string">NEWGAMEButton</Value>
     </Variable>
     <Variable Type="string" Name="Letter6.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture14.png</Value>
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/M.png</Value>
     </Variable>
     <Variable Type="float" Name="Letter6.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
+      <Value xsi:type="xsd:float">2.2</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter6.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="Letter6.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">18</Value>
+      <Value xsi:type="xsd:float">10.9</Value>
     </Variable>
     <Variable Type="float" Name="Letter6.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">5</Value>
+      <Value xsi:type="xsd:float">5.8</Value>
     </Variable>
     <Variable Type="Blend" Name="Letter61.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="Letter61.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">2.6</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter61.HeightUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
@@ -874,23 +931,23 @@
       <Value xsi:type="xsd:string">LOADGAMEButton</Value>
     </Variable>
     <Variable Type="string" Name="Letter61.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture13.png</Value>
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/A.png</Value>
     </Variable>
     <Variable Type="float" Name="Letter61.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
+      <Value xsi:type="xsd:float">2.2</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter61.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="Letter61.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">14</Value>
+      <Value xsi:type="xsd:float">11.4</Value>
     </Variable>
     <Variable Type="float" Name="Letter61.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">3</Value>
+      <Value xsi:type="xsd:float">6.8</Value>
     </Variable>
     <Variable Type="Blend" Name="Letter62.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="Letter62.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">2.7</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter62.HeightUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
@@ -899,23 +956,23 @@
       <Value xsi:type="xsd:string">SETTINGSButton</Value>
     </Variable>
     <Variable Type="string" Name="Letter62.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture12.png</Value>
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/G.png</Value>
     </Variable>
     <Variable Type="float" Name="Letter62.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
+      <Value xsi:type="xsd:float">2.2</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter62.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="Letter62.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">28</Value>
+      <Value xsi:type="xsd:float">22</Value>
     </Variable>
     <Variable Type="float" Name="Letter62.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">3</Value>
+      <Value xsi:type="xsd:float">3.6</Value>
     </Variable>
     <Variable Type="Blend" Name="Letter7.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="Letter7.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">2.6</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter7.HeightUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
@@ -924,23 +981,23 @@
       <Value xsi:type="xsd:string">NEWGAMEButton</Value>
     </Variable>
     <Variable Type="string" Name="Letter7.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture10.png</Value>
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/E.png</Value>
     </Variable>
     <Variable Type="float" Name="Letter7.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
+      <Value xsi:type="xsd:float">2.2</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter7.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="Letter7.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">20</Value>
+      <Value xsi:type="xsd:float">14.4</Value>
     </Variable>
     <Variable Type="float" Name="Letter7.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">5</Value>
+      <Value xsi:type="xsd:float">5.8</Value>
     </Variable>
     <Variable Type="Blend" Name="Letter71.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="Letter71.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">2.6</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter71.HeightUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
@@ -949,23 +1006,23 @@
       <Value xsi:type="xsd:string">LOADGAMEButton</Value>
     </Variable>
     <Variable Type="string" Name="Letter71.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture14.png</Value>
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/M.png</Value>
     </Variable>
     <Variable Type="float" Name="Letter71.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
+      <Value xsi:type="xsd:float">2.2</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter71.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="Letter71.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">16</Value>
+      <Value xsi:type="xsd:float">14.9</Value>
     </Variable>
     <Variable Type="float" Name="Letter71.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">3</Value>
+      <Value xsi:type="xsd:float">6.8</Value>
     </Variable>
     <Variable Type="Blend" Name="Letter72.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="Letter72.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">2.7</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter72.HeightUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
@@ -974,23 +1031,23 @@
       <Value xsi:type="xsd:string">SETTINGSButton</Value>
     </Variable>
     <Variable Type="string" Name="Letter72.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture20.png</Value>
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/S.png</Value>
     </Variable>
     <Variable Type="float" Name="Letter72.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
+      <Value xsi:type="xsd:float">2.2</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter72.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="Letter72.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">31</Value>
+      <Value xsi:type="xsd:float">24.4</Value>
     </Variable>
     <Variable Type="float" Name="Letter72.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">3</Value>
+      <Value xsi:type="xsd:float">3.6</Value>
     </Variable>
     <Variable Type="Blend" Name="Letter8.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="Letter8.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">2.6</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter8.HeightUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
@@ -999,949 +1056,19 @@
       <Value xsi:type="xsd:string">LOADGAMEButton</Value>
     </Variable>
     <Variable Type="string" Name="Letter8.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture10.png</Value>
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/E.png</Value>
     </Variable>
     <Variable Type="float" Name="Letter8.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
+      <Value xsi:type="xsd:float">2.2</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Letter8.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="Letter8.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">18</Value>
+      <Value xsi:type="xsd:float">18.4</Value>
     </Variable>
     <Variable Type="float" Name="Letter8.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="Blend" Name="LetterShadow0.Blend" Category="Rendering" SetsValue="true" />
-    <Variable Type="int" Name="LetterShadow0.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow0.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow0.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow0.HeightUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow0.Parent" SetsValue="true">
-      <Value xsi:type="xsd:string">NEWGAMEButton</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow0.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">15</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow0.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture9.png</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow0.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow0.WidthUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow0.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow0.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">5</Value>
-    </Variable>
-    <Variable Type="Blend" Name="LetterShadow01.Blend" Category="Rendering" SetsValue="true" />
-    <Variable Type="int" Name="LetterShadow01.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow01.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow01.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow01.HeightUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow01.Parent" SetsValue="true">
-      <Value xsi:type="xsd:string">LOADGAMEButton</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow01.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">15</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow01.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture16.png</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow01.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow01.WidthUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow01.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">1</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow01.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">3</Value>
-    </Variable>
-    <Variable Type="Blend" Name="LetterShadow02.Blend" Category="Rendering" SetsValue="true" />
-    <Variable Type="int" Name="LetterShadow02.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow02.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow02.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow02.HeightUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow02.Parent" SetsValue="true">
-      <Value xsi:type="xsd:string">SETTINGSButton</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow02.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">15</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow02.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture20.png</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow02.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow02.WidthUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow02.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">11</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow02.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="Blend" Name="LetterShadow03.Blend" Category="Rendering" SetsValue="true" />
-    <Variable Type="int" Name="LetterShadow03.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow03.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow03.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow03.HeightUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow03.Parent" SetsValue="true">
-      <Value xsi:type="xsd:string">QUITButton</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow03.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">15</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow03.Rotation" SetsValue="true">
-      <Value xsi:type="xsd:float">21.974506</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow03.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture24.png</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow03.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow03.WidthUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow03.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">1</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow03.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="Blend" Name="LetterShadow1.Blend" Category="Rendering" SetsValue="true" />
-    <Variable Type="int" Name="LetterShadow1.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow1.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow1.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow1.HeightUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow1.Parent" SetsValue="true">
-      <Value xsi:type="xsd:string">NEWGAMEButton</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow1.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">15</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow1.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture10.png</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow1.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow1.WidthUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow1.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">6</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow1.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">5</Value>
-    </Variable>
-    <Variable Type="Blend" Name="LetterShadow11.Blend" Category="Rendering" SetsValue="true" />
-    <Variable Type="int" Name="LetterShadow11.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow11.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow11.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow11.HeightUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow11.Parent" SetsValue="true">
-      <Value xsi:type="xsd:string">LOADGAMEButton</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow11.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">15</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow11.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture17.png</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow11.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow11.WidthUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow11.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">3</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow11.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="Blend" Name="LetterShadow12.Blend" Category="Rendering" SetsValue="true" />
-    <Variable Type="int" Name="LetterShadow12.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow12.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow12.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow12.HeightUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow12.Parent" SetsValue="true">
-      <Value xsi:type="xsd:string">SETTINGSButton</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow12.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">15</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow12.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture10.png</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow12.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow12.WidthUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow12.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">14</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow12.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="Blend" Name="LetterShadow13.Blend" Category="Rendering" SetsValue="true" />
-    <Variable Type="int" Name="LetterShadow13.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow13.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow13.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow13.HeightUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow13.Parent" SetsValue="true">
-      <Value xsi:type="xsd:string">QUITButton</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow13.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">15</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow13.Rotation" SetsValue="true">
-      <Value xsi:type="xsd:float">50.194427</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow13.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture25.png</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow13.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow13.WidthUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow13.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">5</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow13.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="Blend" Name="LetterShadow2.Blend" Category="Rendering" SetsValue="true" />
-    <Variable Type="int" Name="LetterShadow2.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow2.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow2.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow2.HeightUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow2.Parent" SetsValue="true">
-      <Value xsi:type="xsd:string">NEWGAMEButton</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow2.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">15</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow2.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture11.png</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow2.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow2.WidthUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow2.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">10</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow2.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">5</Value>
-    </Variable>
-    <Variable Type="Blend" Name="LetterShadow21.Blend" Category="Rendering" SetsValue="true" />
-    <Variable Type="int" Name="LetterShadow21.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow21.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow21.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow21.HeightUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow21.Parent" SetsValue="true">
-      <Value xsi:type="xsd:string">LOADGAMEButton</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow21.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">15</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow21.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture13.png</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow21.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow21.WidthUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow21.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">5</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow21.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">5</Value>
-    </Variable>
-    <Variable Type="Blend" Name="LetterShadow22.Blend" Category="Rendering" SetsValue="true" />
-    <Variable Type="int" Name="LetterShadow22.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow22.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow22.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow22.HeightUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow22.Parent" SetsValue="true">
-      <Value xsi:type="xsd:string">SETTINGSButton</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow22.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">15</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow22.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture21.png</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow22.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow22.WidthUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow22.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">17</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow22.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="Blend" Name="LetterShadow23.Blend" Category="Rendering" SetsValue="true" />
-    <Variable Type="int" Name="LetterShadow23.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow23.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow23.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">3</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow23.HeightUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow23.Parent" SetsValue="true">
-      <Value xsi:type="xsd:string">QUITButton</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow23.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">15</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow23.Rotation" SetsValue="true">
-      <Value xsi:type="xsd:float">39.559666</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow23.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture22.png</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow23.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">1</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow23.WidthUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow23.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">7</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow23.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">3</Value>
-    </Variable>
-    <Variable Type="Blend" Name="LetterShadow3.Blend" Category="Rendering" SetsValue="true" />
-    <Variable Type="int" Name="LetterShadow3.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow3.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow3.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow3.HeightUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow3.Parent" SetsValue="true">
-      <Value xsi:type="xsd:string">LOADGAMEButton</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow3.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">15</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow3.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture18.png</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow3.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow3.WidthUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow3.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">8</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow3.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">5</Value>
-    </Variable>
-    <Variable Type="Blend" Name="LetterShadow31.Blend" Category="Rendering" SetsValue="true" />
-    <Variable Type="int" Name="LetterShadow31.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow31.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow31.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow31.HeightUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow31.Parent" SetsValue="true">
-      <Value xsi:type="xsd:string">SETTINGSButton</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow31.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">15</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow31.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture21.png</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow31.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow31.WidthUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow31.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">20</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow31.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="Blend" Name="LetterShadow32.Blend" Category="Rendering" SetsValue="true" />
-    <Variable Type="int" Name="LetterShadow32.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow32.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow32.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">3</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow32.HeightUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow32.Parent" SetsValue="true">
-      <Value xsi:type="xsd:string">QUITButton</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow32.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">15</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow32.Rotation" SetsValue="true">
-      <Value xsi:type="xsd:float">45</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow32.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture21.png</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow32.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">1</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow32.WidthUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow32.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">9</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow32.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
-    </Variable>
-    <Variable Type="Blend" Name="LetterShadow4.Blend" Category="Rendering" SetsValue="true" />
-    <Variable Type="int" Name="LetterShadow4.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow4.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow4.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow4.HeightUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow4.Parent" SetsValue="true">
-      <Value xsi:type="xsd:string">NEWGAMEButton</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow4.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">15</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow4.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture12.png</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow4.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow4.WidthUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow4.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">13</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow4.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">5</Value>
-    </Variable>
-    <Variable Type="Blend" Name="LetterShadow41.Blend" Category="Rendering" SetsValue="true" />
-    <Variable Type="int" Name="LetterShadow41.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow41.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow41.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow41.HeightUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow41.Parent" SetsValue="true">
-      <Value xsi:type="xsd:string">SETTINGSButton</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow41.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">15</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow41.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture22.png</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow41.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow41.WidthUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow41.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">23</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow41.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="Blend" Name="LetterShadow5.Blend" Category="Rendering" SetsValue="true" />
-    <Variable Type="int" Name="LetterShadow5.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow5.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow5.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow5.HeightUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow5.Parent" SetsValue="true">
-      <Value xsi:type="xsd:string">NEWGAMEButton</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow5.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">15</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow5.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture13.png</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow5.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow5.WidthUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow5.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">16</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow5.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">5</Value>
-    </Variable>
-    <Variable Type="Blend" Name="LetterShadow51.Blend" Category="Rendering" SetsValue="true" />
-    <Variable Type="int" Name="LetterShadow51.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow51.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow51.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow51.HeightUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow51.Parent" SetsValue="true">
-      <Value xsi:type="xsd:string">LOADGAMEButton</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow51.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">15</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow51.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture12.png</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow51.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow51.WidthUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow51.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">12</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow51.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="Blend" Name="LetterShadow52.Blend" Category="Rendering" SetsValue="true" />
-    <Variable Type="int" Name="LetterShadow52.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow52.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow52.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow52.HeightUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow52.Parent" SetsValue="true">
-      <Value xsi:type="xsd:string">SETTINGSButton</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow52.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">15</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow52.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture9.png</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow52.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow52.WidthUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow52.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">26</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow52.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="Blend" Name="LetterShadow6.Blend" Category="Rendering" SetsValue="true" />
-    <Variable Type="int" Name="LetterShadow6.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow6.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow6.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow6.HeightUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow6.Parent" SetsValue="true">
-      <Value xsi:type="xsd:string">NEWGAMEButton</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow6.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">15</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow6.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture14.png</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow6.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow6.WidthUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow6.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">18</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow6.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">5</Value>
-    </Variable>
-    <Variable Type="Blend" Name="LetterShadow61.Blend" Category="Rendering" SetsValue="true" />
-    <Variable Type="int" Name="LetterShadow61.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow61.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow61.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow61.HeightUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow61.Parent" SetsValue="true">
-      <Value xsi:type="xsd:string">LOADGAMEButton</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow61.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">15</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow61.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture13.png</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow61.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow61.WidthUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow61.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">14</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow61.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">3</Value>
-    </Variable>
-    <Variable Type="Blend" Name="LetterShadow62.Blend" Category="Rendering" SetsValue="true" />
-    <Variable Type="int" Name="LetterShadow62.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow62.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow62.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow62.HeightUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow62.Parent" SetsValue="true">
-      <Value xsi:type="xsd:string">SETTINGSButton</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow62.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">15</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow62.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture12.png</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow62.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow62.WidthUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow62.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">29</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow62.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="Blend" Name="LetterShadow7.Blend" Category="Rendering" SetsValue="true" />
-    <Variable Type="int" Name="LetterShadow7.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow7.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow7.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow7.HeightUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow7.Parent" SetsValue="true">
-      <Value xsi:type="xsd:string">NEWGAMEButton</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow7.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">15</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow7.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture10.png</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow7.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow7.WidthUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow7.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">20</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow7.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">5</Value>
-    </Variable>
-    <Variable Type="Blend" Name="LetterShadow71.Blend" Category="Rendering" SetsValue="true" />
-    <Variable Type="int" Name="LetterShadow71.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow71.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow71.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow71.HeightUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow71.Parent" SetsValue="true">
-      <Value xsi:type="xsd:string">LOADGAMEButton</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow71.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">15</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow71.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture14.png</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow71.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow71.WidthUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow71.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">16</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow71.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">3</Value>
-    </Variable>
-    <Variable Type="Blend" Name="LetterShadow72.Blend" Category="Rendering" SetsValue="true" />
-    <Variable Type="int" Name="LetterShadow72.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow72.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow72.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow72.HeightUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow72.Parent" SetsValue="true">
-      <Value xsi:type="xsd:string">SETTINGSButton</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow72.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">15</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow72.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture20.png</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow72.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow72.WidthUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow72.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">32</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow72.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="Blend" Name="LetterShadow8.Blend" Category="Rendering" SetsValue="true" />
-    <Variable Type="int" Name="LetterShadow8.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow8.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow8.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow8.HeightUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow8.Parent" SetsValue="true">
-      <Value xsi:type="xsd:string">LOADGAMEButton</Value>
-    </Variable>
-    <Variable Type="int" Name="LetterShadow8.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">15</Value>
-    </Variable>
-    <Variable Type="string" Name="LetterShadow8.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture10.png</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow8.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="LetterShadow8.WidthUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow8.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">19</Value>
-    </Variable>
-    <Variable Type="float" Name="LetterShadow8.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">6.8</Value>
     </Variable>
     <Variable Type="float" Name="LOADGAMEButton.Height" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:float">11</Value>
@@ -1956,7 +1083,7 @@
       <Value xsi:type="xsd:float">85</Value>
     </Variable>
     <Variable Type="float" Name="LOADGAMEButton.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">43</Value>
+      <Value xsi:type="xsd:float">58</Value>
     </Variable>
     <Variable Type="float" Name="MainMenuScreen.Height" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:float">108</Value>
@@ -1989,7 +1116,7 @@
       <Value xsi:type="xsd:float">85</Value>
     </Variable>
     <Variable Type="float" Name="NEWGAMEButton.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">26</Value>
+      <Value xsi:type="xsd:float">30</Value>
     </Variable>
     <Variable Type="float" Name="QUITButton.Height" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:float">11</Value>
@@ -2001,10 +1128,10 @@
       <Value xsi:type="xsd:float">15</Value>
     </Variable>
     <Variable Type="float" Name="QUITButton.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">118</Value>
+      <Value xsi:type="xsd:float">110</Value>
     </Variable>
     <Variable Type="float" Name="QUITButton.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">64</Value>
+      <Value xsi:type="xsd:float">82</Value>
     </Variable>
     <Variable Type="float" Name="SETTINGSButton.Height" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:float">10</Value>
@@ -2016,10 +1143,43 @@
       <Value xsi:type="xsd:float">34</Value>
     </Variable>
     <Variable Type="float" Name="SETTINGSButton.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">47</Value>
+      <Value xsi:type="xsd:float">43</Value>
     </Variable>
     <Variable Type="float" Name="SETTINGSButton.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">64</Value>
+      <Value xsi:type="xsd:float">82</Value>
+    </Variable>
+    <Variable Type="float" Name="StartingScreenBackground.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">99.666695</Value>
+    </Variable>
+    <Variable Type="string" Name="StartingScreenBackground.Parent" Category="Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">MainMenuScreen</Value>
+    </Variable>
+    <Variable Type="string" Name="StartingScreenBackground.SourceFile" Category="Source" SetsValue="true">
+      <Value xsi:type="xsd:string">../Content/ui/starting_screen.png</Value>
+    </Variable>
+    <Variable Type="TextureAddress" Name="StartingScreenBackground.TextureAddress" Category="Source" SetsValue="true">
+      <Value xsi:type="xsd:int">1</Value>
+    </Variable>
+    <Variable Type="int" Name="StartingScreenBackground.TextureHeight" Category="Source" SetsValue="true">
+      <Value xsi:type="xsd:int">108</Value>
+    </Variable>
+    <Variable Type="int" Name="StartingScreenBackground.TextureLeft" Category="Source" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="int" Name="StartingScreenBackground.TextureTop" Category="Source" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="int" Name="StartingScreenBackground.TextureWidth" Category="Source" SetsValue="true">
+      <Value xsi:type="xsd:int">191</Value>
+    </Variable>
+    <Variable Type="float" Name="StartingScreenBackground.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">100.3618</Value>
+    </Variable>
+    <Variable Type="float" Name="StartingScreenBackground.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">3</Value>
+    </Variable>
+    <Variable Type="float" Name="StartingScreenBackground.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">1.3333336</Value>
     </Variable>
     <Variable Type="Blend" Name="TitleLetter0.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="TitleLetter0.Height" Category="Dimensions" SetsValue="true">
@@ -2032,19 +1192,19 @@
       <Value xsi:type="xsd:string">MainMenuScreen</Value>
     </Variable>
     <Variable Type="string" Name="TitleLetter0.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture0.png</Value>
+      <Value xsi:type="xsd:string">Fonts/PixelifyTitle/L.png</Value>
     </Variable>
     <Variable Type="float" Name="TitleLetter0.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">10</Value>
+      <Value xsi:type="xsd:float">10.5</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="TitleLetter0.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="TitleLetter0.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">37</Value>
+      <Value xsi:type="xsd:float">42</Value>
     </Variable>
     <Variable Type="float" Name="TitleLetter0.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">6</Value>
     </Variable>
     <Variable Type="Blend" Name="TitleLetter1.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="TitleLetter1.Height" Category="Dimensions" SetsValue="true">
@@ -2057,19 +1217,19 @@
       <Value xsi:type="xsd:string">MainMenuScreen</Value>
     </Variable>
     <Variable Type="string" Name="TitleLetter1.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture1.png</Value>
+      <Value xsi:type="xsd:string">Fonts/PixelifyTitle/I.png</Value>
     </Variable>
     <Variable Type="float" Name="TitleLetter1.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">10</Value>
+      <Value xsi:type="xsd:float">7</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="TitleLetter1.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="TitleLetter1.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">49</Value>
+      <Value xsi:type="xsd:float">54</Value>
     </Variable>
     <Variable Type="float" Name="TitleLetter1.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">6</Value>
     </Variable>
     <Variable Type="Blend" Name="TitleLetter2.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="TitleLetter2.Height" Category="Dimensions" SetsValue="true">
@@ -2082,19 +1242,19 @@
       <Value xsi:type="xsd:string">MainMenuScreen</Value>
     </Variable>
     <Variable Type="string" Name="TitleLetter2.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture2.png</Value>
+      <Value xsi:type="xsd:string">Fonts/PixelifyTitle/G.png</Value>
     </Variable>
     <Variable Type="float" Name="TitleLetter2.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">10</Value>
+      <Value xsi:type="xsd:float">10.5</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="TitleLetter2.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="TitleLetter2.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">61</Value>
+      <Value xsi:type="xsd:float">62.5</Value>
     </Variable>
     <Variable Type="float" Name="TitleLetter2.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">6</Value>
     </Variable>
     <Variable Type="Blend" Name="TitleLetter3.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="TitleLetter3.Height" Category="Dimensions" SetsValue="true">
@@ -2107,19 +1267,19 @@
       <Value xsi:type="xsd:string">MainMenuScreen</Value>
     </Variable>
     <Variable Type="string" Name="TitleLetter3.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture3.png</Value>
+      <Value xsi:type="xsd:string">Fonts/PixelifyTitle/H.png</Value>
     </Variable>
     <Variable Type="float" Name="TitleLetter3.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">10</Value>
+      <Value xsi:type="xsd:float">10.5</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="TitleLetter3.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="TitleLetter3.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">73</Value>
+      <Value xsi:type="xsd:float">74.5</Value>
     </Variable>
     <Variable Type="float" Name="TitleLetter3.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">6</Value>
     </Variable>
     <Variable Type="Blend" Name="TitleLetter4.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="TitleLetter4.Height" Category="Dimensions" SetsValue="true">
@@ -2132,19 +1292,19 @@
       <Value xsi:type="xsd:string">MainMenuScreen</Value>
     </Variable>
     <Variable Type="string" Name="TitleLetter4.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture4.png</Value>
+      <Value xsi:type="xsd:string">Fonts/PixelifyTitle/T.png</Value>
     </Variable>
     <Variable Type="float" Name="TitleLetter4.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">10</Value>
+      <Value xsi:type="xsd:float">10.5</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="TitleLetter4.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="TitleLetter4.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">85</Value>
+      <Value xsi:type="xsd:float">86.5</Value>
     </Variable>
     <Variable Type="float" Name="TitleLetter4.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">6</Value>
     </Variable>
     <Variable Type="Blend" Name="TitleLetter5.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="TitleLetter5.Height" Category="Dimensions" SetsValue="true">
@@ -2157,19 +1317,19 @@
       <Value xsi:type="xsd:string">MainMenuScreen</Value>
     </Variable>
     <Variable Type="string" Name="TitleLetter5.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture5.png</Value>
+      <Value xsi:type="xsd:string">Fonts/PixelifyTitle/S.png</Value>
     </Variable>
     <Variable Type="float" Name="TitleLetter5.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">10</Value>
+      <Value xsi:type="xsd:float">10.5</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="TitleLetter5.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="TitleLetter5.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">97</Value>
+      <Value xsi:type="xsd:float">98.5</Value>
     </Variable>
     <Variable Type="float" Name="TitleLetter5.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">6</Value>
     </Variable>
     <Variable Type="Blend" Name="TitleLetter7.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="TitleLetter7.Height" Category="Dimensions" SetsValue="true">
@@ -2182,19 +1342,19 @@
       <Value xsi:type="xsd:string">MainMenuScreen</Value>
     </Variable>
     <Variable Type="string" Name="TitleLetter7.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture6.png</Value>
+      <Value xsi:type="xsd:string">Fonts/PixelifyTitle/O.png</Value>
     </Variable>
     <Variable Type="float" Name="TitleLetter7.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">10</Value>
+      <Value xsi:type="xsd:float">10.5</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="TitleLetter7.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="TitleLetter7.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">121</Value>
+      <Value xsi:type="xsd:float">122.5</Value>
     </Variable>
     <Variable Type="float" Name="TitleLetter7.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">6</Value>
     </Variable>
     <Variable Type="Blend" Name="TitleLetter8.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="TitleLetter8.Height" Category="Dimensions" SetsValue="true">
@@ -2207,19 +1367,19 @@
       <Value xsi:type="xsd:string">MainMenuScreen</Value>
     </Variable>
     <Variable Type="string" Name="TitleLetter8.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture7.png</Value>
+      <Value xsi:type="xsd:string">Fonts/PixelifyTitle/U.png</Value>
     </Variable>
     <Variable Type="float" Name="TitleLetter8.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">10</Value>
+      <Value xsi:type="xsd:float">10.5</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="TitleLetter8.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="TitleLetter8.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">133</Value>
+      <Value xsi:type="xsd:float">134.5</Value>
     </Variable>
     <Variable Type="float" Name="TitleLetter8.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
+      <Value xsi:type="xsd:float">6</Value>
     </Variable>
     <Variable Type="Blend" Name="TitleLetter9.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="TitleLetter9.Height" Category="Dimensions" SetsValue="true">
@@ -2232,415 +1392,74 @@
       <Value xsi:type="xsd:string">MainMenuScreen</Value>
     </Variable>
     <Variable Type="string" Name="TitleLetter9.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture4.png</Value>
+      <Value xsi:type="xsd:string">Fonts/PixelifyTitle/T.png</Value>
     </Variable>
     <Variable Type="float" Name="TitleLetter9.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">10</Value>
+      <Value xsi:type="xsd:float">10.5</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="TitleLetter9.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="TitleLetter9.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">145</Value>
+      <Value xsi:type="xsd:float">146.5</Value>
     </Variable>
     <Variable Type="float" Name="TitleLetter9.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
-    </Variable>
-    <Variable Type="Blend" Name="TitleShadow0.Blend" Category="Rendering" SetsValue="true" />
-    <Variable Type="int" Name="TitleShadow0.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="int" Name="TitleShadow0.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="float" Name="TitleShadow0.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">14</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="TitleShadow0.HeightUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="string" Name="TitleShadow0.Parent" SetsValue="true">
-      <Value xsi:type="xsd:string">MainMenuScreen</Value>
-    </Variable>
-    <Variable Type="int" Name="TitleShadow0.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">15</Value>
-    </Variable>
-    <Variable Type="string" Name="TitleShadow0.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture0.png</Value>
-    </Variable>
-    <Variable Type="float" Name="TitleShadow0.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">10</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="TitleShadow0.WidthUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="float" Name="TitleShadow0.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">39</Value>
-    </Variable>
-    <Variable Type="float" Name="TitleShadow0.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">6</Value>
-    </Variable>
-    <Variable Type="Blend" Name="TitleShadow1.Blend" Category="Rendering" SetsValue="true" />
-    <Variable Type="int" Name="TitleShadow1.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="int" Name="TitleShadow1.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="float" Name="TitleShadow1.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">14</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="TitleShadow1.HeightUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="string" Name="TitleShadow1.Parent" SetsValue="true">
-      <Value xsi:type="xsd:string">MainMenuScreen</Value>
-    </Variable>
-    <Variable Type="int" Name="TitleShadow1.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">15</Value>
-    </Variable>
-    <Variable Type="string" Name="TitleShadow1.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture1.png</Value>
-    </Variable>
-    <Variable Type="float" Name="TitleShadow1.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">10</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="TitleShadow1.WidthUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="float" Name="TitleShadow1.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">51</Value>
-    </Variable>
-    <Variable Type="float" Name="TitleShadow1.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">6</Value>
-    </Variable>
-    <Variable Type="Blend" Name="TitleShadow2.Blend" Category="Rendering" SetsValue="true" />
-    <Variable Type="int" Name="TitleShadow2.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="int" Name="TitleShadow2.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="float" Name="TitleShadow2.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">14</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="TitleShadow2.HeightUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="string" Name="TitleShadow2.Parent" SetsValue="true">
-      <Value xsi:type="xsd:string">MainMenuScreen</Value>
-    </Variable>
-    <Variable Type="int" Name="TitleShadow2.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">15</Value>
-    </Variable>
-    <Variable Type="string" Name="TitleShadow2.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture2.png</Value>
-    </Variable>
-    <Variable Type="float" Name="TitleShadow2.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">10</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="TitleShadow2.WidthUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="float" Name="TitleShadow2.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">63</Value>
-    </Variable>
-    <Variable Type="float" Name="TitleShadow2.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">6</Value>
-    </Variable>
-    <Variable Type="Blend" Name="TitleShadow3.Blend" Category="Rendering" SetsValue="true" />
-    <Variable Type="int" Name="TitleShadow3.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="int" Name="TitleShadow3.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="float" Name="TitleShadow3.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">14</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="TitleShadow3.HeightUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="string" Name="TitleShadow3.Parent" SetsValue="true">
-      <Value xsi:type="xsd:string">MainMenuScreen</Value>
-    </Variable>
-    <Variable Type="int" Name="TitleShadow3.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">15</Value>
-    </Variable>
-    <Variable Type="string" Name="TitleShadow3.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture3.png</Value>
-    </Variable>
-    <Variable Type="float" Name="TitleShadow3.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">10</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="TitleShadow3.WidthUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="float" Name="TitleShadow3.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">75</Value>
-    </Variable>
-    <Variable Type="float" Name="TitleShadow3.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">6</Value>
-    </Variable>
-    <Variable Type="Blend" Name="TitleShadow4.Blend" Category="Rendering" SetsValue="true" />
-    <Variable Type="int" Name="TitleShadow4.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="int" Name="TitleShadow4.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="float" Name="TitleShadow4.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">14</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="TitleShadow4.HeightUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="string" Name="TitleShadow4.Parent" SetsValue="true">
-      <Value xsi:type="xsd:string">MainMenuScreen</Value>
-    </Variable>
-    <Variable Type="int" Name="TitleShadow4.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">15</Value>
-    </Variable>
-    <Variable Type="string" Name="TitleShadow4.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture4.png</Value>
-    </Variable>
-    <Variable Type="float" Name="TitleShadow4.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">10</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="TitleShadow4.WidthUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="float" Name="TitleShadow4.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">87</Value>
-    </Variable>
-    <Variable Type="float" Name="TitleShadow4.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">6</Value>
-    </Variable>
-    <Variable Type="Blend" Name="TitleShadow5.Blend" Category="Rendering" SetsValue="true" />
-    <Variable Type="int" Name="TitleShadow5.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="int" Name="TitleShadow5.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="float" Name="TitleShadow5.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">14</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="TitleShadow5.HeightUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="string" Name="TitleShadow5.Parent" SetsValue="true">
-      <Value xsi:type="xsd:string">MainMenuScreen</Value>
-    </Variable>
-    <Variable Type="int" Name="TitleShadow5.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">15</Value>
-    </Variable>
-    <Variable Type="string" Name="TitleShadow5.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture5.png</Value>
-    </Variable>
-    <Variable Type="float" Name="TitleShadow5.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">10</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="TitleShadow5.WidthUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="float" Name="TitleShadow5.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">99</Value>
-    </Variable>
-    <Variable Type="float" Name="TitleShadow5.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">6</Value>
-    </Variable>
-    <Variable Type="Blend" Name="TitleShadow7.Blend" Category="Rendering" SetsValue="true" />
-    <Variable Type="int" Name="TitleShadow7.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="int" Name="TitleShadow7.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="float" Name="TitleShadow7.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">14</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="TitleShadow7.HeightUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="string" Name="TitleShadow7.Parent" SetsValue="true">
-      <Value xsi:type="xsd:string">MainMenuScreen</Value>
-    </Variable>
-    <Variable Type="int" Name="TitleShadow7.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">15</Value>
-    </Variable>
-    <Variable Type="string" Name="TitleShadow7.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture6.png</Value>
-    </Variable>
-    <Variable Type="float" Name="TitleShadow7.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">10</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="TitleShadow7.WidthUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="float" Name="TitleShadow7.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">123</Value>
-    </Variable>
-    <Variable Type="float" Name="TitleShadow7.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">6</Value>
-    </Variable>
-    <Variable Type="Blend" Name="TitleShadow8.Blend" Category="Rendering" SetsValue="true" />
-    <Variable Type="int" Name="TitleShadow8.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="int" Name="TitleShadow8.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="float" Name="TitleShadow8.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">14</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="TitleShadow8.HeightUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="string" Name="TitleShadow8.Parent" SetsValue="true">
-      <Value xsi:type="xsd:string">MainMenuScreen</Value>
-    </Variable>
-    <Variable Type="int" Name="TitleShadow8.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">15</Value>
-    </Variable>
-    <Variable Type="string" Name="TitleShadow8.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture7.png</Value>
-    </Variable>
-    <Variable Type="float" Name="TitleShadow8.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">10</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="TitleShadow8.WidthUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="float" Name="TitleShadow8.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">135</Value>
-    </Variable>
-    <Variable Type="float" Name="TitleShadow8.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">6</Value>
-    </Variable>
-    <Variable Type="Blend" Name="TitleShadow9.Blend" Category="Rendering" SetsValue="true" />
-    <Variable Type="int" Name="TitleShadow9.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="int" Name="TitleShadow9.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">8</Value>
-    </Variable>
-    <Variable Type="float" Name="TitleShadow9.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">14</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="TitleShadow9.HeightUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="string" Name="TitleShadow9.Parent" SetsValue="true">
-      <Value xsi:type="xsd:string">MainMenuScreen</Value>
-    </Variable>
-    <Variable Type="int" Name="TitleShadow9.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">15</Value>
-    </Variable>
-    <Variable Type="string" Name="TitleShadow9.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture4.png</Value>
-    </Variable>
-    <Variable Type="float" Name="TitleShadow9.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">10</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="TitleShadow9.WidthUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="float" Name="TitleShadow9.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">147</Value>
-    </Variable>
-    <Variable Type="float" Name="TitleShadow9.Y" Category="Position" SetsValue="true">
       <Value xsi:type="xsd:float">6</Value>
     </Variable>
   </State>
   <Instance Name="MainMenuScreen" BaseType="Container" />
-  <Instance Name="TitleShadow0" BaseType="Sprite" />
+  <Instance Name="StartingScreenBackground" BaseType="Sprite" />
   <Instance Name="TitleLetter0" BaseType="Sprite" />
-  <Instance Name="TitleShadow1" BaseType="Sprite" />
   <Instance Name="TitleLetter1" BaseType="Sprite" />
-  <Instance Name="TitleShadow2" BaseType="Sprite" />
   <Instance Name="TitleLetter2" BaseType="Sprite" />
-  <Instance Name="TitleShadow3" BaseType="Sprite" />
   <Instance Name="TitleLetter3" BaseType="Sprite" />
-  <Instance Name="TitleShadow4" BaseType="Sprite" />
   <Instance Name="TitleLetter4" BaseType="Sprite" />
-  <Instance Name="TitleShadow5" BaseType="Sprite" />
   <Instance Name="TitleLetter5" BaseType="Sprite" />
-  <Instance Name="TitleShadow7" BaseType="Sprite" />
   <Instance Name="TitleLetter7" BaseType="Sprite" />
-  <Instance Name="TitleShadow8" BaseType="Sprite" />
   <Instance Name="TitleLetter8" BaseType="Sprite" />
-  <Instance Name="TitleShadow9" BaseType="Sprite" />
   <Instance Name="TitleLetter9" BaseType="Sprite" />
   <Instance Name="NEWGAMEButton" BaseType="Container" />
   <Instance Name="HitArea" BaseType="Container" />
   <Instance Name="Icon" BaseType="Sprite" />
   <Instance Name="IconGlow" BaseType="Sprite" />
-  <Instance Name="LetterShadow0" BaseType="Sprite" />
   <Instance Name="Letter0" BaseType="Sprite" />
-  <Instance Name="LetterShadow1" BaseType="Sprite" />
   <Instance Name="Letter1" BaseType="Sprite" />
-  <Instance Name="LetterShadow2" BaseType="Sprite" />
   <Instance Name="Letter2" BaseType="Sprite" />
-  <Instance Name="LetterShadow4" BaseType="Sprite" />
   <Instance Name="Letter4" BaseType="Sprite" />
-  <Instance Name="LetterShadow5" BaseType="Sprite" />
   <Instance Name="Letter5" BaseType="Sprite" />
-  <Instance Name="LetterShadow6" BaseType="Sprite" />
   <Instance Name="Letter6" BaseType="Sprite" />
-  <Instance Name="LetterShadow7" BaseType="Sprite" />
   <Instance Name="Letter7" BaseType="Sprite" />
   <Instance Name="LOADGAMEButton" BaseType="Container" />
   <Instance Name="HitArea1" BaseType="Container" />
   <Instance Name="Icon1" BaseType="Sprite" />
   <Instance Name="IconGlow1" BaseType="Sprite" />
-  <Instance Name="LetterShadow01" BaseType="Sprite" />
   <Instance Name="Letter01" BaseType="Sprite" />
-  <Instance Name="LetterShadow11" BaseType="Sprite" />
   <Instance Name="Letter11" BaseType="Sprite" />
-  <Instance Name="LetterShadow21" BaseType="Sprite" />
   <Instance Name="Letter21" BaseType="Sprite" />
-  <Instance Name="LetterShadow3" BaseType="Sprite" />
   <Instance Name="Letter3" BaseType="Sprite" />
-  <Instance Name="LetterShadow51" BaseType="Sprite" />
   <Instance Name="Letter51" BaseType="Sprite" />
-  <Instance Name="LetterShadow61" BaseType="Sprite" />
   <Instance Name="Letter61" BaseType="Sprite" />
-  <Instance Name="LetterShadow71" BaseType="Sprite" />
   <Instance Name="Letter71" BaseType="Sprite" />
-  <Instance Name="LetterShadow8" BaseType="Sprite" />
   <Instance Name="Letter8" BaseType="Sprite" />
   <Instance Name="SETTINGSButton" BaseType="Container" />
   <Instance Name="HitArea2" BaseType="Container" />
   <Instance Name="Icon2" BaseType="Sprite" />
   <Instance Name="IconGlow2" BaseType="Sprite" />
-  <Instance Name="LetterShadow02" BaseType="Sprite" />
   <Instance Name="Letter02" BaseType="Sprite" />
-  <Instance Name="LetterShadow12" BaseType="Sprite" />
   <Instance Name="Letter12" BaseType="Sprite" />
-  <Instance Name="LetterShadow22" BaseType="Sprite" />
   <Instance Name="Letter22" BaseType="Sprite" />
-  <Instance Name="LetterShadow31" BaseType="Sprite" />
   <Instance Name="Letter31" BaseType="Sprite" />
-  <Instance Name="LetterShadow41" BaseType="Sprite" />
   <Instance Name="Letter41" BaseType="Sprite" />
-  <Instance Name="LetterShadow52" BaseType="Sprite" />
   <Instance Name="Letter52" BaseType="Sprite" />
-  <Instance Name="LetterShadow62" BaseType="Sprite" />
   <Instance Name="Letter62" BaseType="Sprite" />
-  <Instance Name="LetterShadow72" BaseType="Sprite" />
   <Instance Name="Letter72" BaseType="Sprite" />
   <Instance Name="QUITButton" BaseType="Container" />
   <Instance Name="HitArea3" BaseType="Container" />
   <Instance Name="Icon3" BaseType="Sprite" />
   <Instance Name="IconGlow3" BaseType="Sprite" />
-  <Instance Name="LetterShadow03" BaseType="Sprite" />
   <Instance Name="Letter03" BaseType="Sprite" />
-  <Instance Name="LetterShadow13" BaseType="Sprite" />
   <Instance Name="Letter13" BaseType="Sprite" />
-  <Instance Name="LetterShadow23" BaseType="Sprite" />
   <Instance Name="Letter23" BaseType="Sprite" />
-  <Instance Name="LetterShadow32" BaseType="Sprite" />
   <Instance Name="Letter32" BaseType="Sprite" />
   <Behaviors />
 </ScreenSave>

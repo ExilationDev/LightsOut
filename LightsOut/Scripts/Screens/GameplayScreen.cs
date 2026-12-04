@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework;
+﻿using LightsOut.Scripts;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using MonoGame.Extended;
 using MonoGame.Extended.Screens;
@@ -7,30 +8,34 @@ using MonoGameLibrary;
 
 namespace LightsOut.Scripts.Screens;
 
-public class GameplayScreen : GameScreen
+// Runs the player and camera using values from game.json.
+public sealed class GameplayScreen : GameScreen
 {
     private readonly GameConfig config;
     private readonly Color clearColor;
     private Player player;
     private OrthographicCamera camera;
 
+    // ScreenManager supplies the game instance and this screen's settings.
     public GameplayScreen(Game game, GameConfig config) : base(game)
     {
         this.config = config;
         clearColor = GameConfig.ParseColor(config.Gameplay.ClearColor);
     }
 
+    // Creates the player and a viewport-sized camera.
+    // Reference: https://docs.monogameextended.net/features/screen-management/
     public override void Initialize()
     {
         player = new Player(config.Player);
         base.Initialize();
 
-        BoxingViewportAdapter viewportAdapter = new BoxingViewportAdapter(
+        var viewport = new BoxingViewportAdapter(
             Game.Window,
             GraphicsDevice,
             config.Gameplay.ViewWidth,
             config.Gameplay.ViewHeight);
-        camera = new OrthographicCamera(viewportAdapter);
+        camera = new OrthographicCamera(viewport);
     }
 
     public override void LoadContent()
@@ -39,24 +44,25 @@ public class GameplayScreen : GameScreen
         base.LoadContent();
     }
 
+    // Updates keyboard movement and follows the player.
     public override void Update(GameTime gameTime)
     {
-        if (Game.IsActive)
-        {
-            Game.IsMouseVisible = false;
-        }
+        if (Game.IsActive) Game.IsMouseVisible = false;
 
-        float dt = (float)gameTime.ElapsedGameTime.TotalSeconds;
+        float elapsed = (float)gameTime.ElapsedGameTime.TotalSeconds;
         player.Update(gameTime);
 
-        float t = MathHelper.Clamp(config.Gameplay.CameraSmoothing * dt, 0f, 1f);
-        camera.LookAt(Vector2.Lerp(camera.Center, player.PlayerPosition, t));
+        float smoothing = MathHelper.Clamp(config.Gameplay.CameraSmoothing * elapsed, 0f, 1f);
+        camera.LookAt(Vector2.Lerp(camera.Center, player.PlayerPosition, smoothing));
     }
 
+    // Draws gameplay with pixel-perfect filtering.
     public override void Draw(GameTime gameTime)
     {
         GraphicsDevice.Clear(clearColor);
-        Core.SpriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: camera.GetViewMatrix());
+        Core.SpriteBatch.Begin(
+            samplerState: SamplerState.PointClamp,
+            transformMatrix: camera.GetViewMatrix());
         player.Draw(Core.SpriteBatch);
         Core.SpriteBatch.End();
     }

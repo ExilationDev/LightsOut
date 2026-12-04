@@ -52,7 +52,11 @@
   <Guides />
   <ShowLocalizationInGum>true</ShowLocalizationInGum>
   <CurrentLanguageIndex>0</CurrentLanguageIndex>
+  <ScreenReference Name="LoadGame" />
   <ScreenReference Name="MainMenu" />
+  <ScreenReference Name="NewGame" />
+  <ScreenReference Name="Quit" />
+  <ScreenReference Name="Settings" />
   <StandardElementReference Name="Circle" />
   <StandardElementReference Name="Component" />
   <StandardElementReference Name="Container" />

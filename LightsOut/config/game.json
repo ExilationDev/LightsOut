@@ -10,7 +10,7 @@
   "scene": {
     "width": 192,
     "height": 108,
-    "clearColor": "#000000"
+    "clearColor": "#0B1830"
   },
   "menu": {
     "backgroundPath": "ui/starting_screen",
