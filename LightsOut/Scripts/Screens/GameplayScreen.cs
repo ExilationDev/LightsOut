@@ -5,6 +5,7 @@ using MonoGame.Extended;
 using MonoGame.Extended.Screens;
 using MonoGame.Extended.ViewportAdapters;
 using MonoGameLibrary;
+using LightsOut.Scripts.WorldGen;
 
 namespace LightsOut.Scripts.Screens;
 
@@ -15,6 +16,7 @@ public sealed class GameplayScreen : GameScreen
     private readonly Color clearColor;
     private Player player;
     private OrthographicCamera camera;
+    private WorldGeneration worldGeneration;
 
     // ScreenManager supplies the game instance and this screen's settings.
     public GameplayScreen(Game game, GameConfig config) : base(game)
@@ -28,6 +30,7 @@ public sealed class GameplayScreen : GameScreen
     public override void Initialize()
     {
         player = new Player(config.Player);
+        worldGeneration = new WorldGeneration(config.Gameplay.WorldSeed);
         base.Initialize();
 
         var viewport = new BoxingViewportAdapter(
@@ -40,8 +43,11 @@ public sealed class GameplayScreen : GameScreen
 
     public override void LoadContent()
     {
+        worldGeneration.LoadContent(Content);
         player.LoadContent(Content);
+        player.PlayerPosition = worldGeneration.GetMainRoomCenterInPixels();
         base.LoadContent();
+        camera.LookAt(player.PlayerPosition);
     }
 
     // Updates keyboard movement and follows the player.
@@ -50,6 +56,7 @@ public sealed class GameplayScreen : GameScreen
         if (Game.IsActive) Game.IsMouseVisible = false;
 
         float elapsed = (float)gameTime.ElapsedGameTime.TotalSeconds;
+        worldGeneration.Update(gameTime);
         player.Update(gameTime);
 
         float smoothing = MathHelper.Clamp(config.Gameplay.CameraSmoothing * elapsed, 0f, 1f);
@@ -63,6 +70,7 @@ public sealed class GameplayScreen : GameScreen
         Core.SpriteBatch.Begin(
             samplerState: SamplerState.PointClamp,
             transformMatrix: camera.GetViewMatrix());
+        worldGeneration.Draw(Core.SpriteBatch, camera);
         player.Draw(Core.SpriteBatch);
         Core.SpriteBatch.End();
     }

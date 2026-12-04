@@ -120,6 +120,7 @@ public sealed record GameplayConfig
     public required int ViewHeight { get; init; }
     public required float CameraSmoothing { get; init; }
     public required string ClearColor { get; init; }
+    public int WorldSeed { get; init; }
 }
 
 public sealed record PlayerConfig

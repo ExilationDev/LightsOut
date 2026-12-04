@@ -71,7 +71,8 @@
     "viewWidth": 640,
     "viewHeight": 360,
     "cameraSmoothing": 10.0,
-    "clearColor": "#6495ED"
+    "clearColor": "#6495ED",
+    "worldSeed": 0
   },
   "player": {
     "speed": 2.0,

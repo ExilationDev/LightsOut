@@ -25,6 +25,7 @@ class WorldGeneration
     }
 
     public DungeonObject GetMainRoom() => mainRoom;
+    public Vector2 GetMainRoomCenterInPixels() => new(mainRoom.CenterX * tileSize, mainRoom.CenterY * tileSize);
 
     public void LoadContent(ContentManager content)
     {
