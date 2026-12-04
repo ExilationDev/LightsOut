@@ -7,7 +7,6 @@ using MonoGame.Extended;
 using MonoGame.Extended.Screens;
 using MonoGame.Extended.ViewportAdapters;
 using MonoGameLibrary;
-using RenderingLibrary;
 
 namespace LightsOut.Scripts.Screens;
 
