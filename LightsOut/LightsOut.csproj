@@ -35,6 +35,7 @@
     <ProjectReference Include="..\MonoGameLibrary\MonoGameLibrary.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="NewFolder\" />
     <Folder Include="Scripts\Effects\" />
   </ItemGroup>
   <PropertyGroup>
