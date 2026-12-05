@@ -71,6 +71,7 @@ public class Core : Game
         Graphics.PreferredBackBufferWidth = width;
         Graphics.PreferredBackBufferHeight = height;
         Graphics.IsFullScreen = fullScreen;
+        Graphics.PreferHalfPixelOffset = true;
 
         // Apply the graphic presentation changes.
         Graphics.ApplyChanges();

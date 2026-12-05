@@ -1,4 +1,5 @@
 ﻿using LightsOut.Scripts;
+using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using MonoGame.Extended;
@@ -47,7 +48,7 @@ public sealed class GameplayScreen : GameScreen
         player.LoadContent(Content);
         player.PlayerPosition = worldGeneration.GetMainRoomCenterInPixels();
         base.LoadContent();
-        camera.LookAt(player.PlayerPosition);
+        camera.LookAt(SnapToHalfPixel(player.PlayerPosition));
     }
 
     // Updates keyboard movement and follows the player.
@@ -60,8 +61,14 @@ public sealed class GameplayScreen : GameScreen
         player.Update(gameTime);
 
         float smoothing = MathHelper.Clamp(config.Gameplay.CameraSmoothing * elapsed, 0f, 1f);
-        camera.LookAt(Vector2.Lerp(camera.Center, player.PlayerPosition, smoothing));
+        Vector2 smoothedCenter = Vector2.Lerp(camera.Center, player.PlayerPosition, smoothing);
+        camera.LookAt(SnapToHalfPixel(smoothedCenter));
     }
+
+    // Snap the camera and player draw positions to half-pixel increments.
+    private static Vector2 SnapToHalfPixel(Vector2 position) => new(
+        MathF.Round(position.X * 2f) * 0.5f,
+        MathF.Round(position.Y * 2f) * 0.5f);
 
     // Draws gameplay with pixel-perfect filtering.
     public override void Draw(GameTime gameTime)
@@ -71,7 +78,7 @@ public sealed class GameplayScreen : GameScreen
             samplerState: SamplerState.PointClamp,
             transformMatrix: camera.GetViewMatrix());
         worldGeneration.Draw(Core.SpriteBatch, camera);
-        player.Draw(Core.SpriteBatch);
+        player.Draw(Core.SpriteBatch, SnapToHalfPixel(player.PlayerPosition));
         Core.SpriteBatch.End();
     }
 }
