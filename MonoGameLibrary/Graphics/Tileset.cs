@@ -1,8 +1,5 @@
-using System;
+﻿namespace MonoGameLibrary.Graphics;
 
-namespace MonoGameLibrary.Graphics;
-
-[Obsolete]
 class Tileset
 {
     private readonly TextureRegion[] _tiles;

@@ -1,8 +1,5 @@
-﻿using System;
+﻿namespace MonoGameLibrary.Input;
 
-namespace MonoGameLibrary.Input;
-
-[Obsolete]
 public enum MouseButton
 {
     Left,

@@ -39,7 +39,6 @@ public class Core : Game
     /// <summary>
     /// Gets a reference to the input management system.
     /// </summary>
-    [Obsolete]
     public static InputManager Input { get; private set; }
 
     /// <summary>
@@ -72,8 +71,6 @@ public class Core : Game
         Graphics.PreferredBackBufferWidth = width;
         Graphics.PreferredBackBufferHeight = height;
         Graphics.IsFullScreen = fullScreen;
-
-        // Enable Half Pixel Offset
         Graphics.PreferHalfPixelOffset = true;
 
         // Apply the graphic presentation changes.
