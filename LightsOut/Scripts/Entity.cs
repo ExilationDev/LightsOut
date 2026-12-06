@@ -7,13 +7,8 @@ namespace LightsOut.Scripts;
 
 public abstract class Entity
 {
-    protected float entitySpeed;
+    protected float entitySpeed = 3;
     protected Vector2 entityPosition;
-
-    protected Entity(float speed)
-    {
-        entitySpeed = speed;
-    }
 
     protected SpriteSheet spriteSheet;
     protected AnimatedSprite animatedSprite;
