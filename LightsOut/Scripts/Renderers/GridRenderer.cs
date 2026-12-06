@@ -1,11 +1,7 @@
 ﻿using System;
-using Gum.Forms.Controls;
-using LightsOut.Scripts.WorldGen;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using MonoGame.Extended;
-using MonoGame.Extended.Graphics;
-using MonoGame.Extended.Tilemaps;
 
 namespace LightsOut.Scripts.Renderers;
 
@@ -29,15 +25,15 @@ public class GridRenderer
         int top = (int)MathF.Max(0, MathF.Floor(view.Top / tileSize));
         int bottom = (int)MathF.Min(tileSource.Height - 1, MathF.Floor(view.Bottom / tileSize));
 
-        for (int i = left; i <= right; i++)
+        for (int i = left; i <= right + 1; i++)
         {
-            for (int j = top; j <= bottom; j++)
+            for (int j = top; j <= bottom + 1; j++)
             {
                 int? localId = tileSource.GetLocalTileId(i, j);
                 if (!localId.HasValue) continue;
 
                 Rectangle sourceRect = tileSource.Tileset.GetTileRegion(localId.Value);
-                Vector2 worldPos = new Vector2(i * tileSize, j * tileSize);
+                Vector2 worldPos = new Vector2(i * tileSize, j * tileSize) + offset;
 
                 spriteBatch.Draw(tileSource.Tileset.Texture, worldPos, sourceRect, Color.White);
             }

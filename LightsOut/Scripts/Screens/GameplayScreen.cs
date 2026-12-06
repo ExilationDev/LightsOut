@@ -1,6 +1,6 @@
 using System;
 using System.Diagnostics;
-using Gum.Forms.Controls;
+using LightsOut.Scripts.DualGridSystem;
 using LightsOut.Scripts.Renderers;
 using LightsOut.Scripts.WorldGen;
 using Microsoft.Xna.Framework;
@@ -9,6 +9,7 @@ using MonoGame.Extended;
 using MonoGame.Extended.Screens;
 using MonoGame.Extended.ViewportAdapters;
 using MonoGameLibrary;
+
 
 namespace LightsOut.Scripts.Screens;
 
@@ -25,8 +26,11 @@ public class GameplayScreen : GameScreen
     private Vector2 cameraPos;
     private Vector2 subpixelOffset;
 
+    const int tileSize = 16;
     WorldGeneration worldGeneration;
     GridRenderer worldGenerationRenderer;
+    DualGridTilemap dualGridTilemap;
+    GridRenderer dualGridTilemapRenderer;
 
     public GameplayScreen(Game game) : base(game) {}
 
@@ -34,18 +38,19 @@ public class GameplayScreen : GameScreen
     {
         player = new Player();
         worldGeneration = new WorldGeneration(0);
-        worldGenerationRenderer = new GridRenderer(16, Vector2.Zero);
+        // worldGenerationRenderer = new GridRenderer(tileSize, Vector2.Zero);
+        dualGridTilemap = new DualGridTilemap(worldGeneration.grid, DungeonTile.Path, DungeonTile.Room);
+        dualGridTilemapRenderer = new GridRenderer(tileSize, new Vector2(-tileSize * 0.5f, -tileSize * 0.5f));
 
         viewportAdapter = new BoxingViewportAdapter(Game.Window, GraphicsDevice, fixedWidth, fixedHeight);
-        // BoxingViewportAdapter viewportAdapter = new BoxingViewportAdapter(Game.Window, GraphicsDevice, 8000, 4000); // temporary
         camera = new OrthographicCamera(new FixedViewportAdapter(GraphicsDevice, fixedWidth + 2, fixedHeight + 2));
-        // camera.Origin = new Vector2((fixedWidth + 2f) / 2f, (fixedHeight + 2f) / 2f);
     }
 
     public override void LoadContent()
     {
         player.LoadContent(Content);
         worldGeneration.LoadContent(Content);
+        dualGridTilemap.LoadContent(Content, "sprites/data/caverns_tileset");
         player.PlayerPosition = new Vector2(worldGeneration.GetMainRoom().CenterX * 16, worldGeneration.GetMainRoom().CenterY * 16);
 
         renderTarget = new RenderTarget2D(GraphicsDevice, fixedWidth + 2, fixedHeight + 2);
@@ -79,7 +84,8 @@ public class GameplayScreen : GameScreen
 
         Core.SpriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: camera.GetViewMatrix());
         {
-            worldGenerationRenderer.Draw(Core.SpriteBatch, worldGeneration, camera);
+            // worldGenerationRenderer.Draw(Core.SpriteBatch, worldGeneration, camera);
+            dualGridTilemapRenderer.Draw(Core.SpriteBatch, dualGridTilemap, camera);
             // worldGeneration.Draw(Core.SpriteBatch, camera);
             // player.Draw(Core.SpriteBatch);
         }

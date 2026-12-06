@@ -7,17 +7,17 @@ using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using MonoGame.Extended;
 using MonoGame.Extended.Tilemaps;
+using SharpCompress.Common.Arj.Headers;
 
 namespace LightsOut.Scripts.DualGridSystem;
 
-public class DualGridTilemap
+public class DualGridTilemap : ITileSource
 {
     public readonly int TILE_SIZE;
     public readonly int HALF_TILE_SIZE;
 
-    private static readonly (int, int)[] NEIGHBORS = [(0, 0), (1, 0), (0, 1), (1, 1)];
     private static readonly Dictionary<FourGridNeighbor, int> neighborsToAtlasCoord = new Dictionary<FourGridNeighbor, int> {
-        { FourGridNeighbor.AllCorners,                  6   },
+        { FourGridNeighbor.AllCorners,                  6  },
         { FourGridNeighbor.OuterBottomRightCorner,      13  },
         { FourGridNeighbor.OuterBottomLeftCorner,       0   },
         { FourGridNeighbor.OuterTopRightCorner,         8   },
@@ -32,30 +32,50 @@ public class DualGridTilemap
         { FourGridNeighbor.InnerTopLeftCorner,          7   },
         { FourGridNeighbor.BottomLeftTopRightCorners,   14  },
         { FourGridNeighbor.TopLeftBottomRightCorners,   4   },
-        { FourGridNeighbor.NoCorners,                   12  }
+        { FourGridNeighbor.NoCorners,                   12   }
     };
 
-    public DungeonGrid grid { get; set; }
-    public TilemapTileset tileSet { get; set; }
+    public readonly DungeonGrid grid;
+    private readonly Func<DungeonTile, bool> isFilled;
+    private readonly int?[,] cachedTileIds;
+    public int Width => grid.Width + 1;
+    public int Height => grid.Height + 1;
+    public TilemapTileset Tileset { get; set; }
 
-    public DualGridTilemap()
+    public DualGridTilemap(DungeonGrid dungeonGrid, params DungeonTile[] targetTypes)
     {
-
+        grid = dungeonGrid;
+        isFilled = tile => Array.IndexOf(targetTypes, tile) >= 0;
+        cachedTileIds = new int?[Width, Height];
     }
 
-    public void LoadContent(ContentManager content)
+    public void LoadContent(ContentManager content, string tilesetAssetName)
     {
-        throw new NotImplementedException();
+        Tileset = content.Load<TilemapTileset>(tilesetAssetName);
     }
 
-    public void Update(GameTime gameTime)
+    public void Update(GameTime gameTime) { }
+
+    public void Draw(SpriteBatch spriteBatch, OrthographicCamera cam) { }
+
+    public int? GetLocalTileId(int x, int y)
     {
-        throw new NotImplementedException();
+        return neighborsToAtlasCoord.GetValueOrDefault(GetNeighborPattern(x, y), 6);
     }
 
-    public void Draw(SpriteBatch spriteBatch, OrthographicCamera cam)
+    private FourGridNeighbor GetNeighborPattern(int x, int y)
     {
-        throw new NotImplementedException();
+        int tl = IsFilled(x,     y)     ? 1 : 0;
+        int tr = IsFilled(x + 1, y)     ? 1 : 0;
+        int bl = IsFilled(x,     y + 1) ? 1 : 0;
+        int br = IsFilled(x + 1, y + 1) ? 1 : 0;
+
+        return new FourGridNeighbor(tl, tr, bl, br);
+    }
+
+    private bool IsFilled(int x, int y)
+    {
+        return grid.IsInBounds(x, y) && isFilled(grid.GetTile(x, y));
     }
 }
 

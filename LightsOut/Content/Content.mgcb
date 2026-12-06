@@ -14,6 +14,18 @@
 
 #---------------------------------- Content ---------------------------------#
 
+#begin sprites/data/caverns_tileset.tsx
+/importer:TilemapTilesetImporter
+/processor:TilemapTilesetProcessor
+/processorParam:Version=6.1.1.0
+/build:sprites/data/caverns_tileset.tsx
+
+#begin sprites/data/dungeon_tileset.tsx
+/importer:TilemapTilesetImporter
+/processor:TilemapTilesetProcessor
+/processorParam:Version=6.1.1.0
+/build:sprites/data/dungeon_tileset.tsx;sprites/data/dungeon_tileset
+
 #begin sprites/data/dungeongen_tileset1.tsx
 /importer:TilemapTilesetImporter
 /processor:TilemapTilesetProcessor

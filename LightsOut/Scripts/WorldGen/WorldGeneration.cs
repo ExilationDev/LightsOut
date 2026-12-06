@@ -10,13 +10,12 @@ namespace LightsOut.Scripts.WorldGen;
 
 class WorldGeneration : ITileSource
 {
-    DungeonGrid grid;
+    public readonly DungeonGrid grid;
+
     DungeonGenerator generator;
     Random masterRng;
 
     DungeonObject? mainRoom;
-
-    int tileSize;
 
     public int Width => grid.Width;
     public int Height => grid.Height;
@@ -24,7 +23,10 @@ class WorldGeneration : ITileSource
 
     public WorldGeneration(int seed, int tileSize = 16) {
         masterRng = new Random(seed);
-        this.tileSize = tileSize;
+        generator = new DungeonGenerator(masterRng, tileSize);
+
+        grid = generator.Generate(300, 300, 100, 5, 20, 0.15);
+        mainRoom = generator.CandidateRooms[masterRng.Next(generator.CandidateRooms.Count)];
     }
 
     // if main room hasn't been set up yet, get the first listed candidate room instead
@@ -33,9 +35,6 @@ class WorldGeneration : ITileSource
     public void LoadContent(ContentManager content)
     {
         Tileset = content.Load<TilemapTileset>("sprites/data/dungeongen_tileset1");
-        generator = new DungeonGenerator(masterRng, tileSize);
-        grid = generator.Generate(300, 300, 100, 5, 20, 0.15);
-        mainRoom = generator.CandidateRooms[masterRng.Next(generator.CandidateRooms.Count)];
     }
 
     public void Update(GameTime gameTime) { }
