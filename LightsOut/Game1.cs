@@ -30,6 +30,7 @@ public class Game1 : Core
 
     protected override void Initialize()
     {
+
         base.Initialize();
     }
 
@@ -66,6 +67,6 @@ public class Game1 : Core
 
         gameplayStarted = true;
         menu.Hide();
-        screenManager.ShowScreen(new GameplayScreen(Instance, Config));
+        screenManager.ShowScreen(new GameplayScreen(this));
     }
 }
