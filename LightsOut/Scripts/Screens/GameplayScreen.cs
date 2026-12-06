@@ -1,5 +1,7 @@
 using System;
 using System.Diagnostics;
+using Gum.Forms.Controls;
+using LightsOut.Scripts.Renderers;
 using LightsOut.Scripts.WorldGen;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -24,6 +26,7 @@ public class GameplayScreen : GameScreen
     private Vector2 subpixelOffset;
 
     WorldGeneration worldGeneration;
+    GridRenderer worldGenerationRenderer;
 
     public GameplayScreen(Game game) : base(game) {}
 
@@ -31,6 +34,7 @@ public class GameplayScreen : GameScreen
     {
         player = new Player();
         worldGeneration = new WorldGeneration(0);
+        worldGenerationRenderer = new GridRenderer(16, Vector2.Zero);
 
         viewportAdapter = new BoxingViewportAdapter(Game.Window, GraphicsDevice, fixedWidth, fixedHeight);
         // BoxingViewportAdapter viewportAdapter = new BoxingViewportAdapter(Game.Window, GraphicsDevice, 8000, 4000); // temporary
@@ -75,7 +79,8 @@ public class GameplayScreen : GameScreen
 
         Core.SpriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: camera.GetViewMatrix());
         {
-            worldGeneration.Draw(Core.SpriteBatch, camera);
+            worldGenerationRenderer.Draw(Core.SpriteBatch, worldGeneration, camera);
+            // worldGeneration.Draw(Core.SpriteBatch, camera);
             // player.Draw(Core.SpriteBatch);
         }
         Core.SpriteBatch.End();

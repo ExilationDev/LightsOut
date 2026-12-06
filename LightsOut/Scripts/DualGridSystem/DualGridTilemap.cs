@@ -1,9 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Numerics;
-using System.Text;
-using System.Threading.Tasks;
+using LightsOut.Scripts.Renderers;
+using LightsOut.Scripts.WorldGen;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Content;
+using Microsoft.Xna.Framework.Graphics;
+using MonoGame.Extended;
+using MonoGame.Extended.Tilemaps;
 
 namespace LightsOut.Scripts.DualGridSystem;
 
@@ -32,17 +35,28 @@ public class DualGridTilemap
         { FourGridNeighbor.NoCorners,                   12  }
     };
 
+    public DungeonGrid grid { get; set; }
+    public TilemapTileset tileSet { get; set; }
+
     public DualGridTilemap()
     {
 
     }
-}
 
-public enum DungeonTileType
-{
-    Void = 0,
-    Path = 1,
-    Room = 2
+    public void LoadContent(ContentManager content)
+    {
+        throw new NotImplementedException();
+    }
+
+    public void Update(GameTime gameTime)
+    {
+        throw new NotImplementedException();
+    }
+
+    public void Draw(SpriteBatch spriteBatch, OrthographicCamera cam)
+    {
+        throw new NotImplementedException();
+    }
 }
 
 public readonly record struct FourGridNeighbor(int TopLeft, int TopRight, int BottomLeft, int BottomRight)
