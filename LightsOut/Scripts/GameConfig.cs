@@ -125,7 +125,7 @@ public sealed record GameplayConfig
 
 public sealed record PlayerConfig
 {
-    public required float SpeedPixelsPerSecond { get; init; }
+    public required float Speed { get; init; }
     public required string AtlasPath { get; init; }
     public required string SpriteSheetPath { get; init; }
     public required string StartAnimation { get; init; }
