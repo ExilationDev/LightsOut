@@ -1,0 +1,607 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScreenSave xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Name>NewGame</Name>
+  <State>
+    <Name>Default</Name>
+    <Variable Type="int" Name="DialogOverlay.FillAlpha" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="int" Name="DialogOverlay.FillBlue" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">48</Value>
+    </Variable>
+    <Variable Type="int" Name="DialogOverlay.FillGreen" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">24</Value>
+    </Variable>
+    <Variable Type="int" Name="DialogOverlay.FillRed" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">11</Value>
+    </Variable>
+    <Variable Type="float" Name="DialogOverlay.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">108</Value>
+    </Variable>
+    <Variable Type="string" Name="DialogOverlay.Parent" Category="Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">DialogRoot</Value>
+    </Variable>
+    <Variable Type="float" Name="DialogOverlay.StrokeWidth" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="bool" Name="DialogOverlay.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="float" Name="DialogOverlay.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">192</Value>
+    </Variable>
+    <Variable Type="float" Name="DialogOverlay.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="float" Name="DialogOverlay.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="float" Name="DialogRoot.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">108</Value>
+    </Variable>
+    <Variable Type="bool" Name="DialogRoot.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="float" Name="DialogRoot.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">192</Value>
+    </Variable>
+    <Variable Type="float" Name="DialogRoot.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="float" Name="DialogRoot.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameBack.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">12</Value>
+    </Variable>
+    <Variable Type="string" Name="NewGameBack.Parent" Category="Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">NewGameDialog</Value>
+    </Variable>
+    <Variable Type="bool" Name="NewGameBack.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameBack.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">52</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameBack.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">76</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameBack.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">32</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameBackNormal.Alpha2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameBackNormal.Blue2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">143</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameBackNormal.FillAlpha" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameBackNormal.FillBlue" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">61</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameBackNormal.FillGreen" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">39</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameBackNormal.FillRed" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">49</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameBackNormal.Green2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">108</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameBackNormal.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">12</Value>
+    </Variable>
+    <Variable Type="string" Name="NewGameBackNormal.Parent" Category="Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">NewGameBack</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameBackNormal.Red2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">123</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameBackNormal.StrokeWidth" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="bool" Name="NewGameBackNormal.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameBackNormal.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">52</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameBackNormal.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameBackNormal.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameBackSelected.Alpha2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameBackSelected.Blue2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">239</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameBackSelected.FillAlpha" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameBackSelected.FillBlue" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">105</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameBackSelected.FillGreen" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">71</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameBackSelected.FillRed" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">88</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameBackSelected.Green2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">210</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameBackSelected.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">12</Value>
+    </Variable>
+    <Variable Type="string" Name="NewGameBackSelected.Parent" Category="Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">NewGameBack</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameBackSelected.Red2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">226</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameBackSelected.StrokeWidth" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="bool" Name="NewGameBackSelected.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameBackSelected.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">52</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameBackSelected.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameBackSelected.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameBackText.Alpha" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameBackText.Blue" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable IsFile="true" Type="string" Name="NewGameBackText.CustomFontFile" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/PressStart2PDialog.fnt</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameBackText.FontScale" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameBackText.Green" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameBackText.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">8</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameBackText.HeightUnits" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameBackText.HorizontalAlignment" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:int">1</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameBackText.LineHeightMultiplier" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="bool" Name="NewGameBackText.LocalizeText" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="string" Name="NewGameBackText.Parent" Category="Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">NewGameBack</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameBackText.Red" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="string" Name="NewGameBackText.Text" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:string">BACK</Value>
+    </Variable>
+    <Variable Type="TextOverflowVerticalMode" Name="NewGameBackText.TextOverflowVerticalMode" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="bool" Name="NewGameBackText.UseCustomFont" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="bool" Name="NewGameBackText.UseFontSmoothing" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameBackText.VerticalAlignment" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="bool" Name="NewGameBackText.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameBackText.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">52</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameBackText.WidthUnits" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameBackText.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameBackText.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">3</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameDialog.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">47</Value>
+    </Variable>
+    <Variable Type="string" Name="NewGameDialog.Parent" Category="Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">DialogRoot</Value>
+    </Variable>
+    <Variable Type="bool" Name="NewGameDialog.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameDialog.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">144</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameDialog.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">24</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameDialog.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">31</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameDialogDetail.Alpha" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameDialogDetail.Blue" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">220</Value>
+    </Variable>
+    <Variable IsFile="true" Type="string" Name="NewGameDialogDetail.CustomFontFile" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/PressStart2PDialog.fnt</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameDialogDetail.FontScale" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameDialogDetail.Green" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">199</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameDialogDetail.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">6</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameDialogDetail.HeightUnits" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameDialogDetail.HorizontalAlignment" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:int">1</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameDialogDetail.LineHeightMultiplier" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="bool" Name="NewGameDialogDetail.LocalizeText" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="string" Name="NewGameDialogDetail.Parent" Category="Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">NewGameDialog</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameDialogDetail.Red" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">211</Value>
+    </Variable>
+    <Variable Type="string" Name="NewGameDialogDetail.Text" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:string">BEGIN A NEW RUN</Value>
+    </Variable>
+    <Variable Type="bool" Name="NewGameDialogDetail.UseCustomFont" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="bool" Name="NewGameDialogDetail.UseFontSmoothing" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameDialogDetail.VerticalAlignment" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="bool" Name="NewGameDialogDetail.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameDialogDetail.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">144</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameDialogDetail.WidthUnits" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameDialogDetail.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameDialogDetail.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">17</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameDialogPanel.Alpha2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameDialogPanel.Blue2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">177</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameDialogPanel.FillAlpha" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameDialogPanel.FillBlue" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">48</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameDialogPanel.FillGreen" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">24</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameDialogPanel.FillRed" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">11</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameDialogPanel.Green2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">137</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameDialogPanel.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">47</Value>
+    </Variable>
+    <Variable Type="bool" Name="NewGameDialogPanel.IsFilled" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="string" Name="NewGameDialogPanel.Parent" Category="Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">NewGameDialog</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameDialogPanel.Red2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">153</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameDialogPanel.StrokeWidth" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="bool" Name="NewGameDialogPanel.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameDialogPanel.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">144</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameDialogPanel.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameDialogPanel.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameDialogTitle.Alpha" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameDialogTitle.Blue" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable IsFile="true" Type="string" Name="NewGameDialogTitle.CustomFontFile" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/PressStart2PDialog.fnt</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameDialogTitle.FontScale" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameDialogTitle.Green" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameDialogTitle.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">6</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameDialogTitle.HeightUnits" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameDialogTitle.HorizontalAlignment" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:int">1</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameDialogTitle.LineHeightMultiplier" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="bool" Name="NewGameDialogTitle.LocalizeText" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="string" Name="NewGameDialogTitle.Parent" Category="Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">NewGameDialog</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameDialogTitle.Red" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="string" Name="NewGameDialogTitle.Text" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:string">START NEW GAME</Value>
+    </Variable>
+    <Variable Type="bool" Name="NewGameDialogTitle.UseCustomFont" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="bool" Name="NewGameDialogTitle.UseFontSmoothing" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameDialogTitle.VerticalAlignment" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="bool" Name="NewGameDialogTitle.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameDialogTitle.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">144</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameDialogTitle.WidthUnits" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameDialogTitle.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameDialogTitle.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">6</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameYes.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">12</Value>
+    </Variable>
+    <Variable Type="string" Name="NewGameYes.Parent" Category="Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">NewGameDialog</Value>
+    </Variable>
+    <Variable Type="bool" Name="NewGameYes.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameYes.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">52</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameYes.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">16</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameYes.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">32</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameYesNormal.Alpha2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameYesNormal.Blue2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">143</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameYesNormal.FillAlpha" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameYesNormal.FillBlue" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">61</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameYesNormal.FillGreen" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">39</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameYesNormal.FillRed" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">49</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameYesNormal.Green2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">108</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameYesNormal.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">12</Value>
+    </Variable>
+    <Variable Type="string" Name="NewGameYesNormal.Parent" Category="Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">NewGameYes</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameYesNormal.Red2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">123</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameYesNormal.StrokeWidth" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="bool" Name="NewGameYesNormal.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameYesNormal.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">52</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameYesNormal.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameYesNormal.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameYesSelected.Alpha2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameYesSelected.Blue2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">239</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameYesSelected.FillAlpha" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameYesSelected.FillBlue" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">105</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameYesSelected.FillGreen" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">71</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameYesSelected.FillRed" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">88</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameYesSelected.Green2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">210</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameYesSelected.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">12</Value>
+    </Variable>
+    <Variable Type="string" Name="NewGameYesSelected.Parent" Category="Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">NewGameYes</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameYesSelected.Red2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">226</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameYesSelected.StrokeWidth" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="bool" Name="NewGameYesSelected.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameYesSelected.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">52</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameYesSelected.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameYesSelected.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameYesText.Alpha" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameYesText.Blue" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable IsFile="true" Type="string" Name="NewGameYesText.CustomFontFile" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/PressStart2PDialog.fnt</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameYesText.FontScale" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameYesText.Green" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameYesText.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">6</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameYesText.HeightUnits" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameYesText.HorizontalAlignment" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:int">1</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameYesText.LineHeightMultiplier" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="bool" Name="NewGameYesText.LocalizeText" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="string" Name="NewGameYesText.Parent" Category="Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">NewGameYes</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameYesText.Red" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="string" Name="NewGameYesText.Text" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:string">YES</Value>
+    </Variable>
+    <Variable Type="bool" Name="NewGameYesText.UseCustomFont" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="bool" Name="NewGameYesText.UseFontSmoothing" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameYesText.VerticalAlignment" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="bool" Name="NewGameYesText.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameYesText.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">52</Value>
+    </Variable>
+    <Variable Type="int" Name="NewGameYesText.WidthUnits" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameYesText.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="float" Name="NewGameYesText.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">3</Value>
+    </Variable>
+  </State>
+  <Instance Name="DialogRoot" BaseType="Container" />
+  <Instance Name="DialogOverlay" BaseType="Rectangle" />
+  <Instance Name="NewGameDialog" BaseType="Container" />
+  <Instance Name="NewGameDialogPanel" BaseType="Rectangle" />
+  <Instance Name="NewGameDialogTitle" BaseType="Text" />
+  <Instance Name="NewGameDialogDetail" BaseType="Text" />
+  <Instance Name="NewGameYes" BaseType="Container" />
+  <Instance Name="NewGameYesNormal" BaseType="Rectangle" />
+  <Instance Name="NewGameYesSelected" BaseType="Rectangle" />
+  <Instance Name="NewGameYesText" BaseType="Text" />
+  <Instance Name="NewGameBack" BaseType="Container" />
+  <Instance Name="NewGameBackNormal" BaseType="Rectangle" />
+  <Instance Name="NewGameBackSelected" BaseType="Rectangle" />
+  <Instance Name="NewGameBackText" BaseType="Text" />
+  <Behaviors />
+</ScreenSave>

@@ -30,7 +30,7 @@ public class GameplayScreen : GameScreen
 
     public override void Initialize()
     {
-        player = new Player();
+        player = new Player(global::LightsOut.Scripts.GameConfig.Load().Player);
         worldGeneration = new WorldGeneration(0);
 
         viewportAdapter = new BoxingViewportAdapter(Game.Window, GraphicsDevice, fixedWidth, fixedHeight);
