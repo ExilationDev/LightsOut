@@ -133,14 +133,4 @@ public sealed record PlayerConfig
     public required float StartY { get; init; }
     public required float InitialFacingX { get; init; }
     public required float InitialFacingY { get; init; }
-    public required Dictionary<string, PlayerAnimationConfig> Animations { get; init; }
-}
-
-public sealed record PlayerAnimationConfig
-{
-    public required string FramePrefix { get; init; }
-    public required int FrameCount { get; init; }
-    public required bool IsLooping { get; init; }
-    public required float FirstFrameSeconds { get; init; }
-    public required float FrameSeconds { get; init; }
 }

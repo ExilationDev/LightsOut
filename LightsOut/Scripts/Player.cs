@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.IO;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
@@ -52,24 +50,74 @@ public class Player : Entity
 
     private void DefineAnimations()
     {
-        foreach (KeyValuePair<string, PlayerAnimationConfig> animation in config.Animations)
+        spriteSheet.DefineAnimation("idle_back", builder =>
         {
-            PlayerAnimationConfig data = animation.Value;
-            if (data.FrameCount <= 0)
-            {
-                throw new InvalidDataException($"Animation {animation.Key} has no frames.");
-            }
+            builder.IsLooping(true)
+                .AddFrame("jessiee_idle_back_001", TimeSpan.FromSeconds(0.4))
+                .AddFrame("jessiee_idle_back_002", TimeSpan.FromSeconds(0.2))
+                .AddFrame("jessiee_idle_back_003", TimeSpan.FromSeconds(0.2))
+                .AddFrame("jessiee_idle_back_004", TimeSpan.FromSeconds(0.2))
+                .AddFrame("jessiee_idle_back_005", TimeSpan.FromSeconds(0.2))
+                .AddFrame("jessiee_idle_back_006", TimeSpan.FromSeconds(0.2))
+                .AddFrame("jessiee_idle_back_007", TimeSpan.FromSeconds(0.2));
+        });
 
-            spriteSheet.DefineAnimation(animation.Key, builder =>
-            {
-                builder.IsLooping(data.IsLooping);
-                for (int i = 0; i < data.FrameCount; i++)
-                {
-                    float seconds = i == 0 ? data.FirstFrameSeconds : data.FrameSeconds;
-                    builder.AddFrame($"{data.FramePrefix}{i + 1:000}", TimeSpan.FromSeconds(seconds));
-                }
-            });
-        }
+        spriteSheet.DefineAnimation("idle_side", builder =>
+        {
+            builder.IsLooping(true)
+                .AddFrame("jessiee_idle_side_001", TimeSpan.FromSeconds(0.4))
+                .AddFrame("jessiee_idle_side_002", TimeSpan.FromSeconds(0.2))
+                .AddFrame("jessiee_idle_side_003", TimeSpan.FromSeconds(0.2))
+                .AddFrame("jessiee_idle_side_004", TimeSpan.FromSeconds(0.2))
+                .AddFrame("jessiee_idle_side_005", TimeSpan.FromSeconds(0.2))
+                .AddFrame("jessiee_idle_side_006", TimeSpan.FromSeconds(0.2))
+                .AddFrame("jessiee_idle_side_007", TimeSpan.FromSeconds(0.2));
+        });
+
+        spriteSheet.DefineAnimation("idle_front", builder =>
+        {
+            builder.IsLooping(true)
+                .AddFrame("jessiee_idle_front_001", TimeSpan.FromSeconds(0.4))
+                .AddFrame("jessiee_idle_front_002", TimeSpan.FromSeconds(0.2))
+                .AddFrame("jessiee_idle_front_003", TimeSpan.FromSeconds(0.2))
+                .AddFrame("jessiee_idle_front_004", TimeSpan.FromSeconds(0.2))
+                .AddFrame("jessiee_idle_front_005", TimeSpan.FromSeconds(0.2))
+                .AddFrame("jessiee_idle_front_006", TimeSpan.FromSeconds(0.2))
+                .AddFrame("jessiee_idle_front_007", TimeSpan.FromSeconds(0.2));
+        });
+
+        spriteSheet.DefineAnimation("walk_back", builder =>
+        {
+            builder.IsLooping(true)
+                .AddFrame("jessiee_walk_back_001", TimeSpan.FromSeconds(0.2))
+                .AddFrame("jessiee_walk_back_002", TimeSpan.FromSeconds(0.2))
+                .AddFrame("jessiee_walk_back_003", TimeSpan.FromSeconds(0.2))
+                .AddFrame("jessiee_walk_back_004", TimeSpan.FromSeconds(0.2))
+                .AddFrame("jessiee_walk_back_005", TimeSpan.FromSeconds(0.2))
+                .AddFrame("jessiee_walk_back_006", TimeSpan.FromSeconds(0.2));
+        });
+
+        spriteSheet.DefineAnimation("walk_side", builder =>
+        {
+            builder.IsLooping(true)
+                .AddFrame("jessiee_walk_side_001", TimeSpan.FromSeconds(0.2))
+                .AddFrame("jessiee_walk_side_002", TimeSpan.FromSeconds(0.2))
+                .AddFrame("jessiee_walk_side_003", TimeSpan.FromSeconds(0.2))
+                .AddFrame("jessiee_walk_side_004", TimeSpan.FromSeconds(0.2))
+                .AddFrame("jessiee_walk_side_005", TimeSpan.FromSeconds(0.2))
+                .AddFrame("jessiee_walk_side_006", TimeSpan.FromSeconds(0.2));
+        });
+
+        spriteSheet.DefineAnimation("walk_front", builder =>
+        {
+            builder.IsLooping(true)
+                .AddFrame("jessiee_walk_front_001", TimeSpan.FromSeconds(0.2))
+                .AddFrame("jessiee_walk_front_002", TimeSpan.FromSeconds(0.2))
+                .AddFrame("jessiee_walk_front_003", TimeSpan.FromSeconds(0.2))
+                .AddFrame("jessiee_walk_front_004", TimeSpan.FromSeconds(0.2))
+                .AddFrame("jessiee_walk_front_005", TimeSpan.FromSeconds(0.2))
+                .AddFrame("jessiee_walk_front_006", TimeSpan.FromSeconds(0.2));
+        });
 
         animatedSprite = new AnimatedSprite(spriteSheet, config.StartAnimation);
     }

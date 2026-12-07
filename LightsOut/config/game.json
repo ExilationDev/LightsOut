@@ -75,7 +75,7 @@
     "worldSeed": 0
   },
   "player": {
-    "speed": 2.0,
+    "speed": 80.0,
     "atlasPath": "sprites/data/jessiee",
     "spriteSheetPath": "sprites/jessiee_spritesheet",
     "startAnimation": "idle_back",
