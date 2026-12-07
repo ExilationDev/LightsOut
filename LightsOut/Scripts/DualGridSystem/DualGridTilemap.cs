@@ -37,7 +37,7 @@ public class DualGridTilemap : ITileSource
 
     public readonly DungeonGrid grid;
     private readonly Func<DungeonTile, bool> isFilled;
-    private readonly int?[,] cachedTileIds;
+    // private readonly int?[,] cachedTileIds;
     public int Width => grid.Width + 1;
     public int Height => grid.Height + 1;
     public TilemapTileset Tileset { get; set; }
@@ -46,7 +46,7 @@ public class DualGridTilemap : ITileSource
     {
         grid = dungeonGrid;
         isFilled = tile => Array.IndexOf(targetTypes, tile) >= 0;
-        cachedTileIds = new int?[Width, Height];
+        // cachedTileIds = new int?[Width, Height];
     }
 
     public void LoadContent(ContentManager content, string tilesetAssetName)

@@ -73,8 +73,8 @@ public class GameplayScreen : GameScreen
         subpixelOffset = cameraPos - roundedPos;
 
         camera.LookAt(roundedPos);
-        Debug.WriteLine(camera.Position);
-        Debug.WriteLine(player.PlayerPosition);
+        // Debug.WriteLine(camera.Position);
+        // Debug.WriteLine(player.PlayerPosition);
     }
 
     public override void Draw(GameTime gameTime)
