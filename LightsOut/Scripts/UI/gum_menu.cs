@@ -182,6 +182,7 @@ internal sealed class GumMenuController
             && pointerOnCanvas.Y >= element.AbsoluteTop && pointerOnCanvas.Y <= element.AbsoluteBottom;
     }
 
+    // Button Hover detect method
     private bool UpdateMenuSign(string hitAreaName, string glowName, string screenName)
     {
         bool isHovered = IsPointerOver(hitAreaName);
