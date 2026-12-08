@@ -1,11 +1,13 @@
 ﻿using System;
+using System.Diagnostics;
+using LightsOut.Scripts.Physics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using MonoGame.Extended.Graphics;
 using MonoGame.Extended.Input;
-using MonoGameLibrary;
+using nkast.Aether.Physics2D.Dynamics;
 
 namespace LightsOut.Scripts;
 
@@ -16,8 +18,11 @@ public class Player : Entity
 
     public Vector2 PlayerPosition { get => entityPosition; set => entityPosition = value; }
 
-    public Player() {
-        entitySpeed = 10f;
+    public PlayerPhysicsController playerPhysicsController;
+
+    public Player(World world) {
+        playerPhysicsController = new PlayerPhysicsController(world, entityPosition, radius: 0.2f, colliderOffsetPixels: new Vector2(0f, -2f));
+        entityPosition = playerPhysicsController.PixelPosition;
     }
 
     public override void LoadContent(ContentManager content)
@@ -33,12 +38,19 @@ public class Player : Entity
     public override void Update(GameTime gameTime)
     {
         CheckKeyboardInput();
+    }
+
+    public void PostPhysicsUpdate(GameTime gameTime)
+    {
+        entityPosition = playerPhysicsController.PixelPosition;
+
+        UpdateAnimation();
         animatedSprite.Update(gameTime);
     }
 
     public override void Draw(SpriteBatch spriteBatch)
     {
-        spriteBatch.Draw(animatedSprite, entityPosition, 0, Vector2.One);
+        spriteBatch.Draw(animatedSprite, entityPosition);
     }
 
     private void UpdateAnimation()
@@ -151,8 +163,8 @@ public class Player : Entity
             (keyboardState.IsKeyDown(Keys.S) || keyboardState.IsKeyDown(Keys.Down) ? 1 : 0)
         );
 
-        entityPosition += NormalizeSafe(inputMovement) * speed;
-        UpdateAnimation();
+        // entityPosition += NormalizeSafe(inputMovement) * speed;
+        playerPhysicsController.ApplyVelocity(NormalizeSafe(inputMovement), speed * 16);
     }
 
     Vector2 NormalizeSafe(Vector2 pos)

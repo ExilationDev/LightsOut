@@ -32,6 +32,12 @@
 /processorParam:Version=6.1.1.0
 /build:sprites/data/dungeongen_tileset1.tsx
 
+#begin sprites/data/dungeonV2_tileset.tsx
+/importer:TilemapTilesetImporter
+/processor:TilemapTilesetProcessor
+/processorParam:Version=6.1.1.0
+/build:sprites/data/dungeonV2_tileset.tsx;sprites/data/dungeonV2_tileset
+
 #begin sprites/data/jessiee.json
 /importer:TexturePackerJsonImporter
 /processor:TexturePackerProcessor
