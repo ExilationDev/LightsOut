@@ -3,9 +3,9 @@
 public enum DungeonTile
 {
     None = -1,
-    Void = 3,
-    Room = 5,
-    Path = 10
+    Void = 0,
+    Room = 1,
+    Path = 2
 }
 
 public class DungeonGrid

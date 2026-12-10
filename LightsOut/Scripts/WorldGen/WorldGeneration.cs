@@ -1,63 +1,58 @@
 using System;
+using LightsOut.Scripts.Renderers;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using MonoGame.Extended;
 using MonoGame.Extended.Tilemaps;
-using MonoGameLibrary;
 
 namespace LightsOut.Scripts.WorldGen;
 
-class WorldGeneration
+class WorldGeneration : ITileSource
 {
-    DungeonGrid grid;
+    public readonly DungeonGrid grid;
+
     DungeonGenerator generator;
-    TilemapTileset tileSet;
     Random masterRng;
 
-    DungeonObject mainRoom;
+    DungeonObject? mainRoom;
 
-    int tileSize;
+    public int Width => grid.Width;
+    public int Height => grid.Height;
+    public TilemapTileset Tileset { get; set; }
 
     public WorldGeneration(int seed, int tileSize = 16) {
         masterRng = new Random(seed);
-        this.tileSize = tileSize;
+        generator = new DungeonGenerator(masterRng, tileSize);
+
+        grid = generator.Generate(300, 300, 100, 5, 20, 0.15);
+        mainRoom = generator.CandidateRooms[masterRng.Next(generator.CandidateRooms.Count)];
     }
 
-    public DungeonObject GetMainRoom() => mainRoom;
+    // if main room hasn't been set up yet, get the first listed candidate room instead
+    public DungeonObject GetMainRoom() => mainRoom ?? generator.CandidateRooms[0];
 
     public void LoadContent(ContentManager content)
     {
-        tileSet = content.Load<TilemapTileset>("sprites/data/dungeongen_tileset1");
-        generator = new DungeonGenerator(masterRng, tileSize);
-        grid = generator.Generate(300, 300, 100, 5, 20, 0.15);
-        mainRoom = generator.CandidateRooms[masterRng.Next(generator.CandidateRooms.Count)];
+        Tileset = content.Load<TilemapTileset>("sprites/data/dungeongen_tileset1");
     }
 
     public void Update(GameTime gameTime) { }
 
     public void Draw(SpriteBatch spriteBatch, OrthographicCamera cam)
     {
-        RectangleF view = cam.BoundingRectangle;
-
-        int left = (int)MathF.Max(0, MathF.Floor(view.Left / tileSize));
-        int right = (int)MathF.Min(grid.Width - 1, MathF.Floor(view.Right / tileSize));
-        int top = (int)MathF.Max(0, MathF.Floor(view.Top / tileSize));
-        int bottom = (int)MathF.Min(grid.Height - 1, MathF.Floor(view.Bottom / tileSize));
-
-        for (int i = left; i <= right; i++)
-        {
-            for (int j = top; j <= bottom; j++)
-            {
-                int localId = (int)grid.GetTile(i, j);
-
-                Rectangle sourceRect = tileSet.GetTileRegion(localId);
-                Vector2 worldPos = new Vector2(i * tileSize, j * tileSize);
-
-                spriteBatch.Draw(tileSet.Texture, worldPos, sourceRect, Color.White);
-            }
-        }
-
+        // Debug feature
         // generator.DrawTriangulateWithMST(spriteBatch);
+    }
+
+    public int? GetLocalTileId(int x, int y)
+    {
+        return grid.GetTile(x, y) switch
+        {
+            DungeonTile.Void => 3,
+            DungeonTile.Room => 5,
+            DungeonTile.Path => 10,
+            _ => 0
+        };
     }
 }

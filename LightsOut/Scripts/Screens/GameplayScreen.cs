@@ -1,5 +1,7 @@
 using System;
-using System.Diagnostics;
+using LightsOut.Scripts.DualGridSystem;
+using LightsOut.Scripts.Physics;
+using LightsOut.Scripts.Renderers;
 using LightsOut.Scripts.WorldGen;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -7,7 +9,7 @@ using MonoGame.Extended;
 using MonoGame.Extended.Screens;
 using MonoGame.Extended.ViewportAdapters;
 using MonoGameLibrary;
-using RenderingLibrary;
+using nkast.Aether.Physics2D.Dynamics;
 
 namespace LightsOut.Scripts.Screens;
 
@@ -16,6 +18,7 @@ public class GameplayScreen : GameScreen
     private const int fixedWidth = 480;
     private const int fixedHeight = 270;
 
+    private World world;
     private Player player;
     private OrthographicCamera camera;
 
@@ -24,26 +27,41 @@ public class GameplayScreen : GameScreen
     private Vector2 cameraPos;
     private Vector2 subpixelOffset;
 
+    const int tileSize = 16;
     WorldGeneration worldGeneration;
+    GridRenderer worldGenerationRenderer;
+    DualGridTilemap cavernsDualGridTilemap;
+    DualGridTilemap dungeonsDualGridTilemap;
+    GridRenderer dualGridTilemapRenderer;
+    DungeonCollisionManager collisionManager;
+    PhysicsDebugRenderer physicsDebugRenderer;
 
     public GameplayScreen(Game game) : base(game) {}
 
     public override void Initialize()
     {
-        player = new Player();
+        world = new World();
+        player = new Player(world);
         worldGeneration = new WorldGeneration(0);
+        // worldGenerationRenderer = new GridRenderer(tileSize, Vector2.Zero);
+        cavernsDualGridTilemap = new DualGridTilemap(worldGeneration.grid, DungeonTile.Path, DungeonTile.Room);
+        dungeonsDualGridTilemap = new DualGridTilemap(worldGeneration.grid, DungeonTile.Room);
+        dualGridTilemapRenderer = new GridRenderer(tileSize, new Vector2(-tileSize * 0.5f, -tileSize * 0.5f));
+        collisionManager = new DungeonCollisionManager(world, worldGeneration.grid, tileSize);
+        collisionManager.BuildAllChunks();
+        physicsDebugRenderer = new PhysicsDebugRenderer(Core.GraphicsDevice);
 
         viewportAdapter = new BoxingViewportAdapter(Game.Window, GraphicsDevice, fixedWidth, fixedHeight);
-        // BoxingViewportAdapter viewportAdapter = new BoxingViewportAdapter(Game.Window, GraphicsDevice, 8000, 4000); // temporary
         camera = new OrthographicCamera(new FixedViewportAdapter(GraphicsDevice, fixedWidth + 2, fixedHeight + 2));
-        // camera.Origin = new Vector2((fixedWidth + 2f) / 2f, (fixedHeight + 2f) / 2f);
     }
 
     public override void LoadContent()
     {
         player.LoadContent(Content);
         worldGeneration.LoadContent(Content);
-        player.PlayerPosition = new Vector2(worldGeneration.GetMainRoom().CenterX * 16, worldGeneration.GetMainRoom().CenterY * 16);
+        cavernsDualGridTilemap.LoadContent(Content, "sprites/data/caverns_tileset");
+        dungeonsDualGridTilemap.LoadContent(Content, "sprites/data/dungeonV2_tileset");
+        player.playerPhysicsController.Teleport(new Vector2(worldGeneration.GetMainRoom().CenterX, worldGeneration.GetMainRoom().CenterY));
 
         renderTarget = new RenderTarget2D(GraphicsDevice, fixedWidth + 2, fixedHeight + 2);
     }
@@ -51,7 +69,10 @@ public class GameplayScreen : GameScreen
     public override void Update(GameTime gameTime)
     {
         float dt = (float)gameTime.ElapsedGameTime.TotalSeconds; // delta time
+
         player.Update(gameTime);
+        world.Step(dt);
+        player.PostPhysicsUpdate(gameTime);
 
         float t = 1f - MathF.Exp(-10f * dt); // amount w/ delta time
 
@@ -63,10 +84,10 @@ public class GameplayScreen : GameScreen
         );
 
         subpixelOffset = cameraPos - roundedPos;
-
+        
         camera.LookAt(roundedPos);
-        Debug.WriteLine(camera.Position);
-        Debug.WriteLine(player.PlayerPosition);
+        // Debug.WriteLine(camera.Position);
+        // Debug.WriteLine(player.PlayerPosition);
     }
 
     public override void Draw(GameTime gameTime)
@@ -76,7 +97,10 @@ public class GameplayScreen : GameScreen
 
         Core.SpriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: camera.GetViewMatrix());
         {
-            worldGeneration.Draw(Core.SpriteBatch, camera);
+            // worldGenerationRenderer.Draw(Core.SpriteBatch, worldGeneration, camera);
+            dualGridTilemapRenderer.Draw(Core.SpriteBatch, cavernsDualGridTilemap, camera);
+            dualGridTilemapRenderer.Draw(Core.SpriteBatch, dungeonsDualGridTilemap, camera);
+            // worldGeneration.Draw(Core.SpriteBatch, camera);
             // player.Draw(Core.SpriteBatch);
         }
         Core.SpriteBatch.End();
@@ -110,8 +134,14 @@ public class GameplayScreen : GameScreen
         Core.SpriteBatch.Begin(sortMode: SpriteSortMode.Deferred, samplerState: SamplerState.PointClamp, transformMatrix: entityMatrix);
         {
             player.Draw(Core.SpriteBatch);
+            physicsDebugRenderer.Draw(Core.SpriteBatch, world, 1f);
         }
         Core.SpriteBatch.End();
+    }
+
+    private void LoadWorldLevel(int level)
+    {
+        throw new NotImplementedException();
     }
 
     private Matrix GetSmoothEntityMatrix(float scale)
