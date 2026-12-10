@@ -11,7 +11,6 @@ using MonoGame.Extended.ViewportAdapters;
 using MonoGameLibrary;
 using nkast.Aether.Physics2D.Dynamics;
 
-
 namespace LightsOut.Scripts.Screens;
 
 public class GameplayScreen : GameScreen
@@ -138,6 +137,11 @@ public class GameplayScreen : GameScreen
             physicsDebugRenderer.Draw(Core.SpriteBatch, world, 1f);
         }
         Core.SpriteBatch.End();
+    }
+
+    private void LoadWorldLevel(int level)
+    {
+        throw new NotImplementedException();
     }
 
     private Matrix GetSmoothEntityMatrix(float scale)
