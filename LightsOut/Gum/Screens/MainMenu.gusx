@@ -137,8 +137,8 @@
     <Variable Type="int" Name="IconGlow2.Red" Category="Rendering" SetsValue="true">
       <Value xsi:type="xsd:int">102</Value>
     </Variable>
-    <Variable Type="string" Name="IconGlow2.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">EmbeddedTexture19.png</Value>
+    <Variable IsFile="true" Type="string" Name="IconGlow2.SourceFile" Category="Source" SetsValue="true">
+      <Value xsi:type="xsd:string">settings_sign.png</Value>
     </Variable>
     <Variable Type="bool" Name="IconGlow2.Visible" Category="States and Visibility" SetsValue="true">
       <Value xsi:type="xsd:boolean">false</Value>
