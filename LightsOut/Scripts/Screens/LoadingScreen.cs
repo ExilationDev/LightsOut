@@ -1,12 +1,23 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Microsoft.Xna.Framework;
+using MonoGame.Extended.Screens;
 
-namespace LightsOut.Scripts.Screens
+namespace LightsOut.Scripts.Screens;
+
+public class LoadingScreen : GameScreen
 {
-    internal class LoadingScreen
+    public LoadingScreen(Game game) : base(game) { }
+
+    public override void Initialize()
     {
+        base.Initialize();
     }
+
+    public override void LoadContent()
+    {
+        base.LoadContent();
+    }
+
+    public override void Update(GameTime gameTime) { }
+
+    public override void Draw(GameTime gameTime) { }
 }
