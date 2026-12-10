@@ -3,6 +3,10 @@
   <Name>Quit</Name>
   <State>
     <Name>Default</Name>
+    <Variable Type="float?" Name="DialogOverlay.CustomRadiusBottomLeft" SetsValue="true" />
+    <Variable Type="float?" Name="DialogOverlay.CustomRadiusBottomRight" SetsValue="true" />
+    <Variable Type="float?" Name="DialogOverlay.CustomRadiusTopLeft" SetsValue="true" />
+    <Variable Type="float?" Name="DialogOverlay.CustomRadiusTopRight" SetsValue="true" />
     <Variable Type="int" Name="DialogOverlay.FillAlpha" Category="Rendering" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
@@ -18,6 +22,9 @@
     <Variable Type="float" Name="DialogOverlay.Height" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:float">108</Value>
     </Variable>
+    <Variable Type="bool" Name="DialogOverlay.IsFilled" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
     <Variable Type="string" Name="DialogOverlay.Parent" Category="Parent" SetsValue="true">
       <Value xsi:type="xsd:string">DialogRoot</Value>
     </Variable>
@@ -25,7 +32,7 @@
       <Value xsi:type="xsd:float">0</Value>
     </Variable>
     <Variable Type="bool" Name="DialogOverlay.Visible" Category="States and Visibility" SetsValue="true">
-      <Value xsi:type="xsd:boolean">true</Value>
+      <Value xsi:type="xsd:boolean">false</Value>
     </Variable>
     <Variable Type="float" Name="DialogOverlay.Width" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:float">192</Value>
@@ -68,69 +75,6 @@
     </Variable>
     <Variable Type="float" Name="QuitDialog.Y" Category="Position" SetsValue="true">
       <Value xsi:type="xsd:float">31</Value>
-    </Variable>
-    <Variable Type="int" Name="QuitDialogDetail.Alpha" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">255</Value>
-    </Variable>
-    <Variable Type="int" Name="QuitDialogDetail.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">220</Value>
-    </Variable>
-    <Variable IsFile="true" Type="string" Name="QuitDialogDetail.CustomFontFile" Category="Font" SetsValue="true">
-      <Value xsi:type="xsd:string">Fonts/PressStart2P/PressStart2PDialog.fnt</Value>
-    </Variable>
-    <Variable Type="float" Name="QuitDialogDetail.FontScale" Category="Font" SetsValue="true">
-      <Value xsi:type="xsd:float">1</Value>
-    </Variable>
-    <Variable Type="int" Name="QuitDialogDetail.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">199</Value>
-    </Variable>
-    <Variable Type="float" Name="QuitDialogDetail.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">6</Value>
-    </Variable>
-    <Variable Type="int" Name="QuitDialogDetail.HeightUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="int" Name="QuitDialogDetail.HorizontalAlignment" Category="Text" SetsValue="true">
-      <Value xsi:type="xsd:int">1</Value>
-    </Variable>
-    <Variable Type="float" Name="QuitDialogDetail.LineHeightMultiplier" Category="Text" SetsValue="true">
-      <Value xsi:type="xsd:float">1</Value>
-    </Variable>
-    <Variable Type="bool" Name="QuitDialogDetail.LocalizeText" Category="Text" SetsValue="true">
-      <Value xsi:type="xsd:boolean">false</Value>
-    </Variable>
-    <Variable Type="string" Name="QuitDialogDetail.Parent" Category="Parent" SetsValue="true">
-      <Value xsi:type="xsd:string">QuitDialog</Value>
-    </Variable>
-    <Variable Type="int" Name="QuitDialogDetail.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">211</Value>
-    </Variable>
-    <Variable Type="string" Name="QuitDialogDetail.Text" Category="Text" SetsValue="true">
-      <Value xsi:type="xsd:string">CHOOSE NOPE OR YES</Value>
-    </Variable>
-    <Variable Type="bool" Name="QuitDialogDetail.UseCustomFont" Category="Font" SetsValue="true">
-      <Value xsi:type="xsd:boolean">true</Value>
-    </Variable>
-    <Variable Type="bool" Name="QuitDialogDetail.UseFontSmoothing" Category="Font" SetsValue="true">
-      <Value xsi:type="xsd:boolean">false</Value>
-    </Variable>
-    <Variable Type="int" Name="QuitDialogDetail.VerticalAlignment" Category="Text" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="bool" Name="QuitDialogDetail.Visible" Category="States and Visibility" SetsValue="true">
-      <Value xsi:type="xsd:boolean">true</Value>
-    </Variable>
-    <Variable Type="float" Name="QuitDialogDetail.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">144</Value>
-    </Variable>
-    <Variable Type="int" Name="QuitDialogDetail.WidthUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="float" Name="QuitDialogDetail.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">0</Value>
-    </Variable>
-    <Variable Type="float" Name="QuitDialogDetail.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">17</Value>
     </Variable>
     <Variable Type="int" Name="QuitDialogPanel.Alpha2" Category="Rendering" SetsValue="true">
       <Value xsi:type="xsd:int">255</Value>
@@ -217,7 +161,9 @@
       <Value xsi:type="xsd:int">255</Value>
     </Variable>
     <Variable Type="string" Name="QuitDialogTitle.Text" Category="Text" SetsValue="true">
-      <Value xsi:type="xsd:string">ARE YOU SURE YOU WANT TO QUIT?</Value>
+      <Value xsi:type="xsd:string">ARE YOU SURE YOU WANT TO 
+
+QUIT?</Value>
     </Variable>
     <Variable Type="bool" Name="QuitDialogTitle.UseCustomFont" Category="Font" SetsValue="true">
       <Value xsi:type="xsd:boolean">true</Value>
@@ -290,6 +236,15 @@
     </Variable>
     <Variable Type="int" Name="QuitNopeNormal.Red2" Category="Rendering" SetsValue="true">
       <Value xsi:type="xsd:int">123</Value>
+    </Variable>
+    <Variable Type="int" Name="QuitNopeNormal.StrokeBlue" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="QuitNopeNormal.StrokeGreen" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="QuitNopeNormal.StrokeRed" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
     </Variable>
     <Variable Type="float" Name="QuitNopeNormal.StrokeWidth" Category="Rendering" SetsValue="true">
       <Value xsi:type="xsd:float">1</Value>
@@ -388,7 +343,8 @@
       <Value xsi:type="xsd:int">255</Value>
     </Variable>
     <Variable Type="string" Name="QuitNopeText.Text" Category="Text" SetsValue="true">
-      <Value xsi:type="xsd:string">NOPE</Value>
+      <Value xsi:type="xsd:string">NO
+</Value>
     </Variable>
     <Variable Type="bool" Name="QuitNopeText.UseCustomFont" Category="Font" SetsValue="true">
       <Value xsi:type="xsd:boolean">true</Value>
@@ -591,7 +547,6 @@
   <Instance Name="QuitDialog" BaseType="Container" />
   <Instance Name="QuitDialogPanel" BaseType="Rectangle" />
   <Instance Name="QuitDialogTitle" BaseType="Text" />
-  <Instance Name="QuitDialogDetail" BaseType="Text" />
   <Instance Name="QuitNope" BaseType="Container" />
   <Instance Name="QuitNopeNormal" BaseType="Rectangle" />
   <Instance Name="QuitNopeSelected" BaseType="Rectangle" />

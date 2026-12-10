@@ -302,6 +302,162 @@
         "EventType": 6,
         "TimestampUtc": "2026-12-03T15:11:46.1512061Z"
       }
+    ],
+    "c1c224b03cd9bc7b6a86d77f5dace40191766c485cd55dc48caf9ac873335d6f": [
+      {
+        "NewName": null,
+        "OldName": "MainMenu.Sprite Icon2 in MainMenu",
+        "ElementType": "Screens",
+        "EventType": 6,
+        "TimestampUtc": "2026-12-10T04:18:01.9091838Z"
+      },
+      {
+        "NewName": "MainMenu.SpriteInstance",
+        "OldName": null,
+        "ElementType": "Screens",
+        "EventType": 5,
+        "TimestampUtc": "2026-12-10T04:18:43.0250429Z"
+      },
+      {
+        "NewName": null,
+        "OldName": "MainMenu.Sprite Icon1 in MainMenu",
+        "ElementType": "Screens",
+        "EventType": 6,
+        "TimestampUtc": "2026-12-10T04:26:33.4414878Z"
+      },
+      {
+        "NewName": "MainMenu.SpriteInstance1",
+        "OldName": null,
+        "ElementType": "Screens",
+        "EventType": 5,
+        "TimestampUtc": "2026-12-10T04:26:54.6265541Z"
+      },
+      {
+        "NewName": null,
+        "OldName": "MainMenu.Sprite SpriteInstance1 in MainMenu",
+        "ElementType": "Screens",
+        "EventType": 6,
+        "TimestampUtc": "2026-12-10T04:33:07.016811Z"
+      },
+      {
+        "NewName": "MainMenu.newgamesign",
+        "OldName": "MainMenu.Icon",
+        "ElementType": "Screens",
+        "EventType": 7,
+        "TimestampUtc": "2026-12-10T04:39:01.778407Z"
+      },
+      {
+        "NewName": "MainMenu.new game sign",
+        "OldName": "MainMenu.newgamesign",
+        "ElementType": "Screens",
+        "EventType": 7,
+        "TimestampUtc": "2026-12-10T04:39:08.214153Z"
+      },
+      {
+        "NewName": "MainMenu.Settings Sign",
+        "OldName": "MainMenu.SpriteInstance",
+        "ElementType": "Screens",
+        "EventType": 7,
+        "TimestampUtc": "2026-12-10T04:39:26.1743405Z"
+      },
+      {
+        "NewName": "MainMenu.ContainerInstance",
+        "OldName": null,
+        "ElementType": "Screens",
+        "EventType": 5,
+        "TimestampUtc": "2026-12-10T04:41:43.8293203Z"
+      },
+      {
+        "NewName": "MainMenu.letters",
+        "OldName": "MainMenu.ContainerInstance",
+        "ElementType": "Screens",
+        "EventType": 7,
+        "TimestampUtc": "2026-12-10T04:41:59.5582074Z"
+      },
+      {
+        "NewName": "MainMenu.SpriteInstance",
+        "OldName": null,
+        "ElementType": "Screens",
+        "EventType": 5,
+        "TimestampUtc": "2026-12-10T04:46:18.3174621Z"
+      },
+      {
+        "NewName": "MainMenu.ContainerInstance",
+        "OldName": null,
+        "ElementType": "Screens",
+        "EventType": 5,
+        "TimestampUtc": "2026-12-10T04:59:18.1786064Z"
+      },
+      {
+        "NewName": "MainMenu.quit_letters",
+        "OldName": "MainMenu.ContainerInstance",
+        "ElementType": "Screens",
+        "EventType": 7,
+        "TimestampUtc": "2026-12-10T04:59:30.9215215Z"
+      },
+      {
+        "NewName": "MainMenu.ContainerInstance",
+        "OldName": null,
+        "ElementType": "Screens",
+        "EventType": 5,
+        "TimestampUtc": "2026-12-10T05:00:29.8969571Z"
+      },
+      {
+        "NewName": "MainMenu.newgame_letters",
+        "OldName": "MainMenu.ContainerInstance",
+        "ElementType": "Screens",
+        "EventType": 7,
+        "TimestampUtc": "2026-12-10T05:00:40.5514388Z"
+      },
+      {
+        "NewName": "MainMenu.ContainerInstance",
+        "OldName": null,
+        "ElementType": "Screens",
+        "EventType": 5,
+        "TimestampUtc": "2026-12-10T05:02:47.0110873Z"
+      },
+      {
+        "NewName": "MainMenu.loadgame_letters",
+        "OldName": "MainMenu.ContainerInstance",
+        "ElementType": "Screens",
+        "EventType": 7,
+        "TimestampUtc": "2026-12-10T05:02:55.855139Z"
+      },
+      {
+        "NewName": "MainMenu.load game sign",
+        "OldName": "MainMenu.IconGlow1",
+        "ElementType": "Screens",
+        "EventType": 7,
+        "TimestampUtc": "2026-12-10T05:03:16.9344072Z"
+      },
+      {
+        "NewName": null,
+        "OldName": "Quit.Text QuitDialogDetail in Quit",
+        "ElementType": "Screens",
+        "EventType": 6,
+        "TimestampUtc": "2026-12-10T05:05:52.3735552Z"
+      },
+      {
+        "NewName": "MainMenu.quit_sign",
+        "OldName": "MainMenu.Icon3",
+        "ElementType": "Screens",
+        "EventType": 7,
+        "TimestampUtc": "2026-12-10T05:10:49.3908794Z"
+      },
+      {
+        "NewName": "MainMenu.temp",
+        "OldName": "MainMenu.load game sign",
+        "ElementType": "Screens",
+        "EventType": 7,
+        "TimestampUtc": "2026-12-10T05:12:11.2549648Z"
+      },
+      {
+        "NewName": "MainMenu.load game sign",
+        "OldName": "MainMenu.SpriteInstance",
+        "ElementType": "Screens",
+        "EventType": 7,
+        "TimestampUtc": "2026-12-10T05:12:19.9903468Z"
+      }
     ]
   }
 }
