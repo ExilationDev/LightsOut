@@ -1,5 +1,4 @@
 using System;
-using System.Diagnostics;
 using LightsOut.Scripts.DualGridSystem;
 using LightsOut.Scripts.Physics;
 using LightsOut.Scripts.Renderers;
@@ -44,7 +43,7 @@ public class GameplayScreen : GameScreen
     {
         world = new World();
         player = new Player(world);
-        worldGeneration = new WorldGeneration(67);
+        worldGeneration = new WorldGeneration(0);
         // worldGenerationRenderer = new GridRenderer(tileSize, Vector2.Zero);
         cavernsDualGridTilemap = new DualGridTilemap(worldGeneration.grid, DungeonTile.Path, DungeonTile.Room);
         dungeonsDualGridTilemap = new DualGridTilemap(worldGeneration.grid, DungeonTile.Room);
