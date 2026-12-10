@@ -64,14 +64,17 @@
       <Value xsi:type="xsd:float">2</Value>
     </Variable>
     <Variable Type="int" Name="IconGlow.Alpha" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">102</Value>
+      <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="Blend" Name="IconGlow.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="int" Name="IconGlow.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">102</Value>
+      <Value xsi:type="xsd:int">255</Value>
     </Variable>
     <Variable Type="int" Name="IconGlow.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">102</Value>
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="bool" Name="IconGlow.HasEvents" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
     </Variable>
     <Variable Type="float" Name="IconGlow.Height" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:float">19</Value>
@@ -83,7 +86,7 @@
       <Value xsi:type="xsd:string">NEWGAMEButton</Value>
     </Variable>
     <Variable Type="int" Name="IconGlow.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">102</Value>
+      <Value xsi:type="xsd:int">255</Value>
     </Variable>
     <Variable IsFile="true" Type="string" Name="IconGlow.SourceFile" Category="Source" SetsValue="true">
       <Value xsi:type="xsd:string">new_game_sign.png</Value>
