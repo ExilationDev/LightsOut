@@ -1,5 +1,4 @@
 using System;
-using Gum.Forms;
 using Gum.Forms.Controls;
 using Gum.GueDeriving;
 using LightsOut.Scripts.Debug;
@@ -109,7 +108,7 @@ public sealed class GameplayScreen : GameScreen
         // Debug.WriteLine(player.PlayerPosition);
 
         gameplayDebugUI.Update();
-        gameplayDebugUI.UpdateInfo(player, gameTime);
+        gameplayDebugUI.UpdateInfo(player, camera, gameTime);
     }
 
     public override void Draw(GameTime gameTime)
@@ -265,8 +264,15 @@ public class GameplayDebugUI : Panel
         navigator.Text = navigatorString;
     }
 
-    public void UpdateInfo(Player player, GameTime gameTime)
+    public void UpdateInfo(Player player, OrthographicCamera camera, GameTime gameTime)
     {
+        Vector2 roundedPos = new Vector2(
+            MathF.Round(camera.Position.X),
+            MathF.Round(camera.Position.Y)
+        );
+
+        Vector2 subpixelOffset = camera.Position - roundedPos;
+
         info.Text = debugNavigatorState switch {
             DebugNavigatorState.Player => $"""
             PlayerSpeed: {player.PlayerSpeed}
@@ -275,6 +281,15 @@ public class GameplayDebugUI : Panel
             InputMovement: {player.InputMovement}
             PreviousMovement: {player.PreviousMovement}
             AnimationState: {player.AnimationState}
+            """,
+            DebugNavigatorState.Camera => $"""
+            CameraPosition: {camera.Position}
+            CameraZoom: {camera.Zoom}
+            CameraBoundView: {camera.BoundingRectangle}
+            SubpixelOffsetInterval: {new Vector2(
+                -(1f + subpixelOffset.X * camera.Zoom) * Core.GraphicsDevice.Viewport.Width / camera.BoundingRectangle.Width - 2,
+                -(1f + subpixelOffset.Y * camera.Zoom) * Core.GraphicsDevice.Viewport.Width / camera.BoundingRectangle.Width - 2
+            )}
             """,
             DebugNavigatorState.Game => $"""
             FPS: {FpsCounter.CurrentFps}
