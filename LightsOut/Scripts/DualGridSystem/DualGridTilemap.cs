@@ -7,7 +7,6 @@ using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using MonoGame.Extended;
 using MonoGame.Extended.Tilemaps;
-using SharpCompress.Common.Arj.Headers;
 
 namespace LightsOut.Scripts.DualGridSystem;
 

@@ -5,6 +5,9 @@ using MonoGame.Extended.Graphics;
 
 namespace LightsOut.Scripts;
 
+/// <summary>
+/// An abstract object used to define the entities for the game.
+/// </summary>
 public abstract class Entity
 {
     protected float entitySpeed = 5;
@@ -14,7 +17,23 @@ public abstract class Entity
     protected AnimatedSprite animatedSprite;
     protected string currentAnimation;
 
+    /// <summary>
+    /// Used to load necessary content before calling Update() and Draw(). Must be called from the main process.
+    /// </summary>
     public abstract void LoadContent(ContentManager content);
+
+    /// <summary>
+    /// Updates every frame. Must be called from the main process.
+    /// </summary>
     public abstract void Update(GameTime gameTime);
+
+    /// <summary>
+    /// Updates every frame after physics simulation. Must be called from the main process.
+    /// </summary>
+    public abstract void PostPhysicsUpdate(GameTime gameTime);
+
+    /// <summary>
+    /// Draws graphics. Must be called from the main process.
+    /// </summary>
     public abstract void Draw(SpriteBatch spriteBatch);
 }

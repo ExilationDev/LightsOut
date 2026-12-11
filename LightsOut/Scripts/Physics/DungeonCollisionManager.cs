@@ -1,10 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-using Gum.Forms.Controls;
 using LightsOut.Scripts.WorldGen;
 using Microsoft.Xna.Framework;
 using nkast.Aether.Physics2D.Dynamics;
-using SharpCompress.Common.Arj.Headers;
 
 namespace LightsOut.Scripts.Physics;
 

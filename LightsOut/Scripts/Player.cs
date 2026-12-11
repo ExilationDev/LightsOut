@@ -44,7 +44,7 @@ public class Player : Entity
         CheckKeyboardInput();
     }
 
-    public void PostPhysicsUpdate(GameTime gameTime)
+    public override void PostPhysicsUpdate(GameTime gameTime)
     {
         entityPosition = playerPhysicsController.PixelPosition;
 
