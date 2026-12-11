@@ -15,9 +15,14 @@ public class Player : Entity
     private Vector2 inputMovement;
     private Vector2 prevMovement;
 
-    public Vector2 PlayerPosition { get => entityPosition; set => entityPosition = value; }
-
     public PlayerPhysicsController playerPhysicsController;
+
+    public float PlayerSpeed { get => entitySpeed; }
+    public Vector2 PlayerPosition { get => entityPosition; }
+    public Vector2 InputMovement { get => inputMovement; }
+    public Vector2 PreviousMovement { get => prevMovement; }
+    public Vector2 PlayerVelocity { get => playerPhysicsController.PixelVelocity; }
+    public string AnimationState { get => animatedSprite.CurrentAnimation; }
 
     public Player(World world) {
         playerPhysicsController = new PlayerPhysicsController(world, entityPosition, radius: 0.2f, colliderOffsetPixels: new Vector2(0f, -2f));

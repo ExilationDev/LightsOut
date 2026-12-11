@@ -3,7 +3,7 @@ using MonoGame.Extended.Screens;
 
 namespace LightsOut.Scripts.Screens;
 
-public class LoadingScreen : GameScreen
+public sealed class LoadingScreen : GameScreen
 {
     public LoadingScreen(Game game) : base(game) { }
 

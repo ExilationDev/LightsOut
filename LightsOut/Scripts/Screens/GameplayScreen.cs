@@ -1,11 +1,16 @@
 using System;
+using Gum.Forms.Controls;
+using Gum.GueDeriving;
+using LightsOut.Scripts.Debug;
 using LightsOut.Scripts.DualGridSystem;
 using LightsOut.Scripts.Physics;
 using LightsOut.Scripts.Renderers;
 using LightsOut.Scripts.WorldGen;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
 using MonoGame.Extended;
+using MonoGame.Extended.Input;
 using MonoGame.Extended.Screens;
 using MonoGame.Extended.ViewportAdapters;
 using MonoGameLibrary;
@@ -13,7 +18,7 @@ using nkast.Aether.Physics2D.Dynamics;
 
 namespace LightsOut.Scripts.Screens;
 
-public class GameplayScreen : GameScreen
+public sealed class GameplayScreen : GameScreen
 {
     private const int fixedWidth = 480;
     private const int fixedHeight = 270;
@@ -27,6 +32,7 @@ public class GameplayScreen : GameScreen
     private Vector2 cameraPos;
     private Vector2 subpixelOffset;
 
+    public int worldSeed = 0;
     const int tileSize = 16;
     WorldGeneration worldGeneration;
     GridRenderer worldGenerationRenderer;
@@ -34,7 +40,10 @@ public class GameplayScreen : GameScreen
     DualGridTilemap dungeonsDualGridTilemap;
     GridRenderer dualGridTilemapRenderer;
     DungeonCollisionManager collisionManager;
+
+    /* DEBUG */
     PhysicsDebugRenderer physicsDebugRenderer;
+    GameplayDebugUI gameplayDebugUI;
 
     public GameplayScreen(Game game) : base(game) {}
 
@@ -42,13 +51,14 @@ public class GameplayScreen : GameScreen
     {
         world = new World();
         player = new Player(world);
-        worldGeneration = new WorldGeneration(0);
+        worldGeneration = new WorldGeneration(worldSeed);
         // worldGenerationRenderer = new GridRenderer(tileSize, Vector2.Zero);
         cavernsDualGridTilemap = new DualGridTilemap(worldGeneration.grid, DungeonTile.Path, DungeonTile.Room);
         dungeonsDualGridTilemap = new DualGridTilemap(worldGeneration.grid, DungeonTile.Room);
         dualGridTilemapRenderer = new GridRenderer(tileSize, new Vector2(-tileSize * 0.5f, -tileSize * 0.5f));
         collisionManager = new DungeonCollisionManager(world, worldGeneration.grid, tileSize);
         collisionManager.BuildAllChunks();
+        
         physicsDebugRenderer = new PhysicsDebugRenderer(Core.GraphicsDevice);
 
         viewportAdapter = new BoxingViewportAdapter(Game.Window, GraphicsDevice, fixedWidth, fixedHeight);
@@ -64,6 +74,14 @@ public class GameplayScreen : GameScreen
         player.playerPhysicsController.Teleport(new Vector2(worldGeneration.GetMainRoom().CenterX, worldGeneration.GetMainRoom().CenterY));
 
         renderTarget = new RenderTarget2D(GraphicsDevice, fixedWidth + 2, fixedHeight + 2);
+
+        gameplayDebugUI = new GameplayDebugUI();
+        gameplayDebugUI.AddToRoot();
+    }
+
+    public override void UnloadContent()
+    {
+        gameplayDebugUI?.RemoveFromRoot();
     }
 
     public override void Update(GameTime gameTime)
@@ -88,6 +106,9 @@ public class GameplayScreen : GameScreen
         camera.LookAt(roundedPos);
         // Debug.WriteLine(camera.Position);
         // Debug.WriteLine(player.PlayerPosition);
+
+        gameplayDebugUI.Update();
+        gameplayDebugUI.UpdateInfo(player, camera, gameTime);
     }
 
     public override void Draw(GameTime gameTime)
@@ -128,6 +149,7 @@ public class GameplayScreen : GameScreen
             SpriteEffects.None,
             0f
         );
+        FpsCounter.Update(gameTime);
         Core.SpriteBatch.End();
 
         Matrix entityMatrix = GetSmoothEntityMatrix(scale);
@@ -154,6 +176,129 @@ public class GameplayScreen : GameScreen
                 (fixedHeight * 0.5f) * scale,
                 0f
             );
+    }
+}
+
+public class GameplayDebugUI : Panel
+{
+    public enum DebugNavigatorState
+    {
+        Player,
+        Camera,
+        World,
+        Colliders,
+        Entities,
+        Game
+    }
+
+    private DebugNavigatorState debugNavigatorState;
+
+    StackPanel panel;
+    Label title;
+    Label navigator;
+    Label info;
+    TextRuntime textRuntime;
+
+    string navigatorString;
+
+    public GameplayDebugUI()
+    {
+        Dock(Gum.Wireframe.Dock.Fill);
+
+        panel = new StackPanel();
+        panel.X = 16;
+        panel.Y = 16;
+        panel.Width = -32;
+        panel.Height = -32;
+
+        title = new Label{
+            Text = "========== DEBUG MODE (press F5 to disable) ==========\n",
+        };
+        textRuntime = (TextRuntime)title.TextComponent;
+        textRuntime.UseCustomFont = true;
+        textRuntime.CustomFontFile = "fonts/jersey_10.fnt";
+        textRuntime.FontScale = 2f;
+        panel.AddChild(title);
+
+        navigator = new Label();
+        textRuntime = (TextRuntime)navigator.TextComponent;
+        textRuntime.UseCustomFont = true;
+        textRuntime.CustomFontFile = "fonts/jersey_10.fnt";
+        textRuntime.FontScale = 2f;
+        panel.AddChild(navigator);
+        UpdateNavigator();
+
+        info = new Label();
+        textRuntime = (TextRuntime)info.TextComponent;
+        textRuntime.UseCustomFont = true;
+        textRuntime.CustomFontFile = "fonts/jersey_10.fnt";
+        textRuntime.FontScale = 2f;
+        panel.AddChild(info);
+
+        AddChild(panel);
+    }
+
+    public void Update()
+    {
+        KeyboardStateExtended keyboardState = KeyboardExtended.GetState();
+        if (keyboardState.WasKeyPressed(Keys.F1))
+        {
+            debugNavigatorState--;
+            if (debugNavigatorState < DebugNavigatorState.Player) debugNavigatorState = DebugNavigatorState.Game;
+            UpdateNavigator();
+        }
+        if (keyboardState.WasKeyPressed(Keys.F3))
+        {
+            debugNavigatorState++;
+            if (debugNavigatorState > DebugNavigatorState.Game) debugNavigatorState = DebugNavigatorState.Player;
+            UpdateNavigator();
+        }
+    }
+
+    public void UpdateNavigator()
+    {
+        navigatorString = $"""
+           {((int)debugNavigatorState == 0 ? "-> " : "")}Player |{((int)debugNavigatorState == 1 ? " ->" : "")} Camera |{((int)debugNavigatorState == 2 ? " ->" : "")} World |{((int)debugNavigatorState == 3 ? " ->" : "")} Colliders |{((int)debugNavigatorState == 4 ? " ->" : "")} Entities |{((int)debugNavigatorState == 5 ? " ->" : "")} Game
+           <(F1) {debugNavigatorState.ToString()} (F3)>
+           """;
+        navigator.Text = navigatorString;
+    }
+
+    public void UpdateInfo(Player player, OrthographicCamera camera, GameTime gameTime)
+    {
+        Vector2 roundedPos = new Vector2(
+            MathF.Round(camera.Position.X),
+            MathF.Round(camera.Position.Y)
+        );
+
+        Vector2 subpixelOffset = camera.Position - roundedPos;
+
+        info.Text = debugNavigatorState switch {
+            DebugNavigatorState.Player => $"""
+            PlayerSpeed: {player.PlayerSpeed}
+            PlayerPosition: {player.PlayerPosition}
+            PlayerVelocity: {player.PlayerVelocity}
+            InputMovement: {player.InputMovement}
+            PreviousMovement: {player.PreviousMovement}
+            AnimationState: {player.AnimationState}
+            """,
+            DebugNavigatorState.Camera => $"""
+            CameraPosition: {camera.Position}
+            CameraZoom: {camera.Zoom}
+            CameraBoundView: {camera.BoundingRectangle}
+            SubpixelOffsetInterval: {new Vector2(
+                -(1f + subpixelOffset.X * camera.Zoom) * Core.GraphicsDevice.Viewport.Width / camera.BoundingRectangle.Width - 2,
+                -(1f + subpixelOffset.Y * camera.Zoom) * Core.GraphicsDevice.Viewport.Width / camera.BoundingRectangle.Width - 2
+            )}
+            """,
+            DebugNavigatorState.Game => $"""
+            FPS: {FpsCounter.CurrentFps}
+            GameResolution: {Core.GraphicsDevice.Viewport.Width} X {Core.GraphicsDevice.Viewport.Height}
+            DisplayResolution: {GraphicsAdapter.DefaultAdapter.CurrentDisplayMode.Width} X {GraphicsAdapter.DefaultAdapter.CurrentDisplayMode.Height}
+            ActiveGPU: {Core.GraphicsDevice.Adapter.Description}
+            """,
+            _ => "Nothing"
+        };
     }
 }
 

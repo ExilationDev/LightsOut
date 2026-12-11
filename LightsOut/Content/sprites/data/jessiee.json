@@ -1,7 +1,7 @@
 {
     "textures": [
         {
-            "filename": "../jessiee_spritesheet.png",
+            "filename": "../player/jessiee_spritesheet.png",
             "frames": {
                 "jessiee_idle_back_001": {
                     "frame": { "x": 0, "y": 0, "w": 16, "h": 32 },
