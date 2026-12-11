@@ -27,7 +27,7 @@ public class Player : Entity
     public override void LoadContent(ContentManager content)
     {
         Texture2DAtlas atlas = content.Load<Texture2DAtlas>("sprites/data/jessiee");
-        spriteSheet = new SpriteSheet("sprites/jessiee_spritesheet", atlas);
+        spriteSheet = new SpriteSheet("sprites/player/jessiee_spritesheet", atlas);
 
         DefineAnimations(content, spriteSheet);
 
