@@ -60,6 +60,7 @@ public sealed class GameplayScreen : GameScreen
         collisionManager.BuildAllChunks();
         
         physicsDebugRenderer = new PhysicsDebugRenderer(Core.GraphicsDevice);
+        physicsDebugRenderer.Enabled = false;
 
         viewportAdapter = new BoxingViewportAdapter(Game.Window, GraphicsDevice, fixedWidth, fixedHeight);
         camera = new OrthographicCamera(new FixedViewportAdapter(GraphicsDevice, fixedWidth + 2, fixedHeight + 2));
@@ -108,7 +109,7 @@ public sealed class GameplayScreen : GameScreen
         // Debug.WriteLine(player.PlayerPosition);
 
         gameplayDebugUI.Update();
-        gameplayDebugUI.UpdateInfo(player, camera, gameTime);
+        gameplayDebugUI.UpdateInfo(player, camera, world, worldGeneration, physicsDebugRenderer, gameTime);
     }
 
     public override void Draw(GameTime gameTime)
@@ -206,10 +207,10 @@ public class GameplayDebugUI : Panel
         Dock(Gum.Wireframe.Dock.Fill);
 
         panel = new StackPanel();
-        panel.X = 16;
-        panel.Y = 16;
-        panel.Width = -32;
-        panel.Height = -32;
+        panel.X = 32;
+        panel.Y = 32;
+        panel.Width = -48;
+        panel.Height = -48;
 
         title = new Label{
             Text = "========== DEBUG MODE (press F5 to disable) ==========\n",
@@ -236,6 +237,7 @@ public class GameplayDebugUI : Panel
         panel.AddChild(info);
 
         AddChild(panel);
+        IsVisible = false;
     }
 
     public void Update()
@@ -253,6 +255,8 @@ public class GameplayDebugUI : Panel
             if (debugNavigatorState > DebugNavigatorState.Game) debugNavigatorState = DebugNavigatorState.Player;
             UpdateNavigator();
         }
+
+        if (keyboardState.WasKeyPressed(Keys.F5)) IsVisible = !IsVisible;
     }
 
     public void UpdateNavigator()
@@ -264,7 +268,7 @@ public class GameplayDebugUI : Panel
         navigator.Text = navigatorString;
     }
 
-    public void UpdateInfo(Player player, OrthographicCamera camera, GameTime gameTime)
+    public void UpdateInfo(Player player, OrthographicCamera camera, World world, WorldGeneration worldGeneration, PhysicsDebugRenderer physicsDebugRenderer, GameTime gameTime)
     {
         Vector2 roundedPos = new Vector2(
             MathF.Round(camera.Position.X),
@@ -272,6 +276,9 @@ public class GameplayDebugUI : Panel
         );
 
         Vector2 subpixelOffset = camera.Position - roundedPos;
+
+        KeyboardStateExtended keyboardState = KeyboardExtended.GetState();
+        if (keyboardState.WasKeyPressed(Keys.F6)) physicsDebugRenderer.Enabled = !physicsDebugRenderer.Enabled;
 
         info.Text = debugNavigatorState switch {
             DebugNavigatorState.Player => $"""
@@ -291,13 +298,26 @@ public class GameplayDebugUI : Panel
                 -(1f + subpixelOffset.Y * camera.Zoom) * Core.GraphicsDevice.Viewport.Width / camera.BoundingRectangle.Width - 2
             )}
             """,
+            DebugNavigatorState.World => $"""
+            TileSize: {worldGeneration.TileSize}
+            WorldSeed: {worldGeneration.currentSeed}
+            WorldSize: {new Vector2(worldGeneration.Width * worldGeneration.TileSize, worldGeneration.Height * worldGeneration.TileSize)}
+            RoomCount: {worldGeneration.RoomCount}
+            CandidateRoomCount: {worldGeneration.CandidateRoomCount}
+            MainRoom: {new Vector2(worldGeneration.GetMainRoom().CenterX * worldGeneration.TileSize, worldGeneration.GetMainRoom().CenterY * worldGeneration.TileSize)}
+            """,
+            DebugNavigatorState.Colliders => $"""
+            DrawColliderGizmos: {physicsDebugRenderer.Enabled} (press F6 to enable/disable)
+            ContactCount: {world.ContactCount}
+            ProxyCount: {world.ProxyCount}
+            """,
             DebugNavigatorState.Game => $"""
             FPS: {FpsCounter.CurrentFps}
             GameResolution: {Core.GraphicsDevice.Viewport.Width} X {Core.GraphicsDevice.Viewport.Height}
             DisplayResolution: {GraphicsAdapter.DefaultAdapter.CurrentDisplayMode.Width} X {GraphicsAdapter.DefaultAdapter.CurrentDisplayMode.Height}
             ActiveGPU: {Core.GraphicsDevice.Adapter.Description}
             """,
-            _ => "Nothing"
+            _ => "Nothing to see here, unfortunately"
         };
     }
 }
