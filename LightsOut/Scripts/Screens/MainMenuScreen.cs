@@ -1,18 +1,17 @@
 using Microsoft.Xna.Framework;
 using MonoGameLibrary;
 using Gum.Forms.Controls;
+using MonoGame.Extended.Screens;
 
 namespace LightsOut.Scripts.Screens;
 
-public class MainMenuScreen : MonoGameGameScreenGum
+public sealed class MainMenuScreen : GameScreen
 {
 
     public MainMenuScreen(Game game) : base(game) { }
 
     public override void Initialize()
     {
-        GumUI.Initialize(Core.Instance, Gum.Forms.DefaultVisualsVersion.Newest);
-
         Button btn = new Button();
         btn.AddToRoot();
         btn.X = 50;
@@ -34,11 +33,9 @@ public class MainMenuScreen : MonoGameGameScreenGum
     }
 
     public override void Update(GameTime gameTime) {
-        GumUI.Update(gameTime);
     }
 
     public override void Draw(GameTime gameTime) {
         GraphicsDevice.Clear(Color.CornflowerBlue);
-        GumUI.Draw();
     }
 }

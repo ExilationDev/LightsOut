@@ -14,6 +14,12 @@
 
 #---------------------------------- Content ---------------------------------#
 
+#begin fonts/jersey_10_0.png
+/copy:fonts/jersey_10_0.png
+
+#begin fonts/jersey_10.fnt
+/copy:fonts/jersey_10.fnt
+
 #begin sprites/data/caverns_tileset.tsx
 /importer:TilemapTilesetImporter
 /processor:TilemapTilesetProcessor
