@@ -8,25 +8,31 @@ using MonoGame.Extended.Tilemaps;
 
 namespace LightsOut.Scripts.WorldGen;
 
-class WorldGeneration : ITileSource
+public class WorldGeneration : ITileSource
 {
     public readonly DungeonGrid grid;
+    public readonly int currentSeed;
+    public readonly Random masterRng;
 
     DungeonGenerator generator;
-    Random masterRng;
-
     DungeonObject? mainRoom;
 
     public int Width => grid.Width;
     public int Height => grid.Height;
     public TilemapTileset Tileset { get; set; }
+    public int RoomCount { get => generator.Rooms.Count; }
+    public int CandidateRoomCount { get => generator.CandidateRooms.Count; }
+    public int TileSize { get; }
 
     public WorldGeneration(int seed, int tileSize = 16) {
-        masterRng = new Random(seed);
+        currentSeed = seed;
+        masterRng = new Random(currentSeed);
         generator = new DungeonGenerator(masterRng, tileSize);
 
         grid = generator.Generate(300, 300, 100, 5, 20, 0.15);
         mainRoom = generator.CandidateRooms[masterRng.Next(generator.CandidateRooms.Count)];
+
+        TileSize = tileSize;
     }
 
     // if main room hasn't been set up yet, get the first listed candidate room instead
