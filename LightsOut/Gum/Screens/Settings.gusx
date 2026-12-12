@@ -1,0 +1,1210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScreenSave xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Name>Settings</Name>
+  <State>
+    <Name>Default</Name>
+    <Variable Type="int" Name="DialogOverlay.FillAlpha" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="int" Name="DialogOverlay.FillBlue" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">48</Value>
+    </Variable>
+    <Variable Type="int" Name="DialogOverlay.FillGreen" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">24</Value>
+    </Variable>
+    <Variable Type="int" Name="DialogOverlay.FillRed" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">11</Value>
+    </Variable>
+    <Variable Type="float" Name="DialogOverlay.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">108</Value>
+    </Variable>
+    <Variable Type="string" Name="DialogOverlay.Parent" Category="Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">DialogRoot</Value>
+    </Variable>
+    <Variable Type="float" Name="DialogOverlay.StrokeWidth" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="bool" Name="DialogOverlay.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="float" Name="DialogOverlay.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">192</Value>
+    </Variable>
+    <Variable Type="float" Name="DialogOverlay.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="float" Name="DialogOverlay.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="float" Name="DialogRoot.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">108</Value>
+    </Variable>
+    <Variable Type="bool" Name="DialogRoot.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="float" Name="DialogRoot.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">192</Value>
+    </Variable>
+    <Variable Type="float" Name="DialogRoot.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="float" Name="DialogRoot.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsBack.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">12</Value>
+    </Variable>
+    <Variable Type="string" Name="SettingsBack.Parent" Category="Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">SettingsDialog</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsBack.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsBack.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">52</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsBack.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">49</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsBack.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">58</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsBackNormal.Alpha2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsBackNormal.Blue2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">143</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsBackNormal.FillAlpha" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsBackNormal.FillBlue" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">61</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsBackNormal.FillGreen" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">39</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsBackNormal.FillRed" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">49</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsBackNormal.Green2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">108</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsBackNormal.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">12</Value>
+    </Variable>
+    <Variable Type="string" Name="SettingsBackNormal.Parent" Category="Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">SettingsBack</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsBackNormal.Red2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">123</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsBackNormal.StrokeWidth" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsBackNormal.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsBackNormal.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">52</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsBackNormal.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsBackNormal.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsBackSelected.Alpha2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsBackSelected.Blue2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">239</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsBackSelected.FillAlpha" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsBackSelected.FillBlue" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">105</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsBackSelected.FillGreen" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">71</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsBackSelected.FillRed" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">88</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsBackSelected.Green2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">210</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsBackSelected.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">12</Value>
+    </Variable>
+    <Variable Type="string" Name="SettingsBackSelected.Parent" Category="Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">SettingsBack</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsBackSelected.Red2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">226</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsBackSelected.StrokeWidth" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsBackSelected.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsBackSelected.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">52</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsBackSelected.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsBackSelected.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsBackText.Alpha" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsBackText.Blue" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable IsFile="true" Type="string" Name="SettingsBackText.CustomFontFile" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/PressStart2PDialog.fnt</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsBackText.FontScale" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsBackText.Green" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsBackText.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">6</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsBackText.HeightUnits" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsBackText.HorizontalAlignment" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:int">1</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsBackText.LineHeightMultiplier" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsBackText.LocalizeText" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="string" Name="SettingsBackText.Parent" Category="Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">SettingsBack</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsBackText.Red" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="string" Name="SettingsBackText.Text" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:string">BACK</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsBackText.UseCustomFont" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsBackText.UseFontSmoothing" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsBackText.VerticalAlignment" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsBackText.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsBackText.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">52</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsBackText.WidthUnits" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsBackText.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsBackText.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">3</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsDialog.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">74</Value>
+    </Variable>
+    <Variable Type="string" Name="SettingsDialog.Parent" Category="Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">DialogRoot</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsDialog.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsDialog.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">150</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsDialog.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">21</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsDialog.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">17</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsDialogDetail.Alpha" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsDialogDetail.Blue" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">220</Value>
+    </Variable>
+    <Variable IsFile="true" Type="string" Name="SettingsDialogDetail.CustomFontFile" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/PressStart2PDialog.fnt</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsDialogDetail.FontScale" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsDialogDetail.Green" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">199</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsDialogDetail.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">6</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsDialogDetail.HeightUnits" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsDialogDetail.HorizontalAlignment" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:int">1</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsDialogDetail.LineHeightMultiplier" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsDialogDetail.LocalizeText" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="string" Name="SettingsDialogDetail.Parent" Category="Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">SettingsDialog</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsDialogDetail.Red" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">211</Value>
+    </Variable>
+    <Variable Type="string" Name="SettingsDialogDetail.Text" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:string">SOUND AND VISUAL OPTIONS</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsDialogDetail.UseCustomFont" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsDialogDetail.UseFontSmoothing" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsDialogDetail.VerticalAlignment" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsDialogDetail.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsDialogDetail.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">150</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsDialogDetail.WidthUnits" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsDialogDetail.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsDialogDetail.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">16</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsDialogHint.Alpha" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsDialogHint.Blue" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">220</Value>
+    </Variable>
+    <Variable IsFile="true" Type="string" Name="SettingsDialogHint.CustomFontFile" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/PressStart2PDialog.fnt</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsDialogHint.FontScale" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsDialogHint.Green" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">199</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsDialogHint.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">6</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsDialogHint.HeightUnits" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsDialogHint.HorizontalAlignment" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:int">1</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsDialogHint.LineHeightMultiplier" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsDialogHint.LocalizeText" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="string" Name="SettingsDialogHint.Parent" Category="Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">SettingsDialog</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsDialogHint.Red" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">211</Value>
+    </Variable>
+    <Variable Type="string" Name="SettingsDialogHint.Text" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:string">ESC TO RETURN</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsDialogHint.UseCustomFont" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsDialogHint.UseFontSmoothing" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsDialogHint.VerticalAlignment" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsDialogHint.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsDialogHint.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">150</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsDialogHint.WidthUnits" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsDialogHint.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsDialogHint.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">34</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsDialogPanel.Alpha2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsDialogPanel.Blue2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">177</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsDialogPanel.FillAlpha" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsDialogPanel.FillBlue" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">48</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsDialogPanel.FillGreen" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">24</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsDialogPanel.FillRed" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">11</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsDialogPanel.Green2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">137</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsDialogPanel.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">74</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsDialogPanel.IsFilled" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="string" Name="SettingsDialogPanel.Parent" Category="Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">SettingsDialog</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsDialogPanel.Red2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">153</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsDialogPanel.StrokeWidth" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsDialogPanel.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsDialogPanel.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">150</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsDialogPanel.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsDialogPanel.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsDialogTitle.Alpha" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsDialogTitle.Blue" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable IsFile="true" Type="string" Name="SettingsDialogTitle.CustomFontFile" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/PressStart2PDialog.fnt</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsDialogTitle.FontScale" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsDialogTitle.Green" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsDialogTitle.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">6</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsDialogTitle.HeightUnits" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsDialogTitle.HorizontalAlignment" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:int">1</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsDialogTitle.LineHeightMultiplier" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsDialogTitle.LocalizeText" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="string" Name="SettingsDialogTitle.Parent" Category="Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">SettingsDialog</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsDialogTitle.Red" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="string" Name="SettingsDialogTitle.Text" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:string">SETTINGS</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsDialogTitle.UseCustomFont" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsDialogTitle.UseFontSmoothing" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsDialogTitle.VerticalAlignment" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsDialogTitle.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsDialogTitle.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">150</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsDialogTitle.WidthUnits" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsDialogTitle.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsDialogTitle.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">7</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsMusic.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">9</Value>
+    </Variable>
+    <Variable Type="string" Name="SettingsMusic.Parent" Category="Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">SettingsDialog</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsMusic.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsMusic.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">108</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsMusic.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">21</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsMusic.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">35</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsMusicNormal.Alpha2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsMusicNormal.Blue2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">143</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsMusicNormal.FillAlpha" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsMusicNormal.FillBlue" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">61</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsMusicNormal.FillGreen" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">39</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsMusicNormal.FillRed" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">49</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsMusicNormal.Green2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">108</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsMusicNormal.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">9</Value>
+    </Variable>
+    <Variable Type="string" Name="SettingsMusicNormal.Parent" Category="Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">SettingsMusic</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsMusicNormal.Red2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">123</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsMusicNormal.StrokeWidth" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsMusicNormal.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsMusicNormal.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">108</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsMusicNormal.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsMusicNormal.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsMusicOffText.Alpha" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsMusicOffText.Blue" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable IsFile="true" Type="string" Name="SettingsMusicOffText.CustomFontFile" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/PressStart2PDialog.fnt</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsMusicOffText.FontScale" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsMusicOffText.Green" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsMusicOffText.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">6</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsMusicOffText.HeightUnits" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsMusicOffText.HorizontalAlignment" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:int">1</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsMusicOffText.LineHeightMultiplier" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsMusicOffText.LocalizeText" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="string" Name="SettingsMusicOffText.Parent" Category="Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">SettingsMusic</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsMusicOffText.Red" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="string" Name="SettingsMusicOffText.Text" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:string">MUSIC: OFF</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsMusicOffText.UseCustomFont" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsMusicOffText.UseFontSmoothing" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsMusicOffText.VerticalAlignment" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsMusicOffText.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsMusicOffText.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">108</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsMusicOffText.WidthUnits" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsMusicOffText.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsMusicOffText.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">3</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsMusicSelected.Alpha2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsMusicSelected.Blue2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">239</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsMusicSelected.FillAlpha" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsMusicSelected.FillBlue" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">105</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsMusicSelected.FillGreen" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">71</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsMusicSelected.FillRed" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">88</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsMusicSelected.Green2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">210</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsMusicSelected.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">9</Value>
+    </Variable>
+    <Variable Type="string" Name="SettingsMusicSelected.Parent" Category="Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">SettingsMusic</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsMusicSelected.Red2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">226</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsMusicSelected.StrokeWidth" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsMusicSelected.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsMusicSelected.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">108</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsMusicSelected.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsMusicSelected.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsMusicText.Alpha" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsMusicText.Blue" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable IsFile="true" Type="string" Name="SettingsMusicText.CustomFontFile" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/PressStart2PDialog.fnt</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsMusicText.FontScale" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsMusicText.Green" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsMusicText.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">6</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsMusicText.HeightUnits" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsMusicText.HorizontalAlignment" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:int">1</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsMusicText.LineHeightMultiplier" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsMusicText.LocalizeText" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="string" Name="SettingsMusicText.Parent" Category="Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">SettingsMusic</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsMusicText.Red" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="string" Name="SettingsMusicText.Text" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:string">MUSIC: ON</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsMusicText.UseCustomFont" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsMusicText.UseFontSmoothing" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsMusicText.VerticalAlignment" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsMusicText.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsMusicText.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">108</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsMusicText.WidthUnits" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsMusicText.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsMusicText.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">3</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsSfx.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">9</Value>
+    </Variable>
+    <Variable Type="string" Name="SettingsSfx.Parent" Category="Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">SettingsDialog</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsSfx.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsSfx.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">108</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsSfx.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">21</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsSfx.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">24</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsSfxNormal.Alpha2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsSfxNormal.Blue2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">143</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsSfxNormal.FillAlpha" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsSfxNormal.FillBlue" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">61</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsSfxNormal.FillGreen" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">39</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsSfxNormal.FillRed" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">49</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsSfxNormal.Green2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">108</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsSfxNormal.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">9</Value>
+    </Variable>
+    <Variable Type="string" Name="SettingsSfxNormal.Parent" Category="Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">SettingsSfx</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsSfxNormal.Red2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">123</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsSfxNormal.StrokeWidth" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsSfxNormal.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsSfxNormal.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">108</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsSfxNormal.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsSfxNormal.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsSfxOffText.Alpha" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsSfxOffText.Blue" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable IsFile="true" Type="string" Name="SettingsSfxOffText.CustomFontFile" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/PressStart2PDialog.fnt</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsSfxOffText.FontScale" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsSfxOffText.Green" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsSfxOffText.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">6</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsSfxOffText.HeightUnits" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsSfxOffText.HorizontalAlignment" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:int">1</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsSfxOffText.LineHeightMultiplier" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsSfxOffText.LocalizeText" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="string" Name="SettingsSfxOffText.Parent" Category="Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">SettingsSfx</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsSfxOffText.Red" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="string" Name="SettingsSfxOffText.Text" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:string">SFX: OFF</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsSfxOffText.UseCustomFont" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsSfxOffText.UseFontSmoothing" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsSfxOffText.VerticalAlignment" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsSfxOffText.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsSfxOffText.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">108</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsSfxOffText.WidthUnits" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsSfxOffText.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsSfxOffText.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">3</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsSfxSelected.Alpha2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsSfxSelected.Blue2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">239</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsSfxSelected.FillAlpha" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsSfxSelected.FillBlue" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">105</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsSfxSelected.FillGreen" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">71</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsSfxSelected.FillRed" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">88</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsSfxSelected.Green2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">210</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsSfxSelected.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">9</Value>
+    </Variable>
+    <Variable Type="string" Name="SettingsSfxSelected.Parent" Category="Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">SettingsSfx</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsSfxSelected.Red2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">226</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsSfxSelected.StrokeWidth" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsSfxSelected.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsSfxSelected.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">108</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsSfxSelected.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsSfxSelected.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsSfxText.Alpha" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsSfxText.Blue" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable IsFile="true" Type="string" Name="SettingsSfxText.CustomFontFile" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/PressStart2PDialog.fnt</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsSfxText.FontScale" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsSfxText.Green" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsSfxText.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">6</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsSfxText.HeightUnits" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsSfxText.HorizontalAlignment" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:int">1</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsSfxText.LineHeightMultiplier" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsSfxText.LocalizeText" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="string" Name="SettingsSfxText.Parent" Category="Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">SettingsSfx</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsSfxText.Red" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="string" Name="SettingsSfxText.Text" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:string">SFX: ON</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsSfxText.UseCustomFont" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsSfxText.UseFontSmoothing" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsSfxText.VerticalAlignment" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsSfxText.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsSfxText.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">108</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsSfxText.WidthUnits" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsSfxText.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsSfxText.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">3</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsVfx.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">9</Value>
+    </Variable>
+    <Variable Type="string" Name="SettingsVfx.Parent" Category="Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">SettingsDialog</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsVfx.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsVfx.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">108</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsVfx.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">21</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsVfx.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">46</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsVfxNormal.Alpha2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsVfxNormal.Blue2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">143</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsVfxNormal.FillAlpha" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsVfxNormal.FillBlue" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">61</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsVfxNormal.FillGreen" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">39</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsVfxNormal.FillRed" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">49</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsVfxNormal.Green2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">108</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsVfxNormal.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">9</Value>
+    </Variable>
+    <Variable Type="string" Name="SettingsVfxNormal.Parent" Category="Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">SettingsVfx</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsVfxNormal.Red2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">123</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsVfxNormal.StrokeWidth" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsVfxNormal.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsVfxNormal.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">108</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsVfxNormal.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsVfxNormal.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsVfxOffText.Alpha" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsVfxOffText.Blue" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable IsFile="true" Type="string" Name="SettingsVfxOffText.CustomFontFile" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/PressStart2PDialog.fnt</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsVfxOffText.FontScale" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsVfxOffText.Green" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsVfxOffText.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">6</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsVfxOffText.HeightUnits" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsVfxOffText.HorizontalAlignment" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:int">1</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsVfxOffText.LineHeightMultiplier" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsVfxOffText.LocalizeText" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="string" Name="SettingsVfxOffText.Parent" Category="Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">SettingsVfx</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsVfxOffText.Red" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="string" Name="SettingsVfxOffText.Text" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:string">VFX: OFF</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsVfxOffText.UseCustomFont" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsVfxOffText.UseFontSmoothing" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsVfxOffText.VerticalAlignment" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsVfxOffText.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsVfxOffText.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">108</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsVfxOffText.WidthUnits" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsVfxOffText.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsVfxOffText.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">3</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsVfxSelected.Alpha2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsVfxSelected.Blue2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">239</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsVfxSelected.FillAlpha" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsVfxSelected.FillBlue" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">105</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsVfxSelected.FillGreen" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">71</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsVfxSelected.FillRed" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">88</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsVfxSelected.Green2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">210</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsVfxSelected.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">9</Value>
+    </Variable>
+    <Variable Type="string" Name="SettingsVfxSelected.Parent" Category="Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">SettingsVfx</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsVfxSelected.Red2" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">226</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsVfxSelected.StrokeWidth" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsVfxSelected.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsVfxSelected.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">108</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsVfxSelected.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsVfxSelected.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsVfxText.Alpha" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsVfxText.Blue" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable IsFile="true" Type="string" Name="SettingsVfxText.CustomFontFile" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:string">Fonts/PressStart2P/PressStart2PDialog.fnt</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsVfxText.FontScale" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsVfxText.Green" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsVfxText.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">6</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsVfxText.HeightUnits" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsVfxText.HorizontalAlignment" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:int">1</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsVfxText.LineHeightMultiplier" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:float">1</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsVfxText.LocalizeText" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="string" Name="SettingsVfxText.Parent" Category="Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">SettingsVfx</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsVfxText.Red" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="string" Name="SettingsVfxText.Text" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:string">VFX: ON</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsVfxText.UseCustomFont" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsVfxText.UseFontSmoothing" Category="Font" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsVfxText.VerticalAlignment" Category="Text" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="bool" Name="SettingsVfxText.Visible" Category="States and Visibility" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsVfxText.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">108</Value>
+    </Variable>
+    <Variable Type="int" Name="SettingsVfxText.WidthUnits" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsVfxText.X" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">0</Value>
+    </Variable>
+    <Variable Type="float" Name="SettingsVfxText.Y" Category="Position" SetsValue="true">
+      <Value xsi:type="xsd:float">3</Value>
+    </Variable>
+  </State>
+  <Instance Name="DialogRoot" BaseType="Container" />
+  <Instance Name="DialogOverlay" BaseType="Rectangle" />
+  <Instance Name="SettingsDialog" BaseType="Container" />
+  <Instance Name="SettingsDialogPanel" BaseType="Rectangle" />
+  <Instance Name="SettingsDialogTitle" BaseType="Text" />
+  <Instance Name="SettingsDialogDetail" BaseType="Text" />
+  <Instance Name="SettingsDialogHint" BaseType="Text" />
+  <Instance Name="SettingsSfx" BaseType="Container" />
+  <Instance Name="SettingsSfxNormal" BaseType="Rectangle" />
+  <Instance Name="SettingsSfxSelected" BaseType="Rectangle" />
+  <Instance Name="SettingsSfxText" BaseType="Text" />
+  <Instance Name="SettingsSfxOffText" BaseType="Text" />
+  <Instance Name="SettingsMusic" BaseType="Container" />
+  <Instance Name="SettingsMusicNormal" BaseType="Rectangle" />
+  <Instance Name="SettingsMusicSelected" BaseType="Rectangle" />
+  <Instance Name="SettingsMusicText" BaseType="Text" />
+  <Instance Name="SettingsMusicOffText" BaseType="Text" />
+  <Instance Name="SettingsVfx" BaseType="Container" />
+  <Instance Name="SettingsVfxNormal" BaseType="Rectangle" />
+  <Instance Name="SettingsVfxSelected" BaseType="Rectangle" />
+  <Instance Name="SettingsVfxText" BaseType="Text" />
+  <Instance Name="SettingsVfxOffText" BaseType="Text" />
+  <Instance Name="SettingsBack" BaseType="Container" />
+  <Instance Name="SettingsBackNormal" BaseType="Rectangle" />
+  <Instance Name="SettingsBackSelected" BaseType="Rectangle" />
+  <Instance Name="SettingsBackText" BaseType="Text" />
+  <Behaviors />
+</ScreenSave>
