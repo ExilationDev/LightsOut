@@ -3,13 +3,16 @@ using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using MonoGame.Extended.Graphics;
 
-namespace LightsOut.Scripts;
+namespace LightsOut.Scripts.Entities;
 
 /// <summary>
 /// An abstract object used to define the entities for the game.
 /// </summary>
 public abstract class Entity
 {
+    protected EntityData entityData;
+
+    protected float entityHealth;
     protected float entitySpeed = 5;
     protected Vector2 entityPosition;
 
@@ -20,7 +23,7 @@ public abstract class Entity
     /// <summary>
     /// Used to load necessary content before calling Update() and Draw(). Must be called from the main process.
     /// </summary>
-    public abstract void LoadContent(ContentManager content);
+    public abstract void LoadContent(ContentManager content, (EntityData entityData, AnimatedSprite animatedSprite) data);
 
     /// <summary>
     /// Updates every frame. Must be called from the main process.

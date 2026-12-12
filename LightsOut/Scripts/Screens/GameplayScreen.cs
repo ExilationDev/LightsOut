@@ -3,6 +3,7 @@ using Gum.Forms.Controls;
 using Gum.GueDeriving;
 using LightsOut.Scripts.Debug;
 using LightsOut.Scripts.DualGridSystem;
+using LightsOut.Scripts.Entities;
 using LightsOut.Scripts.Physics;
 using LightsOut.Scripts.Renderers;
 using LightsOut.Scripts.WorldGen;
@@ -24,7 +25,10 @@ public sealed class GameplayScreen : GameScreen
     private const int fixedHeight = 270;
 
     private World world;
+
     private Player player;
+    private EntityDataManager entityDataManager;
+
     private OrthographicCamera camera;
 
     private BoxingViewportAdapter viewportAdapter;
@@ -68,10 +72,12 @@ public sealed class GameplayScreen : GameScreen
 
     public override void LoadContent()
     {
-        player.LoadContent(Content);
+        entityDataManager = new EntityDataManager(Content);
+        player.LoadContent(Content, entityDataManager.CreateEntityVisuals("sprites/data/entities/jessiee_entity_data", "idle_back"));
+
         worldGeneration.LoadContent(Content);
-        cavernsDualGridTilemap.LoadContent(Content, "sprites/data/caverns_tileset");
-        dungeonsDualGridTilemap.LoadContent(Content, "sprites/data/dungeonV2_tileset");
+        cavernsDualGridTilemap.LoadContent(Content, "sprites/data/tilesets/caverns_tileset");
+        dungeonsDualGridTilemap.LoadContent(Content, "sprites/data/tilesets/dungeonV2_tileset");
         player.playerPhysicsController.Teleport(new Vector2(worldGeneration.GetMainRoom().CenterX, worldGeneration.GetMainRoom().CenterY));
 
         renderTarget = new RenderTarget2D(GraphicsDevice, fixedWidth + 2, fixedHeight + 2);
@@ -193,6 +199,7 @@ public class GameplayDebugUI : Panel
     }
 
     private DebugNavigatorState debugNavigatorState;
+    KeyboardStateExtended keyboardState;
 
     StackPanel panel;
     Label title;
@@ -242,7 +249,8 @@ public class GameplayDebugUI : Panel
 
     public void Update()
     {
-        KeyboardStateExtended keyboardState = KeyboardExtended.GetState();
+        keyboardState = Game1.KeyboardStateExtended;
+
         if (keyboardState.WasKeyPressed(Keys.F1))
         {
             debugNavigatorState--;
@@ -277,7 +285,6 @@ public class GameplayDebugUI : Panel
 
         Vector2 subpixelOffset = camera.Position - roundedPos;
 
-        KeyboardStateExtended keyboardState = KeyboardExtended.GetState();
         if (keyboardState.WasKeyPressed(Keys.F6)) physicsDebugRenderer.Enabled = !physicsDebugRenderer.Enabled;
 
         info.Text = debugNavigatorState switch {

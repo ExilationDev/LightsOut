@@ -20,35 +20,39 @@
 #begin fonts/jersey_10.fnt
 /copy:fonts/jersey_10.fnt
 
-#begin sprites/data/caverns_tileset.tsx
+#begin sprites/data/entities/jessiee_entity_data.json
+/importer:JsonContentImporter
+/processor:JsonContentProcessor
+/processorParam:ContentType=LightsOut.Scripts.Entities.EntityDataReader, LightsOut
+/processorParam:Version=6.1.1.0
+/build:sprites/data/entities/jessiee_entity_data.json;sprites/data/entities/jessiee_entity_data
+
+#begin sprites/data/entities/jessiee.json
+/copy:sprites/data/entities/jessiee.json;sprites/data/entities/jessiee
+
+#begin sprites/data/tilesets/caverns_tileset.tsx
 /importer:TilemapTilesetImporter
 /processor:TilemapTilesetProcessor
 /processorParam:Version=6.1.1.0
-/build:sprites/data/caverns_tileset.tsx
+/build:sprites/data/tilesets/caverns_tileset.tsx;sprites/data/tilesets/caverns_tileset
 
-#begin sprites/data/dungeon_tileset.tsx
+#begin sprites/data/tilesets/dungeon_tileset.tsx
 /importer:TilemapTilesetImporter
 /processor:TilemapTilesetProcessor
 /processorParam:Version=6.1.1.0
-/build:sprites/data/dungeon_tileset.tsx;sprites/data/dungeon_tileset
+/build:sprites/data/tilesets/dungeon_tileset.tsx;sprites/data/tilesets/dungeon_tileset
 
-#begin sprites/data/dungeongen_tileset1.tsx
+#begin sprites/data/tilesets/dungeongen_tileset1.tsx
 /importer:TilemapTilesetImporter
 /processor:TilemapTilesetProcessor
 /processorParam:Version=6.1.1.0
-/build:sprites/data/dungeongen_tileset1.tsx
+/build:sprites/data/tilesets/dungeongen_tileset1.tsx;sprites/data/tilesets/dungeongen_tileset1
 
-#begin sprites/data/dungeonV2_tileset.tsx
+#begin sprites/data/tilesets/dungeonV2_tileset.tsx
 /importer:TilemapTilesetImporter
 /processor:TilemapTilesetProcessor
 /processorParam:Version=6.1.1.0
-/build:sprites/data/dungeonV2_tileset.tsx;sprites/data/dungeonV2_tileset
-
-#begin sprites/data/jessiee.json
-/importer:TexturePackerJsonImporter
-/processor:TexturePackerProcessor
-/processorParam:Version=6.1.1.0
-/build:sprites/data/jessiee.json
+/build:sprites/data/tilesets/dungeonV2_tileset.tsx;sprites/data/tilesets/dungeonV2_tileset
 
 #begin sprites/player/jessiee_spritesheet.ase
 /importer:OpenAssetImporter

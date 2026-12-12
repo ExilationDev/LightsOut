@@ -1,0 +1,193 @@
+{
+    "name": "jessiee",
+    "spriteAtlas": "sprites/data/jessiee",
+    "health": 250,
+    "animations": {
+        "idle_back": {
+            "isLooping": true,
+            "frames": [
+                {
+                    "region": "jessiee_idle_back_001",
+                    "duration": 0.4
+                },
+                {
+                    "region": "jessiee_idle_back_002",
+                    "duration": 0.2
+                },
+                {
+                    "region": "jessiee_idle_back_003",
+                    "duration": 0.2
+                },
+                {
+                    "region": "jessiee_idle_back_004",
+                    "duration": 0.2
+                },
+                {
+                    "region": "jessiee_idle_back_005",
+                    "duration": 0.2
+                },
+                {
+                    "region": "jessiee_idle_back_006",
+                    "duration": 0.2
+                },
+                {
+                    "region": "jessiee_idle_back_007",
+                    "duration": 0.2
+                }
+            ]
+        },
+        "idle_side": {
+            "isLooping": true,
+            "frames": [
+                {
+                    "region": "jessiee_idle_side_001",
+                    "duration": 0.4
+                },
+                {
+                    "region": "jessiee_idle_side_002",
+                    "duration": 0.2
+                },
+                {
+                    "region": "jessiee_idle_side_003",
+                    "duration": 0.2
+                },
+                {
+                    "region": "jessiee_idle_side_004",
+                    "duration": 0.2
+                },
+                {
+                    "region": "jessiee_idle_side_005",
+                    "duration": 0.2
+                },
+                {
+                    "region": "jessiee_idle_side_006",
+                    "duration": 0.2
+                },
+                {
+                    "region": "jessiee_idle_side_007",
+                    "duration": 0.2
+                }
+            ]
+        },
+        "idle_front": {
+            "isLooping": true,
+            "frames": [
+                {
+                    "region": "jessiee_idle_front_001",
+                    "duration": 0.4
+                },
+                {
+                    "region": "jessiee_idle_front_002",
+                    "duration": 0.2
+                },
+                {
+                    "region": "jessiee_idle_front_003",
+                    "duration": 0.2
+                },
+                {
+                    "region": "jessiee_idle_front_004",
+                    "duration": 0.2
+                },
+                {
+                    "region": "jessiee_idle_front_005",
+                    "duration": 0.2
+                },
+                {
+                    "region": "jessiee_idle_front_006",
+                    "duration": 0.2
+                },
+                {
+                    "region": "jessiee_idle_front_007",
+                    "duration": 0.2
+                }
+            ]
+        },
+        "walk_back": {
+            "isLooping": true,
+            "frames": [
+                {
+                    "region": "jessiee_walk_back_001",
+                    "duration": 0.2
+                },
+                {
+                    "region": "jessiee_walk_back_002",
+                    "duration": 0.2
+                },
+                {
+                    "region": "jessiee_walk_back_003",
+                    "duration": 0.2
+                },
+                {
+                    "region": "jessiee_walk_back_004",
+                    "duration": 0.2
+                },
+                {
+                    "region": "jessiee_walk_back_005",
+                    "duration": 0.2
+                },
+                {
+                    "region": "jessiee_walk_back_006",
+                    "duration": 0.2
+                }
+            ]
+        },
+        "walk_side": {
+            "isLooping": true,
+            "frames": [
+                {
+                    "region": "jessiee_walk_side_001",
+                    "duration": 0.2
+                },
+                {
+                    "region": "jessiee_walk_side_002",
+                    "duration": 0.2
+                },
+                {
+                    "region": "jessiee_walk_side_003",
+                    "duration": 0.2
+                },
+                {
+                    "region": "jessiee_walk_side_004",
+                    "duration": 0.2
+                },
+                {
+                    "region": "jessiee_walk_side_005",
+                    "duration": 0.2
+                },
+                {
+                    "region": "jessiee_walk_side_006",
+                    "duration": 0.2
+                }
+            ]
+        },
+        "walk_front": {
+            "isLooping": true,
+            "frames": [
+                {
+                    "region": "jessiee_walk_front_001",
+                    "duration": 0.2
+                },
+                {
+                    "region": "jessiee_walk_front_002",
+                    "duration": 0.2
+                },
+                {
+                    "region": "jessiee_walk_front_003",
+                    "duration": 0.2
+                },
+                {
+                    "region": "jessiee_walk_front_004",
+                    "duration": 0.2
+                },
+                {
+                    "region": "jessiee_walk_front_005",
+                    "duration": 0.2
+                },
+                {
+                    "region": "jessiee_walk_front_006",
+                    "duration": 0.2
+                }
+            ]
+        }
+    }
+}
