@@ -20,15 +20,31 @@
 #begin fonts/jersey_10.fnt
 /copy:fonts/jersey_10.fnt
 
-#begin sprites/data/entities/jessiee_entity_data.json
+#begin sprites/data/entities/jessiee_atlas.json
+/importer:TexturePackerJsonImporter
+/processor:TexturePackerProcessor
+/processorParam:Version=6.1.1.0
+/build:sprites/data/entities/jessiee_atlas.json;sprites/data/entities/jessiee_atlas
+
+#begin sprites/data/entities/jessiee.json
 /importer:JsonContentImporter
 /processor:JsonContentProcessor
 /processorParam:ContentType=LightsOut.Scripts.Entities.EntityDataReader, LightsOut
 /processorParam:Version=6.1.1.0
-/build:sprites/data/entities/jessiee_entity_data.json;sprites/data/entities/jessiee_entity_data
+/build:sprites/data/entities/jessiee.json;sprites/data/entities/jessiee
 
-#begin sprites/data/entities/jessiee.json
-/copy:sprites/data/entities/jessiee.json;sprites/data/entities/jessiee
+#begin sprites/data/entities/squidspider_atlas.json
+/importer:TexturePackerJsonImporter
+/processor:TexturePackerProcessor
+/processorParam:Version=6.1.1.0
+/build:sprites/data/entities/squidspider_atlas.json;sprites/data/entities/squidspider_atlas
+
+#begin sprites/data/entities/squidspider.json
+/importer:JsonContentImporter
+/processor:JsonContentProcessor
+/processorParam:ContentType=LightsOut.Scripts.Entities.EntityDataReader, LightsOut
+/processorParam:Version=6.1.1.0
+/build:sprites/data/entities/squidspider.json;sprites/data/entities/squidspider
 
 #begin sprites/data/tilesets/caverns_tileset.tsx
 /importer:TilemapTilesetImporter
@@ -54,25 +70,18 @@
 /processorParam:Version=6.1.1.0
 /build:sprites/data/tilesets/dungeonV2_tileset.tsx;sprites/data/tilesets/dungeonV2_tileset
 
-#begin sprites/player/jessiee_spritesheet.ase
-/importer:OpenAssetImporter
-/processor:ModelProcessor
-/processorParam:ColorKeyColor=0,0,0,0
+#begin sprites/enemies/squidspider_spritesheet.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
 /processorParam:ColorKeyEnabled=True
-/processorParam:DefaultEffect=BasicEffect
-/processorParam:GenerateMipmaps=True
-/processorParam:GenerateTangentFrames=False
-/processorParam:PremultiplyTextureAlpha=True
-/processorParam:PremultiplyVertexColors=True
-/processorParam:ResizeTexturesToPowerOfTwo=False
-/processorParam:RotationX=0
-/processorParam:RotationY=0
-/processorParam:RotationZ=0
-/processorParam:Scale=1
-/processorParam:SwapWindingOrder=False
-/processorParam:TextureFormat=Compressed
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
-/build:sprites/player/jessiee_spritesheet.ase
+/build:sprites/enemies/squidspider_spritesheet.png
 
 #begin sprites/player/jessiee_spritesheet.png
 /importer:TextureImporter

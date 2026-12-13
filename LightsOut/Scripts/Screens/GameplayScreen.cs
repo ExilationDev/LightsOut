@@ -4,6 +4,7 @@ using Gum.GueDeriving;
 using LightsOut.Scripts.Debug;
 using LightsOut.Scripts.DualGridSystem;
 using LightsOut.Scripts.Entities;
+using LightsOut.Scripts.Pathfinding;
 using LightsOut.Scripts.Physics;
 using LightsOut.Scripts.Renderers;
 using LightsOut.Scripts.WorldGen;
@@ -26,8 +27,10 @@ public sealed class GameplayScreen : GameScreen
 
     private World world;
 
-    private Player player;
     private EntityDataManager entityDataManager;
+    private Player player;
+    private Enemy[] enemies = new Enemy[25];
+    private PathfindingGrid pathfindingGrid;
 
     private OrthographicCamera camera;
 
@@ -53,13 +56,22 @@ public sealed class GameplayScreen : GameScreen
 
     public override void Initialize()
     {
-        world = new World();
-        player = new Player(world);
         worldGeneration = new WorldGeneration(worldSeed);
+
         // worldGenerationRenderer = new GridRenderer(tileSize, Vector2.Zero);
         cavernsDualGridTilemap = new DualGridTilemap(worldGeneration.grid, DungeonTile.Path, DungeonTile.Room);
         dungeonsDualGridTilemap = new DualGridTilemap(worldGeneration.grid, DungeonTile.Room);
         dualGridTilemapRenderer = new GridRenderer(tileSize, new Vector2(-tileSize * 0.5f, -tileSize * 0.5f));
+
+        world = new World();
+        player = new Player(world);
+
+        pathfindingGrid = new PathfindingGrid(worldGeneration.grid, tileSize);
+        for (int i = 0; i < enemies.Length; i++)
+        {
+            enemies[i] = new Enemy(world, pathfindingGrid);
+        }
+
         collisionManager = new DungeonCollisionManager(world, worldGeneration.grid, tileSize);
         collisionManager.BuildAllChunks();
         
@@ -73,7 +85,13 @@ public sealed class GameplayScreen : GameScreen
     public override void LoadContent()
     {
         entityDataManager = new EntityDataManager(Content);
-        player.LoadContent(Content, entityDataManager.CreateEntityVisuals("sprites/data/entities/jessiee_entity_data", "idle_back"));
+        player.LoadContent(Content, entityDataManager.CreateEntityVisuals("sprites/data/entities/jessiee", "idle_back"));
+
+        foreach (Enemy enemy in enemies)
+        {
+            enemy.LoadContent(Content, entityDataManager.CreateEntityVisuals("sprites/data/entities/squidspider", "idle_back"));
+            enemy.enemyPhysicsController.Teleport(new Vector2(worldGeneration.GetMainRoom().CenterX, worldGeneration.GetMainRoom().CenterY));
+        }
 
         worldGeneration.LoadContent(Content);
         cavernsDualGridTilemap.LoadContent(Content, "sprites/data/tilesets/caverns_tileset");
@@ -96,8 +114,19 @@ public sealed class GameplayScreen : GameScreen
         float dt = (float)gameTime.ElapsedGameTime.TotalSeconds; // delta time
 
         player.Update(gameTime);
+        foreach (Enemy enemy in enemies)
+        {
+            enemy.Update(gameTime);
+        }
+
         world.Step(dt);
+
         player.PostPhysicsUpdate(gameTime);
+        foreach (Enemy enemy in enemies)
+        {
+            enemy.Target = player;
+            enemy.PostPhysicsUpdate(gameTime);
+        }
 
         float t = 1f - MathF.Exp(-10f * dt); // amount w/ delta time
 
@@ -160,9 +189,13 @@ public sealed class GameplayScreen : GameScreen
         Core.SpriteBatch.End();
 
         Matrix entityMatrix = GetSmoothEntityMatrix(scale);
-        Core.SpriteBatch.Begin(sortMode: SpriteSortMode.Deferred, samplerState: SamplerState.PointClamp, transformMatrix: entityMatrix);
+        Core.SpriteBatch.Begin(sortMode: SpriteSortMode.FrontToBack, samplerState: SamplerState.PointClamp, transformMatrix: entityMatrix);
         {
             player.Draw(Core.SpriteBatch);
+            foreach (Enemy enemy in enemies)
+            {
+                enemy.Draw(Core.SpriteBatch);
+            }
             physicsDebugRenderer.Draw(Core.SpriteBatch, world, 1f);
         }
         Core.SpriteBatch.End();

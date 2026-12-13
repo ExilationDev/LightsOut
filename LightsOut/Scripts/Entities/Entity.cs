@@ -10,11 +10,11 @@ namespace LightsOut.Scripts.Entities;
 /// </summary>
 public abstract class Entity
 {
-    protected EntityData entityData;
+    public EntityData entityData;
 
-    protected float entityHealth;
-    protected float entitySpeed = 5;
-    protected Vector2 entityPosition;
+    public float entityHealth;
+    public float entitySpeed = 5;
+    public Vector2 entityPosition;
 
     protected SpriteSheet spriteSheet;
     protected AnimatedSprite animatedSprite;

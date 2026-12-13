@@ -1,4 +1,5 @@
 ﻿using System;
+using LightsOut.Scripts.Effects;
 using LightsOut.Scripts.Physics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
@@ -32,6 +33,8 @@ public class Player : Entity
 
     public override void LoadContent(ContentManager content, (EntityData entityData, AnimatedSprite animatedSprite) data)
     {
+        entityHealth = data.entityData.Health;
+        entitySpeed = data.entityData.Speed;
         animatedSprite = data.animatedSprite;
 
         prevMovement = new Vector2(0, 1);
@@ -52,7 +55,12 @@ public class Player : Entity
 
     public override void Draw(SpriteBatch spriteBatch)
     {
-        spriteBatch.Draw(animatedSprite, entityPosition);
+        float entityFeetY = entityPosition.Y + animatedSprite.TextureRegion.Height;
+        animatedSprite.Depth = DepthHelper.GetYSortDepth(entityFeetY);
+        spriteBatch.Draw(
+            animatedSprite,
+            entityPosition
+        );
     }
 
     private void UpdateAnimation()
