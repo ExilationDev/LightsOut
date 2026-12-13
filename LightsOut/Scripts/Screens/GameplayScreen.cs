@@ -29,7 +29,7 @@ public sealed class GameplayScreen : GameScreen
 
     private EntityDataManager entityDataManager;
     private Player player;
-    private Enemy[] enemies = new Enemy[25];
+    private Enemy[] enemies = new Enemy[1];
     private PathfindingGrid pathfindingGrid;
 
     private OrthographicCamera camera;
