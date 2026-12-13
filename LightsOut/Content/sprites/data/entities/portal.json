@@ -1,0 +1,33 @@
+{
+    "name": "portal",
+    "spriteAtlas": "sprites/data/entities/portal_atlas",
+    "animations": {
+        "door_idle": {
+            "isLooping": true,
+            "frames": [
+                {
+                    "region": "door_idle_001",
+                    "duration": 1
+                }
+            ]
+        },
+        "door_open": {
+            "isLooping": true,
+            "frames": [
+                {
+                    "region": "door_open_001",
+                    "duration": 1
+                }
+            ]
+        },
+        "door_highlight": {
+            "isLooping": true,
+            "frames": [
+                {
+                    "region": "door_highlight_001",
+                    "duration": 1
+                }
+            ]
+        }
+    }
+}

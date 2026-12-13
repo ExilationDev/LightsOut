@@ -8,7 +8,6 @@ using Microsoft.Xna.Framework.Graphics;
 using MonoGame.Extended.Animations;
 using MonoGame.Extended.Graphics;
 using nkast.Aether.Physics2D.Dynamics;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace LightsOut.Scripts.Entities;
 
@@ -28,8 +27,9 @@ public class Enemy : Entity
 
     public EnemyPhysicsController enemyPhysicsController;
 
-    public Enemy(World world, PathfindingGrid pathfindingGrid)
+    public Enemy(World world, PathfindingGrid pathfindingGrid, Entity target)
     {
+        Target = target;
         this.pathfindingGrid = pathfindingGrid;
         enemyPhysicsController = new EnemyPhysicsController(world, entityPosition, radius: 0.2f, colliderOffsetPixels: new Vector2(0f, -2f));
         entityPosition = enemyPhysicsController.PixelPosition;
@@ -50,7 +50,7 @@ public class Enemy : Entity
 
     public override void Update(GameTime gameTime)
     {
-        enemyPhysicsController.ApplyVelocity(NormalizeSafe(inputMovement), entitySpeed * 16 * (StateMachine.CurrentState is JumpAttackState ? 1.5f : 1f));
+        enemyPhysicsController.ApplyVelocity(NormalizeSafe(inputMovement), entitySpeed * 16 * (StateMachine.CurrentState is JumpAttackState ? 2f : 1f));
         if (inputMovement.LengthSquared() > 0) prevMovement = inputMovement;
     }
 
@@ -111,7 +111,8 @@ public class Enemy : Entity
 
     private void UpdateAnimation()
     {
-        if (StateMachine.CurrentState is AttackState || StateMachine.CurrentState is JumpAttackState) return;
+        if (StateMachine.CurrentState is AttackState) return;
+        if (StateMachine.CurrentState is JumpAttackState jumpAttackState && jumpAttackState.isAttacking) return;
 
         bool isMoving = inputMovement.LengthSquared() > 0;
         Vector2 dir = isMoving ? inputMovement : prevMovement;
@@ -184,7 +185,7 @@ public class ChaseState : IEnemyState
 
         float dist = Vector2.Distance(enemy.Position, enemy.Target.entityPosition);
 
-        if (dist > 100f)
+        if (dist > 150f)
         {
             enemy.StateMachine.ChangeState(new IdleState());
             return;
@@ -210,7 +211,7 @@ public class AttackState : IEnemyState
     private Enemy enemy;
     private float cooldownTimer;
     private bool hasDealtDamage;
-    private bool isAttacking;
+    public bool isAttacking;
     private IAnimationController activeController;
 
     private const int HitFrameIndex = 3;
@@ -303,7 +304,7 @@ public class JumpAttackState : IEnemyState
     private Vector2 jumpDirection;
     private IAnimationController activeController;
 
-    public bool isAttacking => jumpPhase == JumpPhase.Telegraph || jumpPhase == JumpPhase.Jumping;
+    public bool isAttacking => jumpPhase == JumpPhase.Jumping;
 
     public void Enter(Enemy enemy)
     {

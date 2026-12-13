@@ -20,6 +20,19 @@
 #begin fonts/jersey_10.fnt
 /copy:fonts/jersey_10.fnt
 
+#begin sprites/data/entities/chest_atlas.json
+/importer:TexturePackerJsonImporter
+/processor:TexturePackerProcessor
+/processorParam:Version=6.1.1.0
+/build:sprites/data/entities/chest_atlas.json
+
+#begin sprites/data/entities/chest.json
+/importer:JsonContentImporter
+/processor:JsonContentProcessor
+/processorParam:ContentType=LightsOut.Scripts.Entities.EntityDataReader, LightsOut
+/processorParam:Version=6.1.1.0
+/build:sprites/data/entities/chest.json
+
 #begin sprites/data/entities/jessiee_atlas.json
 /importer:TexturePackerJsonImporter
 /processor:TexturePackerProcessor
@@ -32,6 +45,19 @@
 /processorParam:ContentType=LightsOut.Scripts.Entities.EntityDataReader, LightsOut
 /processorParam:Version=6.1.1.0
 /build:sprites/data/entities/jessiee.json;sprites/data/entities/jessiee
+
+#begin sprites/data/entities/portal_atlas.json
+/importer:TexturePackerJsonImporter
+/processor:TexturePackerProcessor
+/processorParam:Version=6.1.1.0
+/build:sprites/data/entities/portal_atlas.json;sprites/data/entities/portal_atlas
+
+#begin sprites/data/entities/portal.json
+/importer:JsonContentImporter
+/processor:JsonContentProcessor
+/processorParam:ContentType=LightsOut.Scripts.Entities.EntityDataReader, LightsOut
+/processorParam:Version=6.1.1.0
+/build:sprites/data/entities/portal.json;sprites/data/entities/portal
 
 #begin sprites/data/entities/squidspider_atlas.json
 /importer:TexturePackerJsonImporter
@@ -82,6 +108,32 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:sprites/enemies/squidspider_spritesheet.png
+
+#begin sprites/interactables/chest_spritesheet.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:sprites/interactables/chest_spritesheet.png
+
+#begin sprites/interactables/door_spritesheet.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:sprites/interactables/door_spritesheet.png
 
 #begin sprites/player/jessiee_spritesheet.png
 /importer:TextureImporter

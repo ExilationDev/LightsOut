@@ -1,0 +1,49 @@
+{
+    "textures": [
+        {
+            "filename": "../../interactables/door_spritesheet.png",
+            "frames": {
+                "door_idle_001": {
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 64,
+                        "h": 64
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1
+                    }
+                },
+                "door_open_001": {
+                    "frame": {
+                        "x": 64,
+                        "y": 0,
+                        "w": 64,
+                        "h": 64
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1
+                    }
+                },
+                "door_highlight_001": {
+                    "frame": {
+                        "x": 128,
+                        "y": 0,
+                        "w": 64,
+                        "h": 64
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1
+                    }
+                }
+            }
+        }
+    ],
+    "meta": {
+        "dataformat": "monogame-extended",
+        "version": "1.2"
+    }
+}

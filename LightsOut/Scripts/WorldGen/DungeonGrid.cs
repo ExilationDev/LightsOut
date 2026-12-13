@@ -5,7 +5,10 @@ public enum DungeonTile
     None = -1,
     Void = 0,
     Room = 1,
-    Path = 2
+    Path = 2,
+    Chest = 11,
+    Enemy = 12,
+    Portal = 13,
 }
 
 public class DungeonGrid

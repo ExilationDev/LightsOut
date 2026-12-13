@@ -4,8 +4,8 @@
     "health": 250,
     "speed": 4,
     "attackType": 1,
-    "telegraphDuration": 0.6,
-    "attackCooldown": 1,
+    "telegraphDuration": 0.3,
+    "attackCooldown": 0.5,
     "attackRange": 45,
     "attackDamage": 1,
     "animations": {
@@ -104,23 +104,23 @@
             "frames": [
                 {
                     "region": "squidspider_attack_004",
-                    "duration": 0.2
+                    "duration": 0.1
                 },
                 {
                     "region": "squidspider_attack_005",
-                    "duration": 0.2
+                    "duration": 0.1
                 },
                 {
                     "region": "squidspider_attack_006",
-                    "duration": 0.2
+                    "duration": 0.1
                 },
                 {
                     "region": "squidspider_attack_007",
-                    "duration": 0.4
+                    "duration": 0.2
                 },
                 {
                     "region": "squidspider_attack_001",
-                    "duration": 0.2
+                    "duration": 0.1
                 }
             ]
         },
@@ -129,15 +129,15 @@
             "frames": [
                 {
                     "region": "squidspider_attack_001",
-                    "duration": 0.4
+                    "duration": 0.1
                 },
                 {
                     "region": "squidspider_attack_002",
-                    "duration": 0.2
+                    "duration": 0.1
                 },
                 {
                     "region": "squidspider_attack_003",
-                    "duration": 0.2
+                    "duration": 0.1
                 }
             ]
         }
