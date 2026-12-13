@@ -4,7 +4,7 @@
   <State>
     <Name>Default</Name>
     <Variable Type="float" Name="HitArea.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">12</Value>
+      <Value xsi:type="xsd:float">25</Value>
     </Variable>
     <Variable Type="string" Name="HitArea.Parent" SetsValue="true">
       <Value xsi:type="xsd:string">NEWGAMEButton</Value>
@@ -13,16 +13,16 @@
       <Value xsi:type="xsd:float">-2.6768131</Value>
     </Variable>
     <Variable Type="float" Name="HitArea.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">31</Value>
+      <Value xsi:type="xsd:float">28</Value>
     </Variable>
     <Variable Type="float" Name="HitArea.X" SetsValue="true">
-      <Value xsi:type="xsd:float">-4.093405</Value>
+      <Value xsi:type="xsd:float">-0.8164644</Value>
     </Variable>
     <Variable Type="float" Name="HitArea.Y" SetsValue="true">
-      <Value xsi:type="xsd:float">-0.0021822453</Value>
+      <Value xsi:type="xsd:float">-5.8555293</Value>
     </Variable>
     <Variable Type="float" Name="HitArea1.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">11</Value>
+      <Value xsi:type="xsd:float">17</Value>
     </Variable>
     <Variable Type="string" Name="HitArea1.Parent" SetsValue="true">
       <Value xsi:type="xsd:string">LOADGAMEButton</Value>
@@ -31,13 +31,13 @@
       <Value xsi:type="xsd:float">22</Value>
     </Variable>
     <Variable Type="float" Name="HitArea2.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">16</Value>
+      <Value xsi:type="xsd:float">22</Value>
     </Variable>
     <Variable Type="string" Name="HitArea2.Parent" SetsValue="true">
       <Value xsi:type="xsd:string">SETTINGSButton</Value>
     </Variable>
     <Variable Type="float" Name="HitArea2.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">22</Value>
+      <Value xsi:type="xsd:float">27</Value>
     </Variable>
     <Variable Type="float" Name="HitArea2.X" SetsValue="true">
       <Value xsi:type="xsd:float">6</Value>
@@ -64,9 +64,14 @@
       <Value xsi:type="xsd:float">2</Value>
     </Variable>
     <Variable Type="int" Name="IconGlow.Alpha" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
+      <Value xsi:type="xsd:int">90</Value>
     </Variable>
-    <Variable Type="Blend" Name="IconGlow.Blend" Category="Rendering" SetsValue="true" />
+    <Variable Type="bool" Name="IconGlow.Animate" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="Blend" Name="IconGlow.Blend" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">1</Value>
+    </Variable>
     <Variable Type="int" Name="IconGlow.Blue" Category="Rendering" SetsValue="true">
       <Value xsi:type="xsd:int">255</Value>
     </Variable>
@@ -77,7 +82,7 @@
       <Value xsi:type="xsd:boolean">false</Value>
     </Variable>
     <Variable Type="float" Name="IconGlow.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">19</Value>
+      <Value xsi:type="xsd:float">24</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="IconGlow.HeightUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
@@ -95,7 +100,13 @@
       <Value xsi:type="xsd:int">1</Value>
     </Variable>
     <Variable Type="int" Name="IconGlow.TextureHeight" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:int">27</Value>
+      <Value xsi:type="xsd:int">24</Value>
+    </Variable>
+    <Variable Type="int" Name="IconGlow.TextureLeft" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="int" Name="IconGlow.TextureTop" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="int" Name="IconGlow.TextureWidth" Category="Source" SetsValue="true">
       <Value xsi:type="xsd:int">26</Value>
@@ -104,29 +115,100 @@
       <Value xsi:type="xsd:boolean">false</Value>
     </Variable>
     <Variable Type="float" Name="IconGlow.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">22</Value>
+      <Value xsi:type="xsd:float">26</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="IconGlow.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="IconGlow.X" SetsValue="true">
-      <Value xsi:type="xsd:float">2</Value>
+      <Value xsi:type="xsd:float">-1</Value>
     </Variable>
     <Variable Type="float" Name="IconGlow.Y" SetsValue="true">
-      <Value xsi:type="xsd:float">1</Value>
+      <Value xsi:type="xsd:float">-5</Value>
+    </Variable>
+    <Variable Type="int" Name="IconGlow1.Alpha" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">90</Value>
+    </Variable>
+    <Variable Type="bool" Name="IconGlow1.Animate" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="Blend" Name="IconGlow1.Blend" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">1</Value>
+    </Variable>
+    <Variable Type="int" Name="IconGlow1.Blue" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="IconGlow1.Green" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="bool" Name="IconGlow1.HasEvents" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="float" Name="IconGlow1.Height" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">10</Value>
+    </Variable>
+    <Variable Type="DimensionUnitType" Name="IconGlow1.HeightUnits" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="string" Name="IconGlow1.Parent" SetsValue="true">
+      <Value xsi:type="xsd:string">LOADGAMEButton</Value>
+    </Variable>
+    <Variable Type="int" Name="IconGlow1.Red" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable IsFile="true" Type="string" Name="IconGlow1.SourceFile" Category="Source" SetsValue="true">
+      <Value xsi:type="xsd:string">load_game_sign.png</Value>
+    </Variable>
+    <Variable Type="TextureAddress" Name="IconGlow1.TextureAddress" Category="Source" SetsValue="true">
+      <Value xsi:type="xsd:int">1</Value>
+    </Variable>
+    <Variable Type="int" Name="IconGlow1.TextureHeight" Category="Source" SetsValue="true">
+      <Value xsi:type="xsd:int">12</Value>
+    </Variable>
+    <Variable Type="int" Name="IconGlow1.TextureLeft" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="int" Name="IconGlow1.TextureTop" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="int" Name="IconGlow1.TextureWidth" Category="Source" SetsValue="true">
+      <Value xsi:type="xsd:int">16</Value>
+    </Variable>
+    <Variable Type="bool" Name="IconGlow1.Visible" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
+    </Variable>
+    <Variable Type="float" Name="IconGlow1.Width" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:float">16</Value>
+    </Variable>
+    <Variable Type="DimensionUnitType" Name="IconGlow1.WidthUnits" Category="Dimensions" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="float" Name="IconGlow1.X" SetsValue="true">
+      <Value xsi:type="xsd:float">3</Value>
+    </Variable>
+    <Variable Type="float" Name="IconGlow1.Y" SetsValue="true">
+      <Value xsi:type="xsd:float">5</Value>
     </Variable>
     <Variable Type="int" Name="IconGlow2.Alpha" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">102</Value>
+      <Value xsi:type="xsd:int">90</Value>
     </Variable>
-    <Variable Type="Blend" Name="IconGlow2.Blend" Category="Rendering" SetsValue="true" />
+    <Variable Type="bool" Name="IconGlow2.Animate" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="Blend" Name="IconGlow2.Blend" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">1</Value>
+    </Variable>
     <Variable Type="int" Name="IconGlow2.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">102</Value>
+      <Value xsi:type="xsd:int">255</Value>
     </Variable>
     <Variable Type="int" Name="IconGlow2.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">102</Value>
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="bool" Name="IconGlow2.HasEvents" SetsValue="true">
+      <Value xsi:type="xsd:boolean">false</Value>
     </Variable>
     <Variable Type="float" Name="IconGlow2.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">13</Value>
+      <Value xsi:type="xsd:float">26</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="IconGlow2.HeightUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
@@ -135,7 +217,7 @@
       <Value xsi:type="xsd:string">SETTINGSButton</Value>
     </Variable>
     <Variable Type="int" Name="IconGlow2.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">102</Value>
+      <Value xsi:type="xsd:int">255</Value>
     </Variable>
     <Variable IsFile="true" Type="string" Name="IconGlow2.SourceFile" Category="Source" SetsValue="true">
       <Value xsi:type="xsd:string">settings_sign.png</Value>
@@ -144,29 +226,37 @@
       <Value xsi:type="xsd:boolean">false</Value>
     </Variable>
     <Variable Type="float" Name="IconGlow2.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">12</Value>
+      <Value xsi:type="xsd:float">26</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="IconGlow2.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="IconGlow2.X" SetsValue="true">
-      <Value xsi:type="xsd:float">12</Value>
+      <Value xsi:type="xsd:float">7</Value>
     </Variable>
     <Variable Type="float" Name="IconGlow2.Y" SetsValue="true">
-      <Value xsi:type="xsd:float">-1</Value>
+      <Value xsi:type="xsd:float">-6</Value>
     </Variable>
     <Variable Type="int" Name="IconGlow3.Alpha" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">102</Value>
+      <Value xsi:type="xsd:int">90</Value>
     </Variable>
-    <Variable Type="Blend" Name="IconGlow3.Blend" Category="Rendering" SetsValue="true" />
+    <Variable Type="bool" Name="IconGlow3.Animate" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
+    <Variable Type="Blend" Name="IconGlow3.Blend" Category="Rendering" SetsValue="true">
+      <Value xsi:type="xsd:int">1</Value>
+    </Variable>
     <Variable Type="int" Name="IconGlow3.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">102</Value>
+      <Value xsi:type="xsd:int">255</Value>
     </Variable>
     <Variable Type="int" Name="IconGlow3.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">102</Value>
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="bool" Name="IconGlow3.HasEvents" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
     </Variable>
     <Variable Type="float" Name="IconGlow3.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">14</Value>
+      <Value xsi:type="xsd:float">20</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="IconGlow3.HeightUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
@@ -175,10 +265,10 @@
       <Value xsi:type="xsd:string">QUITButton</Value>
     </Variable>
     <Variable Type="int" Name="IconGlow3.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">102</Value>
+      <Value xsi:type="xsd:int">255</Value>
     </Variable>
     <Variable Type="float" Name="IconGlow3.Rotation" SetsValue="true">
-      <Value xsi:type="xsd:float">5.779471</Value>
+      <Value xsi:type="xsd:float">0</Value>
     </Variable>
     <Variable IsFile="true" Type="string" Name="IconGlow3.SourceFile" Category="Source" SetsValue="true">
       <Value xsi:type="xsd:string">exit_sign.png</Value>
@@ -193,19 +283,19 @@
       <Value xsi:type="xsd:int">15</Value>
     </Variable>
     <Variable Type="bool" Name="IconGlow3.Visible" Category="States and Visibility" SetsValue="true">
-      <Value xsi:type="xsd:boolean">true</Value>
+      <Value xsi:type="xsd:boolean">false</Value>
     </Variable>
     <Variable Type="float" Name="IconGlow3.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">17</Value>
+      <Value xsi:type="xsd:float">15</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="IconGlow3.WidthUnits" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="IconGlow3.X" SetsValue="true">
-      <Value xsi:type="xsd:float">-2</Value>
+      <Value xsi:type="xsd:float">0</Value>
     </Variable>
     <Variable Type="float" Name="IconGlow3.Y" SetsValue="true">
-      <Value xsi:type="xsd:float">3</Value>
+      <Value xsi:type="xsd:float">1</Value>
     </Variable>
     <Variable Type="Blend" Name="Letter0.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="Letter0.Height" Category="Dimensions" SetsValue="true">
@@ -913,7 +1003,7 @@
       <Value xsi:type="xsd:float">12</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="load game sign.HeightUnits" SetsValue="true">
-      <Value xsi:type="xsd:int">6</Value>
+      <Value xsi:type="xsd:int">10</Value>
     </Variable>
     <Variable Type="string" Name="load game sign.Parent" SetsValue="true">
       <Value xsi:type="xsd:string">LOADGAMEButton</Value>
@@ -940,7 +1030,7 @@
       <Value xsi:type="xsd:float">16</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="load game sign.WidthUnits" SetsValue="true">
-      <Value xsi:type="xsd:int">6</Value>
+      <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="load game sign.X" SetsValue="true">
       <Value xsi:type="xsd:float">3</Value>
@@ -1095,7 +1185,7 @@
       <Value xsi:type="xsd:float">21</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="quit_sign.HeightUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">6</Value>
+      <Value xsi:type="xsd:int">10</Value>
     </Variable>
     <Variable Type="string" Name="quit_sign.Parent" SetsValue="true">
       <Value xsi:type="xsd:string">QUITButton</Value>
@@ -1125,7 +1215,7 @@
       <Value xsi:type="xsd:float">15</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="quit_sign.WidthUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">6</Value>
+      <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="quit_sign.X" SetsValue="true">
       <Value xsi:type="xsd:float">-1</Value>
@@ -1152,7 +1242,7 @@
       <Value xsi:type="xsd:float">32</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Settings Sign.HeightUnits" SetsValue="true">
-      <Value xsi:type="xsd:int">6</Value>
+      <Value xsi:type="xsd:int">10</Value>
     </Variable>
     <Variable Type="string" Name="Settings Sign.Parent" SetsValue="true">
       <Value xsi:type="xsd:string">SETTINGSButton</Value>
@@ -1175,11 +1265,14 @@
     <Variable Type="int" Name="Settings Sign.TextureWidth" SetsValue="true">
       <Value xsi:type="xsd:int">32</Value>
     </Variable>
+    <Variable Type="bool" Name="Settings Sign.Visible" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
     <Variable Type="float" Name="Settings Sign.Width" SetsValue="true">
       <Value xsi:type="xsd:float">32</Value>
     </Variable>
     <Variable Type="DimensionUnitType" Name="Settings Sign.WidthUnits" SetsValue="true">
-      <Value xsi:type="xsd:int">6</Value>
+      <Value xsi:type="xsd:int">0</Value>
     </Variable>
     <Variable Type="float" Name="Settings Sign.X" SetsValue="true">
       <Value xsi:type="xsd:float">6</Value>
@@ -1202,6 +1295,18 @@
     <Variable Type="float" Name="SETTINGSButton.Y" Category="Position" SetsValue="true">
       <Value xsi:type="xsd:float">71</Value>
     </Variable>
+    <Variable Type="int" Name="StartingScreenBackground.Alpha" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="Blend" Name="StartingScreenBackground.Blend" SetsValue="true">
+      <Value xsi:type="xsd:int">0</Value>
+    </Variable>
+    <Variable Type="int" Name="StartingScreenBackground.Blue" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
+    <Variable Type="int" Name="StartingScreenBackground.Green" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
+    </Variable>
     <Variable Type="float" Name="StartingScreenBackground.Height" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:float">108</Value>
     </Variable>
@@ -1210,6 +1315,9 @@
     </Variable>
     <Variable Type="string" Name="StartingScreenBackground.Parent" Category="Parent" SetsValue="true">
       <Value xsi:type="xsd:string">MainMenuScreen</Value>
+    </Variable>
+    <Variable Type="int" Name="StartingScreenBackground.Red" SetsValue="true">
+      <Value xsi:type="xsd:int">255</Value>
     </Variable>
     <Variable Type="string" Name="StartingScreenBackground.SourceFile" Category="Source" SetsValue="true">
       <Value xsi:type="xsd:string">../Content/ui/starting_screen.png</Value>
@@ -1229,6 +1337,9 @@
     <Variable Type="int" Name="StartingScreenBackground.TextureWidth" Category="Source" SetsValue="true">
       <Value xsi:type="xsd:int">191</Value>
     </Variable>
+    <Variable Type="bool" Name="StartingScreenBackground.Visible" SetsValue="true">
+      <Value xsi:type="xsd:boolean">true</Value>
+    </Variable>
     <Variable Type="float" Name="StartingScreenBackground.Width" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:float">191</Value>
     </Variable>
@@ -1240,58 +1351,6 @@
     </Variable>
     <Variable Type="float" Name="StartingScreenBackground.Y" Category="Position" SetsValue="true">
       <Value xsi:type="xsd:float">1.3333336</Value>
-    </Variable>
-    <Variable Type="int" Name="temp.Alpha" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">102</Value>
-    </Variable>
-    <Variable Type="Blend" Name="temp.Blend" Category="Rendering" SetsValue="true" />
-    <Variable Type="int" Name="temp.Blue" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">102</Value>
-    </Variable>
-    <Variable Type="int" Name="temp.Green" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">102</Value>
-    </Variable>
-    <Variable Type="float" Name="temp.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">12</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="temp.HeightUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">6</Value>
-    </Variable>
-    <Variable Type="string" Name="temp.Parent" SetsValue="true">
-      <Value xsi:type="xsd:string">LOADGAMEButton</Value>
-    </Variable>
-    <Variable Type="int" Name="temp.Red" Category="Rendering" SetsValue="true">
-      <Value xsi:type="xsd:int">102</Value>
-    </Variable>
-    <Variable IsFile="true" Type="string" Name="temp.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">load_game_sign.png</Value>
-    </Variable>
-    <Variable Type="TextureAddress" Name="temp.TextureAddress" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:int">1</Value>
-    </Variable>
-    <Variable Type="int" Name="temp.TextureHeight" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:int">12</Value>
-    </Variable>
-    <Variable Type="int" Name="temp.TextureLeft" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="int" Name="temp.TextureTop" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="int" Name="temp.TextureWidth" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:int">16</Value>
-    </Variable>
-    <Variable Type="float" Name="temp.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">16</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="temp.WidthUnits" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:int">6</Value>
-    </Variable>
-    <Variable Type="float" Name="temp.X" SetsValue="true">
-      <Value xsi:type="xsd:float">3</Value>
-    </Variable>
-    <Variable Type="float" Name="temp.Y" SetsValue="true">
-      <Value xsi:type="xsd:float">4</Value>
     </Variable>
     <Variable Type="Blend" Name="TitleLetter0.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="TitleLetter0.Height" Category="Dimensions" SetsValue="true">
@@ -1536,7 +1595,7 @@
   <Instance Name="IconGlow" BaseType="Sprite" />
   <Instance Name="LOADGAMEButton" BaseType="Container" />
   <Instance Name="HitArea1" BaseType="Container" />
-  <Instance Name="temp" BaseType="Sprite" />
+  <Instance Name="IconGlow1" BaseType="Sprite" />
   <Instance Name="load game sign" BaseType="Sprite" />
   <Instance Name="SETTINGSButton" BaseType="Container" />
   <Instance Name="HitArea2" BaseType="Container" />

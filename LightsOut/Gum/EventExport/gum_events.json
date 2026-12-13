@@ -301,6 +301,69 @@
         "ElementType": "Screens",
         "EventType": 6,
         "TimestampUtc": "2026-12-03T15:11:46.1512061Z"
+      },
+      {
+        "NewName": "MainMenu.IconGlow1",
+        "OldName": "MainMenu.temp",
+        "ElementType": "Screens",
+        "EventType": 7,
+        "TimestampUtc": "2026-12-13T09:15:55.1163635Z"
+      },
+      {
+        "NewName": "mainmenu.gusxmainmenuscreen/startingscreenbackground/StartAnimation",
+        "OldName": null,
+        "ElementType": "Screens",
+        "EventType": 0,
+        "TimestampUtc": "2026-12-13T09:58:37.6184964Z"
+      },
+      {
+        "NewName": null,
+        "OldName": "mainmenu.gusxmainmenuscreen/startingscreenbackground/StartAnimation",
+        "ElementType": "Screens",
+        "EventType": 1,
+        "TimestampUtc": "2026-12-13T09:59:17.8050423Z"
+      },
+      {
+        "NewName": "MainMenu.SpriteInstance",
+        "OldName": null,
+        "ElementType": "Screens",
+        "EventType": 5,
+        "TimestampUtc": "2026-12-13T10:11:23.2534741Z"
+      },
+      {
+        "NewName": null,
+        "OldName": "MainMenu.Sprite SpriteInstance in MainMenu",
+        "ElementType": "Screens",
+        "EventType": 6,
+        "TimestampUtc": "2026-12-13T10:11:32.515371Z"
+      },
+      {
+        "NewName": "MainMenu.StartingScreenBackground1",
+        "OldName": null,
+        "ElementType": "Screens",
+        "EventType": 5,
+        "TimestampUtc": "2026-12-13T10:11:42.7532365Z"
+      },
+      {
+        "NewName": null,
+        "OldName": "MainMenu.Sprite StartingScreenBackground1 in MainMenu",
+        "ElementType": "Screens",
+        "EventType": 6,
+        "TimestampUtc": "2026-12-13T10:11:48.2974165Z"
+      },
+      {
+        "NewName": "MainMenu.StartingScreenBackground1",
+        "OldName": null,
+        "ElementType": "Screens",
+        "EventType": 5,
+        "TimestampUtc": "2026-12-13T10:11:52.6551475Z"
+      },
+      {
+        "NewName": null,
+        "OldName": "MainMenu.Sprite StartingScreenBackground1 in MainMenu",
+        "ElementType": "Screens",
+        "EventType": 6,
+        "TimestampUtc": "2026-12-13T10:14:25.9244353Z"
       }
     ],
     "c1c224b03cd9bc7b6a86d77f5dace40191766c485cd55dc48caf9ac873335d6f": [

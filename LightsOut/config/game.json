@@ -14,7 +14,7 @@
   },
   "menu": {
     "backgroundPath": "ui/starting_screen",
-    "backgroundFrameSeconds": 0.1,
+    "backgroundFrameSeconds": 0.10,
     "title": "LIGHTS OUT",
     "titleScale": 2,
     "titleY": 4,

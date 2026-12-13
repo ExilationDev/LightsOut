@@ -45,7 +45,7 @@ public sealed class GameplayScreen : GameScreen
     PhysicsDebugRenderer physicsDebugRenderer;
     GameplayDebugUI gameplayDebugUI;
 
-    public GameplayScreen(Game game) : base(game) {}
+    public GameplayScreen(Game game) : base(game) { }
 
     public override void Initialize()
     {
@@ -58,7 +58,7 @@ public sealed class GameplayScreen : GameScreen
         dualGridTilemapRenderer = new GridRenderer(tileSize, new Vector2(-tileSize * 0.5f, -tileSize * 0.5f));
         collisionManager = new DungeonCollisionManager(world, worldGeneration.grid, tileSize);
         collisionManager.BuildAllChunks();
-        
+
         physicsDebugRenderer = new PhysicsDebugRenderer(Core.GraphicsDevice);
         physicsDebugRenderer.Enabled = false;
 
@@ -103,7 +103,7 @@ public sealed class GameplayScreen : GameScreen
         );
 
         subpixelOffset = cameraPos - roundedPos;
-        
+
         camera.LookAt(roundedPos);
         // Debug.WriteLine(camera.Position);
         // Debug.WriteLine(player.PlayerPosition);
@@ -212,7 +212,8 @@ public class GameplayDebugUI : Panel
         panel.Width = -48;
         panel.Height = -48;
 
-        title = new Label{
+        title = new Label
+        {
             Text = "========== DEBUG MODE (press F5 to disable) ==========\n",
         };
         textRuntime = (TextRuntime)title.TextComponent;
@@ -280,7 +281,8 @@ public class GameplayDebugUI : Panel
         KeyboardStateExtended keyboardState = KeyboardExtended.GetState();
         if (keyboardState.WasKeyPressed(Keys.F6)) physicsDebugRenderer.Enabled = !physicsDebugRenderer.Enabled;
 
-        info.Text = debugNavigatorState switch {
+        info.Text = debugNavigatorState switch
+        {
             DebugNavigatorState.Player => $"""
             PlayerSpeed: {player.PlayerSpeed}
             PlayerPosition: {player.PlayerPosition}

@@ -1,49 +1,51 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <OutputType>WinExe</OutputType>
-    <TargetFramework>net9.0</TargetFramework>
-    <RollForward>Major</RollForward>
-    <PublishReadyToRun>false</PublishReadyToRun>
-    <TieredCompilation>false</TieredCompilation>
-  </PropertyGroup>
-  <PropertyGroup>
-    <ApplicationManifest>app.manifest</ApplicationManifest>
-    <ApplicationIcon>Icon.ico</ApplicationIcon>
-  </PropertyGroup>
-  <ItemGroup>
-    <None Remove="Icon.ico" />
-    <None Remove="Icon.bmp" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Icon.ico">
-      <LogicalName>Icon.ico</LogicalName>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Icon.bmp">
-      <LogicalName>Icon.bmp</LogicalName>
-    </EmbeddedResource>
-  </ItemGroup>
-  <ItemGroup>
-    <PackageReference Include="Aether.Physics2D.MG" Version="2.2.0" />
-    <PackageReference Include="Delaunator" Version="1.0.11" />
-    <PackageReference Include="Gum.MonoGame" Version="2026.11.19.1-preview.9" />
-    <PackageReference Include="MonoGame.Extended" Version="6.1.1" />
-    <PackageReference Include="MonoGame.Extended.Content.Pipeline" Version="6.1.1" />
-    <PackageReference Include="MonoGame.Framework.DesktopGL" Version="3.8.*" />
-    <PackageReference Include="MonoGame.Content.Builder.Task" Version="3.8.*" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\MonoGameLibrary\MonoGameLibrary.csproj" />
-  </ItemGroup>
-  <ItemGroup>
-    <Folder Include="NewFolder\" />
-    <Folder Include="Scripts\Effects\" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Update="config\game.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-    <None Update="Content\ui\**\*.*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-    <None Update="Gum\**\*.*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
-  </ItemGroup>
-  <PropertyGroup>
-    <MonoGameExtendedPipelineReferencePath>$(MSBuildThisFileDirectory)pipeline-references</MonoGameExtendedPipelineReferencePath>
-  </PropertyGroup>
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net9.0</TargetFramework>
+		<RollForward>Major</RollForward>
+		<PublishReadyToRun>false</PublishReadyToRun>
+		<TieredCompilation>false</TieredCompilation>
+	</PropertyGroup>
+	<PropertyGroup>
+		<ApplicationManifest>app.manifest</ApplicationManifest>
+		<ApplicationIcon>Icon.ico</ApplicationIcon>
+	</PropertyGroup>
+	<ItemGroup>
+		<None Remove="Icon.ico" />
+		<None Remove="Icon.bmp" />
+	</ItemGroup>
+	<ItemGroup>
+		<EmbeddedResource Include="Icon.ico">
+			<LogicalName>Icon.ico</LogicalName>
+		</EmbeddedResource>
+		<EmbeddedResource Include="Icon.bmp">
+			<LogicalName>Icon.bmp</LogicalName>
+		</EmbeddedResource>
+	</ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="Aether.Physics2D.MG" Version="2.2.0" />
+		<PackageReference Include="Delaunator" Version="1.0.11" />
+		<PackageReference Include="Gum.MonoGame" Version="2026.11.19.1-preview.9" />
+		<PackageReference Include="MonoGame.Extended" Version="6.1.1" />
+		<PackageReference Include="MonoGame.Extended.Content.Pipeline" Version="6.1.1" />
+		<PackageReference Include="MonoGame.Framework.DesktopGL" Version="3.8.*" />
+		<PackageReference Include="MonoGame.Content.Builder.Task" Version="3.8.*" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\MonoGameLibrary\MonoGameLibrary.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+		<Folder Include="NewFolder\" />
+		<Folder Include="Scripts\Effects\" />
+	</ItemGroup>
+	<ItemGroup>
+		<None Update="config\game.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+		<None Update="Gum\**\*.*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+		<None Update="Content\ui\**\*.*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+		<None Update="Content\fonts\**\*.*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+		<None Update="fonts\**\*.*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+	</ItemGroup>
+	<PropertyGroup>
+		<MonoGameExtendedPipelineReferencePath>$(MSBuildThisFileDirectory)pipeline-references</MonoGameExtendedPipelineReferencePath>
+	</PropertyGroup>
 </Project>

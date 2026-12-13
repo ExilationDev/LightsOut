@@ -1,182 +1,147 @@
 using System;
-using System.Runtime.InteropServices;
 using LightsOut.Scripts;
 using LightsOut.Scripts.Screens;
+using LightsOut.Scripts.Screens.Art_menu;
 using LightsOut.Scripts.Screens.File_menu;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using XnaInput = Microsoft.Xna.Framework.Input; // short name, avoids clashes with MonoGame.Extended.Input
 using MonoGame.Extended.Input;
 using MonoGame.Extended.Screens;
 using MonoGameLibrary;
+using Gum;
 
 namespace LightsOut;
 
-// Hosts the menu and starts the configured gameplay screen.
-// Reference: https://docs.monogame.net/api/Microsoft.Xna.Framework.Game.html
+/// <summary>
+/// The game itself. It only hands over from one UI to the next:
+///   FileMenu -> ArtMenu -> Gameplay
+/// The two menus never use each other. When one is finished it only tells Game1 which stage comes next.
+/// </summary>
 public class Game1 : Core
 {
-    private static readonly GameConfig Config = GameConfig.Load();
-    private readonly ScreenManager screenManager;
-    private readonly GumMenuController menu;
-    private bool gameplayStarted;
+    private enum Stage { FileMenu, ArtMenu, Gameplay }
 
-    private bool borderless;
-    private bool wasMaximized;
-    private float toggleLockout;
-    private Point windowedSize;
-    private XnaInput.KeyboardState oldKeys;
+    private static readonly GameConfig Config = GameConfig.Load(); // config/game.json
+    private static readonly Color ClearColor = GameConfig.ParseColorOr(Config.Scene.ClearColor, new Color(11, 24, 48));
 
-    [DllImport("SDL2", EntryPoint = "SDL_GetWindowFlags")]
-    private static extern uint SDL_GetWindowFlags(IntPtr window);
+    private readonly ScreenManager screenManager = new ScreenManager();
+    private readonly WindowController windowController;
+    private readonly ArtMenu artMenu;
+    private GumService GumUI => GumService.Default;
 
-    [DllImport("SDL2", EntryPoint = "SDL_RestoreWindow")]
-    private static extern void SDL_RestoreWindow(IntPtr window);
+    private Stage stage = Stage.FileMenu;   // the game starts on the database menu
+    private Stage? nextStage;               // set by the menus, handled at the start of Update
+    private string fileMenuFolder;          // where the file menu looks for its files
+    private MainMenuScreen fileMenu;        // the database menu that is open now
+    private bool fittingWindow;             // true while we resize the window ourselves
 
-    private const uint SdlWindowMaximized = 0x80;
-
-    // Uses the project's game.json settings for the window.
-    public Game1()
-        : base(Config.Window.Title, Config.Window.Width, Config.Window.Height, Config.Window.FullScreen)
+    public Game1() : base(Config.Window.Title, Config.Window.Width, Config.Window.Height, Config.Window.FullScreen)
     {
         Window.AllowUserResizing = Config.Window.AllowUserResizing;
-        Window.IsBorderless = Config.Window.Borderless;
-
-        borderless = Config.Window.Borderless;
-        windowedSize = FitToScreen(Config.Window.Width, Config.Window.Height);
-        if (!Config.Window.FullScreen)
-        {
-            Graphics.PreferredBackBufferWidth = windowedSize.X;
-            Graphics.PreferredBackBufferHeight = windowedSize.Y;
-            Graphics.ApplyChanges();
-        }
-
-        screenManager = new ScreenManager();
+        Window.ClientSizeChanged += (_, _) => FitWindowToArt(); // also while the player drags the window edge
         Components.Add(screenManager);
-        menu = new GumMenuController(this, Config, StartGameplay, Exit);
+
+        windowController = new WindowController(this, Graphics);
+        windowController.Start(Config.Window.Width, Config.Window.Height);
+
+        artMenu = new ArtMenu(this, Config,
+            onNewGame: () => nextStage = Stage.FileMenu,
+            onLoadGame: () => nextStage = Stage.Gameplay,
+            onQuit: Exit);
     }
 
     protected override void Initialize()
     {
         base.Initialize();
-    }
 
-    // Loads Gum after Core has created the graphics device.
-    // Reference: https://docs.flatredball.com/gum/code/gum-code-reference/gumservice-gumui
-    protected override void LoadContent()
-    {
-        base.LoadContent();
-        menu.Initialize();
-        menu.LoadContent();
+        // Loading the Gum project changes Gum's relative folder, so remember the file menu's one first.
+        fileMenuFolder = ToolsUtilities.FileManager.RelativeDirectory;
+        artMenu.Initialize();
+        artMenu.LoadContent();
+
+        ShowFileMenu();
     }
 
     protected override void Update(GameTime gameTime)
     {
-        UpdateFullscreen(gameTime);
+        windowController.Update(gameTime);
+        ChangeStageIfRequested();
+
         KeyboardExtended.Update();
-        if (!gameplayStarted) menu.Update(gameTime);
+        GumUI.Update(gameTime);
+        if (stage == Stage.ArtMenu) artMenu.Update(gameTime);
+        if (stage == Stage.FileMenu) fileMenu?.GoToStartDatabase();
+
         base.Update(gameTime);
     }
 
     protected override void Draw(GameTime gameTime)
     {
-        if (!gameplayStarted)
-            GraphicsDevice.Clear(GameConfig.ParseColor(Config.Scene.ClearColor));
+        if (stage != Stage.Gameplay) GraphicsDevice.Clear(ClearColor);
 
         base.Draw(gameTime);
-        if (!gameplayStarted) menu.Draw();
+        if (stage == Stage.ArtMenu) artMenu.Draw();
+        else GumUI.Draw();
     }
 
-    // Called when the New Game dialog's Yes button is clicked.
-    // Reference: https://github.com/craftworkgames/MonoGame.Extended
+    // ================================================================== stages
+    private void ChangeStageIfRequested()
+    {
+        if (nextStage == null) return;
+
+        stage = nextStage.Value;
+        nextStage = null;
+
+        if (stage != Stage.ArtMenu) artMenu.Hide(); // leaving the art menu, whatever comes next
+
+        switch (stage)
+        {
+            case Stage.FileMenu: ReturnToFileMenu(); break;
+            case Stage.ArtMenu: artMenu.Show(); FitWindowToArt(); break;
+            case Stage.Gameplay: StartGameplay(); break;
+        }
+    }
+
+    // The art menu is made for one shape. Give the window that shape, so the menu fits with no stretching.
+    private void FitWindowToArt()
+    {
+        if (stage != Stage.ArtMenu || fittingWindow || Graphics.IsFullScreen) return;
+
+        int height = Window.ClientBounds.Height;
+        int width = (int)MathF.Round(height * artMenu.Aspect);
+        if (height <= 0 || Math.Abs(width - Window.ClientBounds.Width) < 2) return; // minimized, or already the right shape
+
+        fittingWindow = true; // ApplyChanges triggers ClientSizeChanged again: ignore it
+        Graphics.PreferredBackBufferWidth = width;
+        Graphics.PreferredBackBufferHeight = height;
+        Graphics.ApplyChanges();
+        fittingWindow = false;
+    }
+
+    // 1. Database menu. Its Apply button ends it and the art menu comes next.
+    private void ShowFileMenu()
+    {
+        IsMouseVisible = true;
+        ToolsUtilities.FileManager.RelativeDirectory = fileMenuFolder;
+        fileMenu = new MainMenuScreen(Instance)
+        {
+            OnNewGame = () => nextStage = Stage.ArtMenu,
+            OnBackToMainMenu = () => nextStage = Stage.ArtMenu
+        };
+        screenManager.ShowScreen(fileMenu);
+    }
+
+    // New Game -> Yes: open the database menu again, straight to "New Save File".
+    private void ReturnToFileMenu()
+    {
+        GumUI.Root.Children.Clear(); // no leftovers under the new file menu
+        ShowFileMenu();
+        fileMenu.StartDatabase = GameSession.DatabaseName;
+    }
+
+    // 3. Gameplay, using what the database menu chose (GameSession).
     private void StartGameplay()
     {
-        if (gameplayStarted) return;
-
-        gameplayStarted = true;
-        menu.Hide();
-        screenManager.ShowScreen(new GameplayScreen(this));
-    }
-
-    // ================================================================== fullscreen
-    // The biggest window that still fits the screen (with room for the title bar and taskbar).
-    private static Point FitToScreen(int width, int height)
-    {
-        DisplayMode screen = GraphicsAdapter.DefaultAdapter.CurrentDisplayMode;
-        return new Point(Math.Min(width, screen.Width - 40), Math.Min(height, screen.Height - 130));
-    }
-
-    private void UpdateFullscreen(GameTime gameTime)
-    {
-        XnaInput.KeyboardState keys = XnaInput.Keyboard.GetState();
-
-        bool altHeld = keys.IsKeyDown(XnaInput.Keys.LeftAlt) || keys.IsKeyDown(XnaInput.Keys.RightAlt);
-        bool f11Pressed = keys.IsKeyDown(XnaInput.Keys.F11) && oldKeys.IsKeyUp(XnaInput.Keys.F11);
-        bool altEnterPressed = altHeld && keys.IsKeyDown(XnaInput.Keys.Enter) && oldKeys.IsKeyUp(XnaInput.Keys.Enter);
-        oldKeys = keys;
-
-        // Is the window maximized? (If SDL is missing, F11 still works.)
-        bool maximized = false;
-        try { maximized = (SDL_GetWindowFlags(Window.Handle) & SdlWindowMaximized) != 0; }
-        catch (Exception) { }
-
-        toggleLockout -= (float)gameTime.ElapsedGameTime.TotalSeconds;
-
-        // The player clicked the window's maximize button.
-        bool maximizeClicked = maximized && !wasMaximized && toggleLockout <= 0f && !borderless;
-        wasMaximized = maximized;
-
-        if (f11Pressed || altEnterPressed || maximizeClicked)
-            SetBorderless(!borderless);
-        else if (!borderless && toggleLockout <= 0f)
-            FollowWindowSize();
-    }
-
-    // Fullscreen = no title bar, top-left corner, as big as the monitor.
-    private void SetBorderless(bool on)
-    {
-        DisplayMode screen = GraphicsAdapter.DefaultAdapter.CurrentDisplayMode;
-
-        if (on)
-        {
-            // A maximized window ignores size changes, so un-maximize it first.
-            try { SDL_RestoreWindow(Window.Handle); } catch (Exception) { }
-
-            Window.IsBorderless = true;
-            Graphics.PreferredBackBufferWidth = screen.Width;
-            Graphics.PreferredBackBufferHeight = screen.Height;
-            Graphics.ApplyChanges();
-            Window.Position = Point.Zero;
-        }
-        else
-        {
-            Point size = FitToScreen(windowedSize.X, windowedSize.Y);
-
-            Window.IsBorderless = false;
-            Graphics.PreferredBackBufferWidth = size.X;
-            Graphics.PreferredBackBufferHeight = size.Y;
-            Graphics.ApplyChanges();
-            Window.Position = new Point(Math.Max(0, (screen.Width - size.X) / 2), 20);
-        }
-
-        borderless = on;
-        toggleLockout = 0.5f;
-    }
-
-    // Keeps the game picture the same size as the window, so nothing gets cropped.
-    private void FollowWindowSize()
-    {
-        Rectangle client = Window.ClientBounds;
-        if (client.Width <= 0 || client.Height <= 0) return; // window is minimized
-
-        windowedSize = new Point(client.Width, client.Height);
-
-        PresentationParameters pp = GraphicsDevice.PresentationParameters;
-        bool sameSize = pp.BackBufferWidth == client.Width && pp.BackBufferHeight == client.Height;
-        if (sameSize) return;
-
-        Graphics.PreferredBackBufferWidth = client.Width;
-        Graphics.PreferredBackBufferHeight = client.Height;
-        Graphics.ApplyChanges();
+        int seed = GameSession.Seed != 0 ? GameSession.Seed : Config.Gameplay.WorldSeed;
+        screenManager.ShowScreen(new GameplayScreen(Instance) { worldSeed = seed });
     }
 }

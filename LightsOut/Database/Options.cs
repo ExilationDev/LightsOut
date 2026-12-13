@@ -1,99 +1,95 @@
 ﻿using System;
 using Gum.Forms.Controls;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Audio;
+using Microsoft.Xna.Framework.Media;
 
 namespace LightsOut.Scripts.Screens.File_menu;
 
-/// <summary>Music and SFX volume with Gum Forms sliders. Up/Down = row, Left/Right = volume.</summary>
+// Music and SFX volume, using a Gum Forms Slider for each.
+//   Up / Down = choose a row.   Left / Right = change the volume.
 public class OptionsDialog : Dialog
 {
-    private const int SliderCount = 2; // 0 = Music, 1 = SFX
+    public Action Back; // the "Back" button (and Backspace)
 
-    public Action Back; // Backspace or the "Back" button
+    private const int MusicRow = 0, SfxRow = 1, RowCount = 2;
 
-    private readonly Slider[] _sliders = new Slider[SliderCount];
+    private readonly Slider[] _sliders = new Slider[RowCount];
+    private readonly MenuButton[] _rows = new MenuButton[RowCount]; // the "Music : 50%" and "SFX : 100%" labels
 
     public OptionsDialog(MenuUI ui) : base(ui)
     {
         Message = "Options";
 
-        // Buttons: 0 Music row | 1 SFX row | 2 Back
-        for (int i = 0; i < SliderCount; i++)
+        // Buttons: 0 = Music row, 1 = SFX row, 2 = Back
+        for (int row = 0; row < RowCount; row++)
         {
-            int y = 34 + i * 28;
-            Add(new MenuButton(Layer, new Rectangle(10, y, 130, 20), "", false, () => { }));
-            _sliders[i] = CreateSlider(y, i);
+            int y = 34 + row * 28;
+            _rows[row] = Add(new MenuButton(Layer, new Rectangle(10, y, 130, 20), "", false, () => { }));
+            _sliders[row] = MakeSlider(y, row);
         }
-
         AddBar("Back", 16, 100, 120, () => Back?.Invoke());
     }
 
-    private Slider CreateSlider(int y, int row)
+    private Slider MakeSlider(int y, int row)
     {
-        var slider = new Slider
-        {
-            Minimum = 0,
-            Maximum = 1,
-            SmallChange = 0.1,
-            LargeChange = 0.2,
-            X = 150,
-            Y = y,
-            Width = 130
-        };
+        var slider = new Slider { Minimum = 0, Maximum = 1, SmallChange = 0.1, LargeChange = 0.2, X = 150, Y = y, Width = 130 };
 
-        // Changes live while dragging. No sound here, it would repeat on every pixel.
-        slider.ValueChanged += (_, _) =>
-        {
-            if (row == 0) GameSession.MusicVolume = (float)slider.Value;
-            else GameSession.SfxVolume = (float)slider.Value;
-            GameSession.ApplyVolume();
-        };
+        // Runs on every change (also while dragging), so it makes no sound.
+        slider.ValueChanged += (_, _) => ApplyVolume(row, (float)slider.Value);
 
-        // Once, when the drag ends: play the confirmation sound.
+        // Runs once when the change is finished: play the sound here.
         slider.ValueChangeCompleted += (_, _) => MenuButton.PlayBlip();
 
-        // Hovering a slider selects its row.
-        slider.Visual.RollOn += (_, _) =>
-        {
-            Selected = row;
-            SelectionVisible = true;
-        };
+        // Hovering the slider selects its row.
+        slider.Visual.RollOn += (_, _) => { Field = row; Active = true; };
 
         Layer.Children.Add(slider.Visual);
         return slider;
     }
 
+    private static void ApplyVolume(int row, float value)
+    {
+        if (row == MusicRow) GameSession.MusicVolume = value;
+        else GameSession.SfxVolume = value;
+
+        MediaPlayer.Volume = GameSession.MusicVolume;
+        SoundEffect.MasterVolume = GameSession.SfxVolume;
+    }
+
     public override void Open()
     {
-        _sliders[0].Value = GameSession.MusicVolume;
-        _sliders[1].Value = GameSession.SfxVolume;
+        _sliders[MusicRow].Value = GameSession.MusicVolume;
+        _sliders[SfxRow].Value = GameSession.SfxVolume;
         base.Open();
     }
 
-    public override void Typed(char c)
+    public override void Typed(char letter)
     {
-        if (c == '\b') Back?.Invoke();
+        if (letter == '\b') Back?.Invoke();
     }
 
     // Left / Right change the volume of the selected row.
     protected override bool Side(int direction)
     {
-        if (Selected >= SliderCount) return false;
+        if (Field >= RowCount) return false; // the Back button has no volume
 
-        Slider slider = _sliders[Selected];
+        Slider slider = _sliders[Field];
         slider.Value = Math.Clamp(slider.Value + direction * slider.SmallChange, slider.Minimum, slider.Maximum);
         MenuButton.PlayBlip();
         return true;
     }
 
-    protected override void UpdateContent()
+    protected override void Show()
     {
-        for (int i = 0; i < SliderCount; i++)
+        for (int row = 0; row < RowCount; row++)
         {
-            Buttons[i].Text = (i == 0 ? "Music : " : "SFX : ") + (int)Math.Round(_sliders[i].Value * 100) + "%";
+            string name = row == MusicRow ? "Music : " : "SFX : ";
+            int percent = (int)Math.Round(_sliders[row].Value * 100);
+            _rows[row].Text = name + percent + "%";
 
-            bool focused = SelectionVisible && Selected == i; // the selected slider looks focused
-            if (_sliders[i].IsFocused != focused) _sliders[i].IsFocused = focused;
+            bool isSelected = Active && Field == row; // the selected slider looks "focused"
+            if (_sliders[row].IsFocused != isSelected) _sliders[row].IsFocused = isSelected;
         }
     }
 }

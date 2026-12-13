@@ -1,30 +1,29 @@
 ﻿using System;
 using System.Collections.Generic;
-using Gum.GueDeriving;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
+using MonoGameGum.GueDeriving;
 
 namespace LightsOut.Scripts.Screens.File_menu;
 
-/// <summary>
-/// One screen of buttons inside the menu panel.
-/// Keyboard: Tab / Up / Down / Left / Right move the selection, Enter presses, Backspace goes to Typed('\b').
-/// Mouse: hovering selects a button, clicking presses it.
-/// </summary>
+// A Dialog is ONE screen of the file menu. It owns a list of buttons.
+//   Keys:  Tab / Up / Down = go to another button,  Enter = press the button.
+//   The mouse can hover and click the buttons too.
+// The other dialogs (PickerDialog, OptionsDialog, ...) inherit from this class
+// and only add what is different about them.
 public class Dialog
 {
-    protected readonly MenuUI Ui;
-    protected readonly ContainerRuntime Layer;           // this dialog's "sheet"
-    protected readonly List<MenuButton> Buttons = new();
+    protected readonly MenuUI Ui;                        // the black panel in the middle of the window
+    protected readonly ContainerRuntime Layer;           // this dialog's own "sheet of paper" on the panel
+    protected readonly List<MenuButton> Buttons = new(); // all buttons, in keyboard order
+    protected int Field;       // which button is selected (its place in Buttons)
+    protected int Columns = 1; // buttons in one row (2 = a grid with 2 columns)
+    protected float Seconds;   // how long the last frame took
+    protected bool Active;     // false = nothing is selected yet (waiting for a hover or a key)
 
-    protected int Selected;             // index of the selected button
-    protected bool SelectionVisible;    // false until the player uses the keyboard or hovers a button
-    protected int Columns = 1;          // buttons per row (2 = grid, Up/Down jump a whole row)
-    protected float DeltaTime;          // seconds since the last frame
-
-    private readonly TextRuntime _message;
-    private KeyboardState _keys;
-    private Vector2 _lastMouse;
+    private readonly TextRuntime _message; // the text at the top of the dialog
+    private KeyboardState _keys;           // the keys held down right now
+    private Vector2 _lastMouse;            // where the mouse was in the last frame
 
     public string Message { set => _message.Text = value; }
     protected int MessageY { set => _message.Y = value; }
@@ -37,7 +36,8 @@ public class Dialog
         _message = MenuUI.AddText(Layer, "", 16, 8);
     }
 
-    /// <summary>Adds a "bar" button (centered text, white when selected).</summary>
+    // ------------------------------------------------------------ adding buttons
+    // A "bar" button: a flat button that turns white when selected.
     public MenuButton AddBar(string text, int x, int y, int width, Action onClick) =>
         Add(new MenuButton(Layer, new Rectangle(x, y, width, 16), text, true, onClick));
 
@@ -47,52 +47,74 @@ public class Dialog
         return button;
     }
 
+    // ------------------------------------------------------------ open / close
     public virtual void Open()
     {
-        Selected = 0;
-        SelectionVisible = false;
+        Field = 0;
+        Active = false;
         _lastMouse = Ui.MousePoint;
-        _keys = Keyboard.GetState(); // keys that are still held down must not count as new presses
+        _keys = Keyboard.GetState(); // remember keys that are still held, so they are not counted again
         Layer.Visible = true;
-        Refresh(0f);
+        Refresh(0);
     }
 
     public void Hide() => Layer.Visible = false;
 
-    /// <summary>Call every frame while this dialog is showing.</summary>
+    // ------------------------------------------------------------ every frame
     public void Update(float seconds)
     {
-        if (Ui.IsClosed) return;
-
-        KeyboardState previous = _keys;
+        KeyboardState before = _keys;
         _keys = Keyboard.GetState();
-        bool Pressed(Keys key) => _keys.IsKeyDown(key) && previous.IsKeyUp(key);
 
-        if (Pressed(Keys.Tab))
-        {
-            SelectionVisible = true;
-            Move(_keys.IsKeyDown(Keys.LeftShift) ? -1 : 1);
-        }
-        if (Pressed(Keys.Down)) { SelectionVisible = true; Move(Columns); }
-        if (Pressed(Keys.Up)) { SelectionVisible = true; Move(-Columns); }
-        if ((Pressed(Keys.Right) && Side(1)) || (Pressed(Keys.Left) && Side(-1))) SelectionVisible = true;
-        if (Pressed(Keys.Back)) Typed('\b');
+        HandleMoveKeys(before);
+        if (JustPressed(Keys.Back, before)) Typed('\b');
 
-        if (Ui.IsClosed) return; // Typed() may have closed the menu
-
-        if (Pressed(Keys.Enter)) PressSelected();
+        if (JustPressed(Keys.Enter, before)) Enter();
         else Refresh(seconds);
     }
 
-    /// <summary>A typed character. '\b' means Backspace.</summary>
-    public virtual void Typed(char c) { }
+    // True only on the frame the key goes down.
+    private bool JustPressed(Keys key, KeyboardState before) => _keys.IsKeyDown(key) && before.IsKeyUp(key);
 
-    protected virtual void PressSelected() => Buttons[Selected].Press();
+    // Tab, Up, Down, Left and Right.
+    private void HandleMoveKeys(KeyboardState before)
+    {
+        if (JustPressed(Keys.Tab, before)) { Active = true; Move(_keys.IsKeyDown(Keys.LeftShift) ? -1 : 1); }
+        if (JustPressed(Keys.Down, before)) { Active = true; Move(Columns); }
+        if (JustPressed(Keys.Up, before)) { Active = true; Move(-Columns); }
 
-    /// <summary>Update texts and visibility. Runs every frame before the buttons are animated.</summary>
-    protected virtual void UpdateContent() { }
+        bool rightWorked = JustPressed(Keys.Right, before) && Side(1);
+        bool leftWorked = JustPressed(Keys.Left, before) && Side(-1);
+        if (rightWorked || leftWorked) Active = true;
+    }
 
-    /// <summary>Left (-1) or Right (+1). Returns true if something happened.</summary>
+    // Updates the texts, then lets every button animate (hover, colour, ...).
+    private void Refresh(float seconds)
+    {
+        Seconds = seconds;
+        Show();
+
+        bool mouseMoved = Ui.MousePoint != _lastMouse; // only a moving mouse may take the selection
+        _lastMouse = Ui.MousePoint;
+
+        bool mouseOverAButton = false;
+        for (int i = 0; i < Buttons.Count; i++)
+        {
+            bool isSelected = Active && i == Field;
+            bool mouseIsOver = Buttons[i].Animate(seconds, Ui, isSelected);
+            mouseOverAButton |= mouseIsOver;
+
+            if (mouseIsOver && mouseMoved) { Field = i; Active = true; } // hovered = selected
+        }
+        Mouse.SetCursor(mouseOverAButton ? MouseCursor.Hand : MouseCursor.Arrow);
+    }
+
+    // ------------------------------------------------------------ things a dialog can change
+    public virtual void Typed(char letter) { }                // a letter was typed ('\b' = Backspace)
+    protected virtual void Enter() => Buttons[Field].Press(); // Enter presses the selected button
+    protected virtual void Show() { }                         // update the texts of this dialog
+
+    // Left (-1) or Right (+1). Return true if something happened.
     protected virtual bool Side(int direction)
     {
         if (Columns <= 1) return false;
@@ -100,37 +122,10 @@ public class Dialog
         return true;
     }
 
-    /// <summary>Moves the selection by <paramref name="step"/>, skipping hidden buttons.</summary>
+    // Go to the next button. Hidden buttons are skipped.
     protected virtual void Move(int step)
     {
-        for (int attempt = 0; attempt < Buttons.Count; attempt++)
-        {
-            Selected = (Selected + step + Buttons.Count) % Buttons.Count;
-            if (Buttons[Selected].Visible) return;
-        }
-    }
-
-    private void Refresh(float seconds)
-    {
-        DeltaTime = seconds;
-        UpdateContent();
-
-        bool mouseMoved = Ui.MousePoint != _lastMouse; // only a moving mouse may change the selection
-        _lastMouse = Ui.MousePoint;
-
-        bool overAny = false;
-        for (int i = 0; i < Buttons.Count; i++)
-        {
-            bool hovered = Buttons[i].Animate(seconds, Ui, SelectionVisible && i == Selected);
-            overAny |= hovered;
-
-            if (hovered && mouseMoved)
-            {
-                Selected = i;
-                SelectionVisible = true;
-            }
-        }
-
-        Mouse.SetCursor(overAny ? MouseCursor.Hand : MouseCursor.Arrow);
+        do Field = (Field + step + Buttons.Count) % Buttons.Count;
+        while (!Buttons[Field].Visible);
     }
 }
