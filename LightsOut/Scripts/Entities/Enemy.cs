@@ -111,7 +111,7 @@ public class Enemy : Entity
     private void UpdateAnimation()
     {
         if (StateMachine.CurrentState is AttackState) return;
-        if (StateMachine.CurrentState is JumpAttackState && ((JumpAttackState)StateMachine.CurrentState).isAttacking) return;
+        if (StateMachine.CurrentState is JumpAttackState jumpAttackState && jumpAttackState.isAttacking) return;
 
         bool isMoving = inputMovement.LengthSquared() > 0;
         Vector2 dir = isMoving ? inputMovement : prevMovement;

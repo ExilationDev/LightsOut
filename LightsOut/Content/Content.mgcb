@@ -46,6 +46,19 @@
 /processorParam:Version=6.1.1.0
 /build:sprites/data/entities/jessiee.json;sprites/data/entities/jessiee
 
+#begin sprites/data/entities/portal_atlas.json
+/importer:TexturePackerJsonImporter
+/processor:TexturePackerProcessor
+/processorParam:Version=6.1.1.0
+/build:sprites/data/entities/portal_atlas.json;sprites/data/entities/portal_atlas
+
+#begin sprites/data/entities/portal.json
+/importer:JsonContentImporter
+/processor:JsonContentProcessor
+/processorParam:ContentType=LightsOut.Scripts.Entities.EntityDataReader, LightsOut
+/processorParam:Version=6.1.1.0
+/build:sprites/data/entities/portal.json;sprites/data/entities/portal
+
 #begin sprites/data/entities/squidspider_atlas.json
 /importer:TexturePackerJsonImporter
 /processor:TexturePackerProcessor

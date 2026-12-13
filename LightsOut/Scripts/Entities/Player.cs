@@ -61,7 +61,7 @@ public class Player : Entity
                 if (!interactable.CanInteract) continue;
 
                 float distance = Vector2.DistanceSquared(PlayerPosition, entity.entityPosition);
-                if (distance < interactable.InteractionRange * interactable.InteractionRange && distance < closestDistance * closestDistance)
+                if (distance < interactable.InteractionRange * interactable.InteractionRange && distance < closestDistance)
                 {
                     closestDistance = distance;
                     closestInteractable = interactable;
@@ -94,6 +94,15 @@ public class Player : Entity
         spriteBatch.Draw(
             animatedSprite,
             entityPosition
+        );
+    }
+    public void RebuildPhysics(World newWorld)
+    {
+        playerPhysicsController = new PlayerPhysicsController(
+            newWorld,
+            entityPosition,
+            radius: 0.2f,
+            colliderOffsetPixels: new Vector2(0f, -2f)
         );
     }
 
