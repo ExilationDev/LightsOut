@@ -4,41 +4,40 @@ using MonoGameGum.GueDeriving;
 
 namespace LightsOut.Scripts.Screens.File_menu;
 
-// The screen used for both databases and save files.
-//   Left side  = make a new one (type a name, press Create).
-//   Right side = pick one that already exists (3 rows, scroll for more).
+// Used for databases and save files.
+// Left = make a new one, right = pick an existing one (3 rows, scrolls).
 public class PickerDialog : Dialog
 {
-    // ---- what the owner (MainMenuScreen) gives us ----
-    public Func<string[]> Items;                    // the list of names to show
-    public Action<string> Create, Pick, DeleteItem; // what to do with a typed name / a picked name / the small "x"
-    public Action Back;                             // the "Back" button (and Backspace on an empty name)
-    public Action GoToMainMenu;                     // the "Back To Main Menu" button
-    public bool UseViewButton;                      // true = save file picker (has "View Existing Files" and "Back")
-    public bool FromNewGame;                        // true = came from New Game: no way back to the databases
-    public string EmptyText = "No existing files yet"; // shown when the list is empty
+    // set by MainMenuScreen
+    public Func<string[]> Items;
+    public Action<string> Create, Pick, DeleteItem;
+    public Action Back;
+    public Action GoToMainMenu;
+    public bool UseViewButton;  // true = save picker
+    public bool FromNewGame;    // true = no way back to the databases
+    public string EmptyText = "No existing files yet";
 
-    // ---- the number of each button in the Buttons list (keyboard order) ----
-    private const int HeadingButton = 0;   // the "New ... :" name box
-    private const int FirstItem = 2;       // item rows are buttons 2, 3, 4  (1 is "Create")
+    // button numbers in the Buttons list (keyboard order)
+    private const int HeadingButton = 0;   // name box
+    private const int FirstItem = 2;       // items are 2, 3, 4 (1 = Create)
     private const int LastItem = 4;
-    private const int ViewButton = 5;      // "View Existing Files"
-    private const int FirstDelete = 7;     // the "x" buttons are 7, 8, 9  (6 is "Back")
-    private const int RowsShown = 3;       // how many items fit on the screen
+    private const int ViewButton = 5;
+    private const int FirstDelete = 7;     // "x" buttons are 7, 8, 9 (6 = Back)
+    private const int RowsShown = 3;
     private const int MaxNameLength = 12;
 
     private readonly TextRuntime _name, _title, _listArrow, _info;
     private readonly MenuButton[] _itemButtons = new MenuButton[RowsShown];
     private readonly MenuButton[] _deleteButtons = new MenuButton[RowsShown];
     private readonly MenuButton _viewButton, _backButton;
-    private readonly float[] _xFade = new float[RowsShown]; // how visible each "x" is (0 to 1)
-    private readonly string _defaultName;                   // grey text shown when nothing is typed
-    private readonly bool _deletable;                       // true = items have an "x"
+    private readonly float[] _xFade = new float[RowsShown]; // "x" visibility 0 to 1
+    private readonly string _defaultName;
+    private readonly bool _deletable;
 
     private string[] _items = Array.Empty<string>();
     private string _typed = "";
-    private int _scroll;    // how many items are scrolled away at the top
-    private bool _showList; // true = the list on the right is visible
+    private int _scroll;
+    private bool _showList;
 
     public string Title { set => _title.Text = value; }
 
@@ -48,7 +47,7 @@ public class PickerDialog : Dialog
         _deletable = deletable;
         MessageY = 108;
 
-        // The ORDER matters: it is the order the keyboard moves through the buttons.
+        // ORDER matters: it is the keyboard order
         Add(new MenuButton(Layer, new Rectangle(10, 14, 130, 40), heading, false, () => Field = HeadingButton));
         AddBar("Create", 16, 62, 120, () => Create(_typed));
         AddItemButtons(deletable);
@@ -64,10 +63,10 @@ public class PickerDialog : Dialog
 
     private void AddItemButtons(bool deletable)
     {
-        int width = deletable ? 92 : 120; // leave room for the "x"
+        int width = deletable ? 92 : 120; // room for the "x"
         for (int row = 0; row < RowsShown; row++)
         {
-            int thisRow = row; // every button keeps its own copy of the row number
+            int thisRow = row; // each button keeps its own row number
             _itemButtons[row] = AddBar("", 154, 33 + row * 20, width, () => Pick(_items[_scroll + thisRow]));
         }
     }
@@ -87,7 +86,7 @@ public class PickerDialog : Dialog
         Field = FirstItem;
     }
 
-    // From New Game this button goes to the main menu. Otherwise it goes back one step.
+    // From New Game it goes to the main menu, otherwise one step back
     private void OnBackPressed()
     {
         if (FromNewGame) GoToMainMenu?.Invoke();
@@ -100,7 +99,7 @@ public class PickerDialog : Dialog
         _items = Items();
         _typed = Message = "";
         _scroll = 0;
-        _showList = !UseViewButton; // the database picker shows its list right away
+        _showList = !UseViewButton; // database picker shows its list right away
         base.Open();
         if (_items.Length > 0 && _showList) Field = FirstItem;
     }
@@ -108,12 +107,12 @@ public class PickerDialog : Dialog
     // ------------------------------------------------------------ typing
     public override void Typed(char letter)
     {
-        if (letter == '\b' && _typed == "" && !FromNewGame) { Back?.Invoke(); return; } // Backspace on an empty name = go back
-        if (Field != HeadingButton) return;                                             // only type while the name box is selected
+        if (letter == '\b' && _typed == "" && !FromNewGame) { Back?.Invoke(); return; } // Backspace on empty = back
+        if (Field != HeadingButton) return; // only type in the name box
 
         if (letter == '\b') _typed = _typed[..Math.Max(0, _typed.Length - 1)];
         else if (_typed.Length < MaxNameLength && letter < 128 && (char.IsLetterOrDigit(letter) || letter == ' '))
-            _typed += letter == ' ' ? '_' : letter; // a space becomes an underscore
+            _typed += letter == ' ' ? '_' : letter; // space becomes underscore
     }
 
     protected override void Enter()
@@ -122,23 +121,23 @@ public class PickerDialog : Dialog
         else base.Enter();
     }
 
-    // ------------------------------------------------------------ moving with the keyboard
+    // ------------------------------------------------------------ keyboard
     protected override void Move(int step)
     {
         bool onLastRow = Field == LastItem;
         bool onFirstRow = Field == FirstItem;
 
-        // At the edge of the 3 rows, scroll the list instead of leaving it.
+        // at the edge of the 3 rows, scroll instead of leaving
         if (_showList && step > 0 && onLastRow && _scroll + RowsShown < _items.Length) _scroll++;
         else if (_showList && step < 0 && onFirstRow && _scroll > 0) _scroll--;
         else
         {
             base.Move(step);
-            while (Field >= FirstDelete) base.Move(step); // Up/Down skip the "x" buttons (Left/Right use them)
+            while (Field >= FirstDelete) base.Move(step); // Up/Down skip the "x" buttons
         }
     }
 
-    // Right = go to the "x" next to the item. Left = go back to the item.
+    // Right = to the "x", Left = back to the item
     protected override bool Side(int direction)
     {
         int distanceToDelete = FirstDelete - FirstItem;
@@ -150,7 +149,7 @@ public class PickerDialog : Dialog
         return true;
     }
 
-    // ------------------------------------------------------------ every frame: update what is shown
+    // ------------------------------------------------------------ every frame
     protected override void Show()
     {
         bool hasItems = _items.Length > 0;
@@ -185,7 +184,7 @@ public class PickerDialog : Dialog
         _backButton.Text = FromNewGame ? "Back To Main Menu" : "Back";
     }
 
-    // The 3 item rows and their "x" buttons.
+    // The 3 rows and their "x" buttons
     private void UpdateRows()
     {
         for (int row = 0; row < RowsShown; row++)
@@ -194,7 +193,7 @@ public class PickerDialog : Dialog
             _itemButtons[row].Visible = rowIsUsed;
             _deleteButtons[row].Visible = rowIsUsed && _deletable;
 
-            // The "x" fades in when the row is hovered (or selected with the keyboard).
+            // "x" fades in on hover or keyboard selection
             bool rowIsSelected = Active && (Field == FirstItem + row || Field == FirstDelete + row);
             bool rowIsHovered = _itemButtons[row].Over || _deleteButtons[row].Over;
             bool showX = rowIsUsed && (rowIsHovered || rowIsSelected);

@@ -4,7 +4,7 @@ using Microsoft.Xna.Framework;
 
 namespace LightsOut.Scripts.Screens.Art_menu;
 
-/// <summary>Plays the animated background: moves through the frames that sit side by side in one picture.</summary>
+// Animated background: steps through frames laid side by side in one picture.
 public class StartingScreenAnimation
 {
     private readonly GraphicalUiElement _background;

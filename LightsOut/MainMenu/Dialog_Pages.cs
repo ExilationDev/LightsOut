@@ -3,7 +3,7 @@ using Gum.Wireframe;
 
 namespace LightsOut.Scripts.Screens.Art_menu;
 
-/// <summary>A page whose buttons just run an action when clicked (New Game, Load Game, Quit).</summary>
+// A page whose buttons just run an action (New Game, Load Game, Quit).
 public class ButtonPage : MenuPage
 {
     private readonly (string Button, Action Click)[] _buttons;
@@ -17,12 +17,12 @@ public class ButtonPage : MenuPage
         {
             if (!ButtonClicked(button, pointer)) continue;
             click();
-            return; // the click may have changed the page, so stop here
+            return; // the click may change the page
         }
     }
 }
 
-/// <summary>Sfx / Music / Vfx on-off buttons (they only change the picture for now) and Back.</summary>
+// Sfx / Music / Vfx toggles (picture only for now) and Back.
 public class SettingsPage : MenuPage
 {
     private static readonly string[] Settings = { "SettingsSfx", "SettingsMusic", "SettingsVfx" };
@@ -37,7 +37,7 @@ public class SettingsPage : MenuPage
         if (ButtonClicked("SettingsBack", pointer)) Menu.GoTo(Pages.Home);
     }
 
-    // Swap the "on" text and the "off" text of a setting.
+    // Swap the "on" and "off" texts
     private void Toggle(string setting)
     {
         GraphicalUiElement on = Find(setting + "Text");

@@ -6,22 +6,21 @@ using Microsoft.Xna.Framework.Media;
 
 namespace LightsOut.Scripts.Screens.File_menu;
 
-// Music and SFX volume, using a Gum Forms Slider for each.
-//   Up / Down = choose a row.   Left / Right = change the volume.
+// Music and SFX volume sliders. Up/Down pick a row, Left/Right change the volume.
 public class OptionsDialog : Dialog
 {
-    public Action Back; // the "Back" button (and Backspace)
+    public Action Back;
 
     private const int MusicRow = 0, SfxRow = 1, RowCount = 2;
 
     private readonly Slider[] _sliders = new Slider[RowCount];
-    private readonly MenuButton[] _rows = new MenuButton[RowCount]; // the "Music : 50%" and "SFX : 100%" labels
+    private readonly MenuButton[] _rows = new MenuButton[RowCount];
 
     public OptionsDialog(MenuUI ui) : base(ui)
     {
         Message = "Options";
 
-        // Buttons: 0 = Music row, 1 = SFX row, 2 = Back
+        // buttons: 0 = Music, 1 = SFX, 2 = Back
         for (int row = 0; row < RowCount; row++)
         {
             int y = 34 + row * 28;
@@ -35,13 +34,13 @@ public class OptionsDialog : Dialog
     {
         var slider = new Slider { Minimum = 0, Maximum = 1, SmallChange = 0.1, LargeChange = 0.2, X = 150, Y = y, Width = 130 };
 
-        // Runs on every change (also while dragging), so it makes no sound.
+        // every change (also while dragging), no sound
         slider.ValueChanged += (_, _) => ApplyVolume(row, (float)slider.Value);
 
-        // Runs once when the change is finished: play the sound here.
+        // once when finished: play the sound
         slider.ValueChangeCompleted += (_, _) => MenuButton.PlayBlip();
 
-        // Hovering the slider selects its row.
+        // hovering selects the row
         slider.Visual.RollOn += (_, _) => { Field = row; Active = true; };
 
         Layer.Children.Add(slider.Visual);
@@ -69,10 +68,9 @@ public class OptionsDialog : Dialog
         if (letter == '\b') Back?.Invoke();
     }
 
-    // Left / Right change the volume of the selected row.
     protected override bool Side(int direction)
     {
-        if (Field >= RowCount) return false; // the Back button has no volume
+        if (Field >= RowCount) return false; // Back has no volume
 
         Slider slider = _sliders[Field];
         slider.Value = Math.Clamp(slider.Value + direction * slider.SmallChange, slider.Minimum, slider.Maximum);
@@ -88,7 +86,7 @@ public class OptionsDialog : Dialog
             int percent = (int)Math.Round(_sliders[row].Value * 100);
             _rows[row].Text = name + percent + "%";
 
-            bool isSelected = Active && Field == row; // the selected slider looks "focused"
+            bool isSelected = Active && Field == row;
             if (_sliders[row].IsFocused != isSelected) _sliders[row].IsFocused = isSelected;
         }
     }

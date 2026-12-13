@@ -6,24 +6,21 @@ using MonoGameGum.GueDeriving;
 
 namespace LightsOut.Scripts.Screens.File_menu;
 
-// A Dialog is ONE screen of the file menu. It owns a list of buttons.
-//   Keys:  Tab / Up / Down = go to another button,  Enter = press the button.
-//   The mouse can hover and click the buttons too.
-// The other dialogs (PickerDialog, OptionsDialog, ...) inherit from this class
-// and only add what is different about them.
+// One screen of the file menu. Keys: Tab / arrows move, Enter presses. Mouse works too.
+// Other dialogs inherit from this one.
 public class Dialog
 {
-    protected readonly MenuUI Ui;                        // the black panel in the middle of the window
-    protected readonly ContainerRuntime Layer;           // this dialog's own "sheet of paper" on the panel
-    protected readonly List<MenuButton> Buttons = new(); // all buttons, in keyboard order
-    protected int Field;       // which button is selected (its place in Buttons)
-    protected int Columns = 1; // buttons in one row (2 = a grid with 2 columns)
-    protected float Seconds;   // how long the last frame took
-    protected bool Active;     // false = nothing is selected yet (waiting for a hover or a key)
+    protected readonly MenuUI Ui;
+    protected readonly ContainerRuntime Layer;
+    protected readonly List<MenuButton> Buttons = new(); // in keyboard order
+    protected int Field;       // selected button
+    protected int Columns = 1; // buttons per row
+    protected float Seconds;   // last frame time
+    protected bool Active;     // false = nothing selected yet
 
-    private readonly TextRuntime _message; // the text at the top of the dialog
-    private KeyboardState _keys;           // the keys held down right now
-    private Vector2 _lastMouse;            // where the mouse was in the last frame
+    private readonly TextRuntime _message;
+    private KeyboardState _keys;
+    private Vector2 _lastMouse;
 
     public string Message { set => _message.Text = value; }
     protected int MessageY { set => _message.Y = value; }
@@ -37,7 +34,6 @@ public class Dialog
     }
 
     // ------------------------------------------------------------ adding buttons
-    // A "bar" button: a flat button that turns white when selected.
     public MenuButton AddBar(string text, int x, int y, int width, Action onClick) =>
         Add(new MenuButton(Layer, new Rectangle(x, y, width, 16), text, true, onClick));
 
@@ -53,7 +49,7 @@ public class Dialog
         Field = 0;
         Active = false;
         _lastMouse = Ui.MousePoint;
-        _keys = Keyboard.GetState(); // remember keys that are still held, so they are not counted again
+        _keys = Keyboard.GetState(); // so keys still held are not counted again
         Layer.Visible = true;
         Refresh(0);
     }
@@ -73,10 +69,8 @@ public class Dialog
         else Refresh(seconds);
     }
 
-    // True only on the frame the key goes down.
     private bool JustPressed(Keys key, KeyboardState before) => _keys.IsKeyDown(key) && before.IsKeyUp(key);
 
-    // Tab, Up, Down, Left and Right.
     private void HandleMoveKeys(KeyboardState before)
     {
         if (JustPressed(Keys.Tab, before)) { Active = true; Move(_keys.IsKeyDown(Keys.LeftShift) ? -1 : 1); }
@@ -88,13 +82,13 @@ public class Dialog
         if (rightWorked || leftWorked) Active = true;
     }
 
-    // Updates the texts, then lets every button animate (hover, colour, ...).
+    // Updates texts, then animates every button
     private void Refresh(float seconds)
     {
         Seconds = seconds;
         Show();
 
-        bool mouseMoved = Ui.MousePoint != _lastMouse; // only a moving mouse may take the selection
+        bool mouseMoved = Ui.MousePoint != _lastMouse; // only a moving mouse takes the selection
         _lastMouse = Ui.MousePoint;
 
         bool mouseOverAButton = false;
@@ -104,17 +98,17 @@ public class Dialog
             bool mouseIsOver = Buttons[i].Animate(seconds, Ui, isSelected);
             mouseOverAButton |= mouseIsOver;
 
-            if (mouseIsOver && mouseMoved) { Field = i; Active = true; } // hovered = selected
+            if (mouseIsOver && mouseMoved) { Field = i; Active = true; }
         }
         Mouse.SetCursor(mouseOverAButton ? MouseCursor.Hand : MouseCursor.Arrow);
     }
 
-    // ------------------------------------------------------------ things a dialog can change
-    public virtual void Typed(char letter) { }                // a letter was typed ('\b' = Backspace)
-    protected virtual void Enter() => Buttons[Field].Press(); // Enter presses the selected button
-    protected virtual void Show() { }                         // update the texts of this dialog
+    // ------------------------------------------------------------ for child dialogs to override
+    public virtual void Typed(char letter) { }                // '\b' = Backspace
+    protected virtual void Enter() => Buttons[Field].Press();
+    protected virtual void Show() { }                         // update this dialog's texts
 
-    // Left (-1) or Right (+1). Return true if something happened.
+    // Left (-1) / Right (+1). Return true if it did something.
     protected virtual bool Side(int direction)
     {
         if (Columns <= 1) return false;
@@ -122,7 +116,7 @@ public class Dialog
         return true;
     }
 
-    // Go to the next button. Hidden buttons are skipped.
+    // Next button, skipping hidden ones
     protected virtual void Move(int step)
     {
         do Field = (Field + step + Buttons.Count) % Buttons.Count;

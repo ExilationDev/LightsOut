@@ -1,7 +1,6 @@
 namespace LightsOut.Scripts;
 
-// The parts of GameConfig. The default values are the same as in config/game.json.
-// Colors are text like "#0B1830" (use GameConfig.ParseColor to turn them into a Color).
+// The parts of GameConfig. Defaults match config/game.json.
 
 public class WindowConfig
 {
@@ -20,7 +19,6 @@ public class SceneConfig
     public string ClearColor { get; set; } = "#0B1830";
 }
 
-/// <summary>The art main menu (Gum) only needs the background picture and how fast it animates.</summary>
 public class MenuConfig
 {
     public string BackgroundPath { get; set; } = "ui/starting_screen";
@@ -33,7 +31,7 @@ public class GameplayConfig
     public int ViewHeight { get; set; } = 360;
     public float CameraSmoothing { get; set; } = 10.0f;
     public string ClearColor { get; set; } = "#6495ED";
-    public int WorldSeed { get; set; } = 0; // 0 = use the seed chosen in the menu
+    public int WorldSeed { get; set; } = 0; // 0 = use the menu's seed
 }
 
 public class PlayerConfig

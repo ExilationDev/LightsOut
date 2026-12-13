@@ -6,40 +6,36 @@ using MonoGame.Extended.Screens;
 
 namespace LightsOut.Scripts.Screens;
 
-// The file menu. The path through it:
-//   database  ->  save file (or a new one)  ->  main dialog  ->  Apply starts the game
-//
-// This class is split into two files:
-//   MainMenuScreen.cs   (this one)   the fields, building the dialogs, and the "Change ..." buttons
-//   Database_Steps.cs                what happens after each choice (open, choose, play, close)
+// The file menu: database -> save file -> main dialog -> Apply.
+// Split in two files: this one (fields, building dialogs) and Database_Steps.cs (what happens after each choice).
 public sealed partial class MainMenuScreen : GameScreen
 {
-    // ---- Game1 sets these two ----
-    public Action OnNewGame;        // runs when the player presses Apply (go on to the next stage)
-    public Action OnBackToMainMenu; // runs when the player presses "Back To Main Menu"
+    // set by Game1
+    public Action OnNewGame;
+    public Action OnBackToMainMenu;
 
-    // ---- the dialogs (one screen each) ----
+    // dialogs
     private MenuUI _ui;
-    private PickerDialog _databases, _saves; // pick or make a database / a save file
-    private NewSaveDialog _newSave;          // seed and difficulty
-    private OptionsDialog _options;          // volume
-    private LoadingDialog _loading;          // "Checking database..."
-    private ConfirmDialog _confirmDb;        // "Delete this database?"
-    private MainDialog _main;                // Apply / Change Save File / ...
+    private PickerDialog _databases, _saves;
+    private NewSaveDialog _newSave;
+    private OptionsDialog _options;
+    private LoadingDialog _loading;
+    private ConfirmDialog _confirmDb;
+    private MainDialog _main;
 
-    // ---- what is going on right now ----
-    private Dialog _current;      // the dialog that is on the screen
-    private Dialog _confirmBack;  // where to go when the answer is "No"
-    private string _database;     // the chosen database
-    private string _newName;      // the name typed for a new save file
-    private string _dbToDelete;   // the database we are asking about
-    private SaveData _save;       // the chosen save file
-    private bool _changingDatabase; // true = "Change Database": the list hides the database in use
-    private bool _changingSave;     // true = "Change Save File": the list hides the save in use
+    // current state
+    private Dialog _current;
+    private Dialog _confirmBack;  // where "No" goes
+    private string _database;
+    private string _newName;
+    private string _dbToDelete;
+    private SaveData _save;
+    private bool _changingDatabase; // list hides the database in use
+    private bool _changingSave;     // list hides the save in use
 
     public MainMenuScreen(Game game) : base(game) { }
 
-    // ------------------------------------------------------------ build everything
+    // ------------------------------------------------------------ build
     public override void LoadContent()
     {
         _ui = new MenuUI(GraphicsDevice);
@@ -57,7 +53,6 @@ public sealed partial class MainMenuScreen : GameScreen
         ShowDialog(_databases);
     }
 
-    // Pick a database (each one has an "x" to delete it).
     private void BuildDatabasePicker()
     {
         _databases = new PickerDialog(_ui, "New Database :", "Data", deletable: true)
@@ -65,7 +60,7 @@ public sealed partial class MainMenuScreen : GameScreen
             EmptyText = "No database exist",
             DeleteItem = name => AskDeleteDatabase(name, _databases),
             Items = () => _changingDatabase ? OtherDatabases() : SaveStorage.ListDatabases(),
-            Back = () => { if (_changingDatabase) BackToMain(); }, // Backspace on an empty name
+            Back = () => { if (_changingDatabase) BackToMain(); },
             Create = name => ChooseDatabase(SaveStorage.CreateDatabase(name)),
             Pick = name =>
             {
@@ -75,7 +70,6 @@ public sealed partial class MainMenuScreen : GameScreen
         };
     }
 
-    // Pick a save file.
     private void BuildSavePicker()
     {
         _saves = new PickerDialog(_ui, "New Save File :", "Save")
@@ -113,7 +107,7 @@ public sealed partial class MainMenuScreen : GameScreen
         {
             Back = () =>
             {
-                _newSave.Keep = true; // do not wipe what was typed
+                _newSave.Keep = true; // don't wipe what was typed
                 ShowDialog(_newSave);
             }
         };
@@ -132,14 +126,12 @@ public sealed partial class MainMenuScreen : GameScreen
             });
     }
 
-    // ------------------------------------------------------------ "Change Database"
-    // All databases except the one in use.
+    // ------------------------------------------------------------ Change Database
     private string[] OtherDatabases() =>
         SaveStorage.ListDatabases()
             .Where(name => !string.Equals(name, _database, StringComparison.OrdinalIgnoreCase))
             .ToArray();
 
-    // Opens the database list, but only if there is another database to choose.
     private void ChangeDatabase()
     {
         if (OtherDatabases().Length == 0)
@@ -153,7 +145,7 @@ public sealed partial class MainMenuScreen : GameScreen
         ShowDialog(_databases);
     }
 
-    // Back to the main dialog (Backspace inside "Change Database").
+    // Backspace inside Change Database
     private void BackToMain()
     {
         _changingDatabase = false;
@@ -163,14 +155,12 @@ public sealed partial class MainMenuScreen : GameScreen
         _main.Open("Database: " + _database + "\nSave File: " + _save.Name);
     }
 
-    // ------------------------------------------------------------ "Change Save File"
-    // All saves of this database except the one in use.
+    // ------------------------------------------------------------ Change Save File
     private string[] OtherSaves() =>
         SaveStorage.ListSaves(_database)
             .Where(name => !string.Equals(name, _save?.Name, StringComparison.OrdinalIgnoreCase))
             .ToArray();
 
-    // Opens the save list, but only if there is another save to choose.
     private void ChangeSave()
     {
         if (OtherSaves().Length == 0)
@@ -191,7 +181,7 @@ public sealed partial class MainMenuScreen : GameScreen
         _current.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
     }
 
-    // Game1 draws the Gum menu on top of this black screen.
+    // Game1 draws Gum on top of this black screen
     public override void Draw(GameTime gameTime) => GraphicsDevice.Clear(Color.Black);
 
     public override void UnloadContent() => CloseMenu();

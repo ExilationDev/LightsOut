@@ -11,36 +11,35 @@ using RenderingLibrary;
 
 namespace LightsOut.Scripts.Screens.File_menu;
 
-// The black panel in the middle of the window, the mouse position, and small helpers to add things to the panel.
+// The black panel in the middle, the mouse position, and helpers to add things to it.
 public class MenuUI
 {
     public static readonly Color Grey = new Color(35, 35, 35);
 
-    public Vector2 MousePoint { get; private set; } // where the mouse is, measured from the corner of the panel
-    public bool MouseDown { get; private set; }     // is the left button held down?
-    public int Wheel { get; private set; }          // scroll wheel: -1, 0 or 1
+    public Vector2 MousePoint { get; private set; } // measured from the panel's corner
+    public bool MouseDown { get; private set; }
+    public int Wheel { get; private set; }          // -1, 0 or 1
 
     private readonly GraphicsDevice _device;
     private readonly ContainerRuntime _panel = Box(0, 0, 300, 132);
-    private readonly float _oldZoom = SystemManagers.Default.Renderer.Camera.Zoom; // put the zoom back when the menu closes
+    private readonly float _oldZoom = SystemManagers.Default.Renderer.Camera.Zoom;
     private int _oldWheel = Mouse.GetState().ScrollWheelValue;
 
     public MenuUI(GraphicsDevice device)
     {
         _device = device;
-        AddRect(_panel, -1, -1, 302, 134, new Color(200, 200, 200)); // the border
-        AddRect(_panel, 0, 0, 300, 132, Color.Black);                // the black background
+        AddRect(_panel, -1, -1, 302, 134, new Color(200, 200, 200)); // border
+        AddRect(_panel, 0, 0, 300, 132, Color.Black);                // background
         GumService.Default.Root.Children.Add(_panel);
     }
 
-    // Called every frame.
     public void Update()
     {
-        // The zoom is a whole number so the pixel art stays sharp.
-        int scale = Math.Max(1, _device.Viewport.Height / 270);
+        // Whole-number zoom, limited by both width and height so the panel always fits
+        int scale = Math.Max(1, Math.Min(_device.Viewport.Width / 320, _device.Viewport.Height / 270));
         SetZoom(scale);
 
-        // Put the panel in the middle.
+        // center the panel
         _panel.X = (_device.Viewport.Width / scale - 300) / 2;
         _panel.Y = (_device.Viewport.Height / scale - 132) / 2;
 
@@ -51,7 +50,6 @@ public class MenuUI
         _oldWheel = mouse.ScrollWheelValue;
     }
 
-    // Closes the menu and cleans up.
     public void Close()
     {
         GumService.Default.Root.Children.Remove(_panel);
@@ -59,7 +57,7 @@ public class MenuUI
         SetZoom(_oldZoom);
     }
 
-    // Makes a new "sheet of paper" on the panel (one for each dialog).
+    // One layer per dialog
     public ContainerRuntime AddLayer()
     {
         ContainerRuntime layer = Box(0, 0, 300, 132);
@@ -67,11 +65,9 @@ public class MenuUI
         return layer;
     }
 
-    // An empty box to put other things in.
     public static ContainerRuntime Box(int x, int y, int width, int height) =>
         new ContainerRuntime { X = x, Y = y, Width = width, Height = height };
 
-    // Adds a coloured rectangle.
     public static ColoredRectangleRuntime AddRect(GraphicalUiElement parent, int x, int y, int width, int height, Color color)
     {
         var rect = new ColoredRectangleRuntime { X = x, Y = y, Width = width, Height = height, Color = color };
@@ -79,10 +75,9 @@ public class MenuUI
         return rect;
     }
 
-    // The full path of the font, so it is found no matter which folder Gum uses.
+    // Full path so the font is found whatever folder Gum uses
     private static readonly string FontPath = Path.Combine(AppContext.BaseDirectory, "Content", "fonts", "jersey_10.fnt");
 
-    // Adds a text.
     public static TextRuntime AddText(GraphicalUiElement parent, string text, int x, int y)
     {
         var element = new TextRuntime

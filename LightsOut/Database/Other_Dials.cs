@@ -4,19 +4,15 @@ using MonoGameGum.GueDeriving;
 
 namespace LightsOut.Scripts.Screens.File_menu;
 
-// This file holds the small dialogs of the file menu:
-//   NewSaveDialog  - seed and difficulty for a new save file
-//   MainDialog     - Apply / Change Save File / Change Database / Delete Save File
-//   ConfirmDialog  - "Delete this database?"  Yes / No
-//   LoadingDialog  - a short loading bar
+// Small dialogs: NewSaveDialog, MainDialog, ConfirmDialog, LoadingDialog.
 
 // ============================================================ NewSaveDialog
-// Seed and difficulty for a new save file.
+// Seed and difficulty for a new save.
 public class NewSaveDialog : Dialog
 {
-    public Action<int, Difficulty> Create; // called with the seed and the difficulty
-    public Action Back, Advanced;          // Advanced = open the Options dialog
-    public bool Keep;                      // true = keep what was typed (coming back from Options)
+    public Action<int, Difficulty> Create;
+    public Action Back, Advanced; // Advanced = open Options
+    public bool Keep;             // keep typed values (coming back from Options)
 
     private const int MaxSeedLength = 9;
 
@@ -33,11 +29,9 @@ public class NewSaveDialog : Dialog
         AddBar("Create", 160, 109, 60, Confirm);
     }
 
-    // A "row" button: a line of text with a ">" when selected.
     private MenuButton AddRow(string text, int y, Action onClick) =>
         Add(new MenuButton(Layer, new Rectangle(10, y, 130, 20), text, false, onClick));
 
-    // Easy -> Normal -> Hard -> Easy ...
     private void NextDifficulty() =>
         _difficulty = (Difficulty)(((int)_difficulty + 1) % Enum.GetValues<Difficulty>().Length);
 
@@ -53,10 +47,10 @@ public class NewSaveDialog : Dialog
         bool isBackspace = letter == '\b';
         bool isDigit = letter >= '0' && letter <= '9';
 
-        if (isBackspace && _seed == "") Back?.Invoke(); // Backspace on an empty seed = go back
-        else if (Field != 0) return;                    // only type while the seed row is selected
+        if (isBackspace && _seed == "") Back?.Invoke();
+        else if (Field != 0) return; // only type on the seed row
         else if (isBackspace) _seed = _seed[..^1];
-        else if (isDigit && _seed.Length < MaxSeedLength) _seed += letter; // numbers only
+        else if (isDigit && _seed.Length < MaxSeedLength) _seed += letter;
     }
 
     protected override void Enter()
@@ -72,7 +66,7 @@ public class NewSaveDialog : Dialog
         _difficultyRow.Text = "Difficulty : " + _difficulty;
     }
 
-    // No seed typed = pick a random one.
+    // No seed typed = random
     private void Confirm()
     {
         int seed = _seed == "" ? Random.Shared.Next(1, 1000000000) : int.Parse(_seed);
@@ -81,28 +75,24 @@ public class NewSaveDialog : Dialog
 }
 
 // ============================================================ MainDialog
-// The menu you see after choosing a save file.
-//   [ Apply ?         ] [ Change Save File ]
-//   [ Change Database ] [ Delete Save File ]
-// "Delete Save File" swaps the bottom row for a Yes / No question.
+// Shown after choosing a save. "Delete Save File" swaps the bottom row for Yes / No.
 public class MainDialog : Dialog
 {
     private const int Left = 10, Right = 160, Width = 130, Row1 = 74, Row2 = 100;
-    private const int FirstQuestionButton = 4; // buttons 0-3 are the normal ones, 4-5 are "No" and "Yes"
+    private const int FirstQuestionButton = 4; // 0-3 normal, 4-5 are "No" and "Yes"
 
-    private string _info = ""; // "Database: ... / Save File: ..."
+    private string _info = "";
 
     public MainDialog(MenuUI ui, Action play, Action changeSave, Action changeDatabase, Action delete) : base(ui)
     {
         Columns = 2;
 
-        // the normal buttons
         AddBar("Apply ?", Left, Row1, Width, play);
         AddBar("Change Save File", Right, Row1, Width, changeSave);
         AddBar("Change Database", Left, Row2, Width, changeDatabase);
         AddBar("Delete Save File", Right, Row2, Width, () => ShowQuestion(true));
 
-        // the question buttons ("No" sits where "Delete" was, so a double click cannot delete by accident)
+        // "No" sits where "Delete" was, so a double click can't delete by accident
         AddBar("No, keep it", Right, Row2, Width, () => ShowQuestion(false));
         AddBar("Yes, delete it", Left, Row2, Width, delete);
     }
@@ -114,7 +104,7 @@ public class MainDialog : Dialog
         ShowQuestion(false);
     }
 
-    // true = show the Yes / No question.  false = show the normal buttons.
+    // true = Yes/No question, false = normal buttons
     private void ShowQuestion(bool asking)
     {
         for (int i = 0; i < Buttons.Count; i++)
@@ -123,13 +113,13 @@ public class MainDialog : Dialog
             Buttons[i].Visible = isQuestionButton == asking;
         }
 
-        Field = asking ? FirstQuestionButton : 0; // start on "No"
+        Field = asking ? FirstQuestionButton : 0;
         Message = asking ? "Delete this save file?\n" + _info : _info;
     }
 }
 
 // ============================================================ ConfirmDialog
-// A Yes / No question (used before deleting a database). "No" is selected first.
+// Yes / No before deleting a database. "No" starts selected.
 public class ConfirmDialog : Dialog
 {
     private const int NoButton = 1;
@@ -149,25 +139,25 @@ public class ConfirmDialog : Dialog
 }
 
 // ============================================================ LoadingDialog
-// "Checking database..." with a bar. When the bar is full, the saved action runs.
+// A loading bar. Runs the saved action when it is full.
 public class LoadingDialog : Dialog
 {
     private const float WaitSeconds = 0.7f, BarWidth = 268;
 
     private readonly TextRuntime _text;
-    private readonly ColoredRectangleRuntime _fill; // the white part of the bar
+    private readonly ColoredRectangleRuntime _fill;
     private string _label = "";
-    private Action _then;   // what to do when the bar is full
+    private Action _then;
     private float _time;
 
     public LoadingDialog(MenuUI ui) : base(ui)
     {
         _text = MenuUI.AddText(Layer, "", 16, 48);
-        MenuUI.AddRect(Layer, 16, 80, (int)BarWidth, 8, MenuUI.Grey); // the empty bar
+        MenuUI.AddRect(Layer, 16, 80, (int)BarWidth, 8, MenuUI.Grey);
         _fill = MenuUI.AddRect(Layer, 16, 80, 0, 8, Color.White);
     }
 
-    // Call this first, then Open(). "then" runs when the loading is done.
+    // Call before Open()
     public void Set(string label, Action then)
     {
         _label = label;
@@ -175,7 +165,7 @@ public class LoadingDialog : Dialog
         _time = 0;
     }
 
-    protected override void Enter() { }     // there are no buttons here
+    protected override void Enter() { }
     protected override void Move(int step) { }
 
     protected override void Show()
@@ -183,13 +173,13 @@ public class LoadingDialog : Dialog
         if (_then == null) return;
 
         _time += Seconds;
-        int dots = 1 + (int)(_time * 5) % 3; // . .. ...
+        int dots = 1 + (int)(_time * 5) % 3;
         _text.Text = _label + new string('.', dots);
         _fill.Width = BarWidth * Math.Min(_time / WaitSeconds, 1);
         if (_time < WaitSeconds) return;
 
         Action done = _then;
-        _then = null; // make sure it only runs once
+        _then = null; // run only once
         done();
     }
 }

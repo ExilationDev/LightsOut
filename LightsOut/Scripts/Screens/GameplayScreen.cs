@@ -20,6 +20,7 @@ namespace LightsOut.Scripts.Screens;
 
 public sealed class GameplayScreen : GameScreen
 {
+    // game is drawn at this size, then scaled up to the window
     private const int fixedWidth = 480;
     private const int fixedHeight = 270;
 
@@ -41,7 +42,7 @@ public sealed class GameplayScreen : GameScreen
     GridRenderer dualGridTilemapRenderer;
     DungeonCollisionManager collisionManager;
 
-    /* DEBUG */
+    // debug
     PhysicsDebugRenderer physicsDebugRenderer;
     GameplayDebugUI gameplayDebugUI;
 
@@ -52,7 +53,6 @@ public sealed class GameplayScreen : GameScreen
         world = new World();
         player = new Player(world);
         worldGeneration = new WorldGeneration(worldSeed);
-        // worldGenerationRenderer = new GridRenderer(tileSize, Vector2.Zero);
         cavernsDualGridTilemap = new DualGridTilemap(worldGeneration.grid, DungeonTile.Path, DungeonTile.Room);
         dungeonsDualGridTilemap = new DualGridTilemap(worldGeneration.grid, DungeonTile.Room);
         dualGridTilemapRenderer = new GridRenderer(tileSize, new Vector2(-tileSize * 0.5f, -tileSize * 0.5f));
@@ -74,6 +74,7 @@ public sealed class GameplayScreen : GameScreen
         dungeonsDualGridTilemap.LoadContent(Content, "sprites/data/dungeonV2_tileset");
         player.playerPhysicsController.Teleport(new Vector2(worldGeneration.GetMainRoom().CenterX, worldGeneration.GetMainRoom().CenterY));
 
+        // +2 gives a 1px border for the smooth camera offset
         renderTarget = new RenderTarget2D(GraphicsDevice, fixedWidth + 2, fixedHeight + 2);
 
         gameplayDebugUI = new GameplayDebugUI();
@@ -87,16 +88,17 @@ public sealed class GameplayScreen : GameScreen
 
     public override void Update(GameTime gameTime)
     {
-        float dt = (float)gameTime.ElapsedGameTime.TotalSeconds; // delta time
+        float dt = (float)gameTime.ElapsedGameTime.TotalSeconds;
 
         player.Update(gameTime);
         world.Step(dt);
         player.PostPhysicsUpdate(gameTime);
 
-        float t = 1f - MathF.Exp(-10f * dt); // amount w/ delta time
-
+        // smooth camera follow
+        float t = 1f - MathF.Exp(-10f * dt);
         cameraPos = Vector2.Lerp(cameraPos, player.PlayerPosition, t);
 
+        // the camera snaps to whole pixels, the leftover is applied when drawing
         Vector2 roundedPos = new Vector2(
             MathF.Round(cameraPos.X),
             MathF.Round(cameraPos.Y)
@@ -105,8 +107,6 @@ public sealed class GameplayScreen : GameScreen
         subpixelOffset = cameraPos - roundedPos;
 
         camera.LookAt(roundedPos);
-        // Debug.WriteLine(camera.Position);
-        // Debug.WriteLine(player.PlayerPosition);
 
         gameplayDebugUI.Update();
         gameplayDebugUI.UpdateInfo(player, camera, world, worldGeneration, physicsDebugRenderer, gameTime);
@@ -114,16 +114,14 @@ public sealed class GameplayScreen : GameScreen
 
     public override void Draw(GameTime gameTime)
     {
+        // world into the small render target
         GraphicsDevice.SetRenderTarget(renderTarget);
         GraphicsDevice.Clear(Color.CornflowerBlue);
 
         Core.SpriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: camera.GetViewMatrix());
         {
-            // worldGenerationRenderer.Draw(Core.SpriteBatch, worldGeneration, camera);
             dualGridTilemapRenderer.Draw(Core.SpriteBatch, cavernsDualGridTilemap, camera);
             dualGridTilemapRenderer.Draw(Core.SpriteBatch, dungeonsDualGridTilemap, camera);
-            // worldGeneration.Draw(Core.SpriteBatch, camera);
-            // player.Draw(Core.SpriteBatch);
         }
         Core.SpriteBatch.End();
 
@@ -138,6 +136,7 @@ public sealed class GameplayScreen : GameScreen
             -(1f + subpixelOffset.Y * camera.Zoom) * scale
         );
 
+        // render target scaled up to the window
         Core.SpriteBatch.Begin(samplerState: SamplerState.PointClamp);
         Core.SpriteBatch.Draw(
             renderTarget,
@@ -153,6 +152,7 @@ public sealed class GameplayScreen : GameScreen
         FpsCounter.Update(gameTime);
         Core.SpriteBatch.End();
 
+        // player and debug gizmos use the exact camera position
         Matrix entityMatrix = GetSmoothEntityMatrix(scale);
         Core.SpriteBatch.Begin(sortMode: SpriteSortMode.Deferred, samplerState: SamplerState.PointClamp, transformMatrix: entityMatrix);
         {
@@ -180,6 +180,7 @@ public sealed class GameplayScreen : GameScreen
     }
 }
 
+// F5 shows or hides it, F1 / F3 change the page, F6 shows colliders
 public class GameplayDebugUI : Panel
 {
     public enum DebugNavigatorState
@@ -324,6 +325,7 @@ public class GameplayDebugUI : Panel
     }
 }
 
+// A viewport adapter with a fixed size and no scaling
 public class FixedViewportAdapter : ViewportAdapter
 {
     public override int VirtualWidth { get; }

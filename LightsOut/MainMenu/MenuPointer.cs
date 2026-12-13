@@ -1,26 +1,32 @@
 ﻿using Gum.Wireframe;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
-using RenderingLibrary;
 
 namespace LightsOut.Scripts.Screens.Art_menu;
 
-/// <summary>The mouse, as the art menu sees it: where it is and whether it just clicked.</summary>
+// Mouse position and clicks, in the art menu's own size.
 public class MenuPointer
 {
     private bool _wasDown;
     private bool _ignoreClicks;
 
-    /// <summary>Mouse position on the art menu (not the window).</summary>
     public Vector2 Position { get; private set; }
 
-    /// <summary>True only on the frame the left button went down.</summary>
+    // True only on the frame the button goes down
     public bool Clicked { get; private set; }
 
-    public void Update()
+    public void Update(Viewport viewport, int designWidth, int designHeight)
     {
         MouseState mouse = Mouse.GetState();
-        Position = new Vector2(mouse.X, mouse.Y) / SystemManagers.Default.Renderer.Camera.Zoom;
+
+        // The picture is stretched over the window, so scale straight to the design size
+        if (viewport.Width > 0 && viewport.Height > 0)
+        {
+            Position = new Vector2(
+                mouse.X * designWidth / (float)viewport.Width,
+                mouse.Y * designHeight / (float)viewport.Height);
+        }
 
         bool down = mouse.LeftButton == ButtonState.Pressed;
         if (!down) _ignoreClicks = false;
@@ -28,10 +34,7 @@ public class MenuPointer
         _wasDown = down;
     }
 
-    /// <summary>
-    /// Ignore the click that is still being held (for example the click that closed the database menu),
-    /// so it does not press a sign of this menu by accident.
-    /// </summary>
+    // Skip the click that is still held from the previous menu
     public void IgnoreClicksUntilReleased() => _ignoreClicks = true;
 
     public bool IsOver(GraphicalUiElement element) =>

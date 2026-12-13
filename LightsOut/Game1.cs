@@ -1,4 +1,3 @@
-using System;
 using LightsOut.Scripts;
 using LightsOut.Scripts.Screens;
 using LightsOut.Scripts.Screens.Art_menu;
@@ -11,16 +10,12 @@ using Gum;
 
 namespace LightsOut;
 
-/// <summary>
-/// The game itself. It only hands over from one UI to the next:
-///   FileMenu -> ArtMenu -> Gameplay
-/// The two menus never use each other. When one is finished it only tells Game1 which stage comes next.
-/// </summary>
+// Runs the stages: FileMenu -> ArtMenu -> Gameplay.
 public class Game1 : Core
 {
     private enum Stage { FileMenu, ArtMenu, Gameplay }
 
-    private static readonly GameConfig Config = GameConfig.Load(); // config/game.json
+    private static readonly GameConfig Config = GameConfig.Load();
     private static readonly Color ClearColor = GameConfig.ParseColorOr(Config.Scene.ClearColor, new Color(11, 24, 48));
 
     private readonly ScreenManager screenManager = new ScreenManager();
@@ -28,16 +23,14 @@ public class Game1 : Core
     private readonly ArtMenu artMenu;
     private GumService GumUI => GumService.Default;
 
-    private Stage stage = Stage.FileMenu;   // the game starts on the database menu
-    private Stage? nextStage;               // set by the menus, handled at the start of Update
-    private string fileMenuFolder;          // where the file menu looks for its files
-    private MainMenuScreen fileMenu;        // the database menu that is open now
-    private bool fittingWindow;             // true while we resize the window ourselves
+    private Stage stage = Stage.FileMenu;
+    private Stage? nextStage;           // set by the menus, handled in Update
+    private string fileMenuFolder;      // Gum folder the file menu needs
+    private MainMenuScreen fileMenu;
 
     public Game1() : base(Config.Window.Title, Config.Window.Width, Config.Window.Height, Config.Window.FullScreen)
     {
         Window.AllowUserResizing = Config.Window.AllowUserResizing;
-        Window.ClientSizeChanged += (_, _) => FitWindowToArt(); // also while the player drags the window edge
         Components.Add(screenManager);
 
         windowController = new WindowController(this, Graphics);
@@ -53,7 +46,7 @@ public class Game1 : Core
     {
         base.Initialize();
 
-        // Loading the Gum project changes Gum's relative folder, so remember the file menu's one first.
+        // Save the folder first: loading the art menu changes it
         fileMenuFolder = ToolsUtilities.FileManager.RelativeDirectory;
         artMenu.Initialize();
         artMenu.LoadContent();
@@ -83,7 +76,7 @@ public class Game1 : Core
         else GumUI.Draw();
     }
 
-    // ================================================================== stages
+    // ---------------------------------------------------------------- stages
     private void ChangeStageIfRequested()
     {
         if (nextStage == null) return;
@@ -91,33 +84,16 @@ public class Game1 : Core
         stage = nextStage.Value;
         nextStage = null;
 
-        if (stage != Stage.ArtMenu) artMenu.Hide(); // leaving the art menu, whatever comes next
+        if (stage != Stage.ArtMenu) artMenu.Hide();
 
         switch (stage)
         {
             case Stage.FileMenu: ReturnToFileMenu(); break;
-            case Stage.ArtMenu: artMenu.Show(); FitWindowToArt(); break;
+            case Stage.ArtMenu: artMenu.Show(); break;
             case Stage.Gameplay: StartGameplay(); break;
         }
     }
 
-    // The art menu is made for one shape. Give the window that shape, so the menu fits with no stretching.
-    private void FitWindowToArt()
-    {
-        if (stage != Stage.ArtMenu || fittingWindow || Graphics.IsFullScreen) return;
-
-        int height = Window.ClientBounds.Height;
-        int width = (int)MathF.Round(height * artMenu.Aspect);
-        if (height <= 0 || Math.Abs(width - Window.ClientBounds.Width) < 2) return; // minimized, or already the right shape
-
-        fittingWindow = true; // ApplyChanges triggers ClientSizeChanged again: ignore it
-        Graphics.PreferredBackBufferWidth = width;
-        Graphics.PreferredBackBufferHeight = height;
-        Graphics.ApplyChanges();
-        fittingWindow = false;
-    }
-
-    // 1. Database menu. Its Apply button ends it and the art menu comes next.
     private void ShowFileMenu()
     {
         IsMouseVisible = true;
@@ -130,15 +106,14 @@ public class Game1 : Core
         screenManager.ShowScreen(fileMenu);
     }
 
-    // New Game -> Yes: open the database menu again, straight to "New Save File".
+    // New Game -> Yes: file menu again, straight to "New Save File"
     private void ReturnToFileMenu()
     {
-        GumUI.Root.Children.Clear(); // no leftovers under the new file menu
+        GumUI.Root.Children.Clear();
         ShowFileMenu();
         fileMenu.StartDatabase = GameSession.DatabaseName;
     }
 
-    // 3. Gameplay, using what the database menu chose (GameSession).
     private void StartGameplay()
     {
         int seed = GameSession.Seed != 0 ? GameSession.Seed : Config.Gameplay.WorldSeed;

@@ -2,17 +2,14 @@ using System;
 using System.Runtime.InteropServices;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using XnaInput = Microsoft.Xna.Framework.Input; // alias: avoids clashes with MonoGame.Extended.Input
+using XnaInput = Microsoft.Xna.Framework.Input;
 
 namespace LightsOut.Scripts;
 
-/// <summary>
-/// Window size and borderless fullscreen (F11, Alt+Enter, or the window's maximize button).
-/// Game1 only calls Start() once and Update() every frame.
-/// </summary>
+// Window size and borderless fullscreen (F11, Alt+Enter, or the maximize button).
 public class WindowController
 {
-    // MonoGame can't tell us "the window was maximized", so we ask SDL (the window library under MonoGame DesktopGL).
+    // Ask SDL if the window was maximized (MonoGame can't tell)
     [DllImport("SDL2", EntryPoint = "SDL_GetWindowFlags")] private static extern uint SDL_GetWindowFlags(IntPtr window);
     [DllImport("SDL2", EntryPoint = "SDL_RestoreWindow")] private static extern void SDL_RestoreWindow(IntPtr window);
     private const uint SDL_WINDOW_MAXIMIZED = 0x80;
@@ -20,10 +17,10 @@ public class WindowController
     private readonly Game _game;
     private readonly GraphicsDeviceManager _graphics;
 
-    private bool _borderless;       // true while in borderless fullscreen
-    private bool _wasMaximized;     // maximized state last frame (to detect the click)
-    private float _toggleLockout;   // ignore window-state changes for a moment after we toggle
-    private Point _windowedSize;    // window size to come back to
+    private bool _borderless;
+    private bool _wasMaximized;
+    private float _toggleLockout;   // ignore window changes briefly after toggling
+    private Point _windowedSize;
     private XnaInput.KeyboardState _prevKeys;
 
     public WindowController(Game game, GraphicsDeviceManager graphics)
@@ -32,7 +29,6 @@ public class WindowController
         _graphics = graphics;
     }
 
-    /// <summary>Starts with the biggest window (up to w x h) that still fits the screen.</summary>
     public void Start(int w, int h)
     {
         _windowedSize = FitToScreen(w, h);
@@ -51,7 +47,7 @@ public class WindowController
 
         bool maximized = false;
         try { maximized = (SDL_GetWindowFlags(_game.Window.Handle) & SDL_WINDOW_MAXIMIZED) != 0; }
-        catch (Exception) { /* SDL not reachable: F11 still works */ }
+        catch (Exception) { }
 
         _toggleLockout -= (float)gameTime.ElapsedGameTime.TotalSeconds;
         bool maximizeClicked = maximized && !_wasMaximized && _toggleLockout <= 0f && !_borderless;
@@ -61,24 +57,21 @@ public class WindowController
         else if (!_borderless && _toggleLockout <= 0f) FollowWindowSize();
     }
 
-    /// <summary>Largest window (up to w x h) that still fits the screen with room for the title bar and taskbar.</summary>
+    // Biggest size that fits the screen with room for title bar and taskbar
     private static Point FitToScreen(int w, int h)
     {
         DisplayMode d = GraphicsAdapter.DefaultAdapter.CurrentDisplayMode;
         return new Point(Math.Min(w, d.Width - 40), Math.Min(h, d.Height - 130));
     }
 
-    /// <summary>
-    /// Borderless fullscreen = a window with no title bar, moved to the top-left corner and sized to the whole
-    /// monitor. Going back restores a normal window that fits the screen.
-    /// </summary>
+    // Borderless = no title bar, top-left, full monitor size
     private void SetBorderless(bool on)
     {
         DisplayMode d = GraphicsAdapter.DefaultAdapter.CurrentDisplayMode;
 
         if (on)
         {
-            // a maximized window ignores size changes, so un-maximize it first
+            // a maximized window ignores resizing
             try { SDL_RestoreWindow(_game.Window.Handle); } catch (Exception) { }
 
             _game.Window.IsBorderless = true;
@@ -90,23 +83,20 @@ public class WindowController
             Point size = FitToScreen(_windowedSize.X, _windowedSize.Y);
             _game.Window.IsBorderless = false;
             ResizeBackBuffer(size.X, size.Y);
-            _game.Window.Position = new Point(Math.Max(0, (d.Width - size.X) / 2), 20); // keep the title bar on screen
+            _game.Window.Position = new Point(Math.Max(0, (d.Width - size.X) / 2), 20);
         }
 
         _borderless = on;
         _toggleLockout = 0.5f;
     }
 
-    /// <summary>
-    /// Keeps the game's drawing surface the same size as the window's visible area (resizing, restoring from
-    /// maximized...). Without this a bigger backbuffer inside a smaller window gets cropped.
-    /// </summary>
+    // Keeps the backbuffer the same size as the window
     private void FollowWindowSize()
     {
         Rectangle client = _game.Window.ClientBounds;
         if (client.Width <= 0 || client.Height <= 0) return; // minimized
 
-        _windowedSize = new Point(client.Width, client.Height); // remembered for leaving fullscreen
+        _windowedSize = new Point(client.Width, client.Height);
         PresentationParameters pp = _game.GraphicsDevice.PresentationParameters;
         if (pp.BackBufferWidth == client.Width && pp.BackBufferHeight == client.Height) return;
 

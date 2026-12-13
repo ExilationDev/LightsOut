@@ -7,26 +7,26 @@ using RenderingLibrary.Graphics;
 
 namespace LightsOut.Scripts.Screens.File_menu;
 
-// One button of the file menu. There are two kinds:
-//   "bar" = a flat button with the text in the middle. It turns white when selected.
-//   "row" = a line of text. It gets a ">" in front when selected.
+// One button of the file menu.
+//   bar = flat button, text in the middle, turns white when selected
+//   row = line of text, shows ">" when selected
 public class MenuButton
 {
-    private static readonly SoundEffect TickSound = MakeBeep(900, 0.03f); // when the mouse arrives
-    private static readonly SoundEffect BlipSound = MakeBeep(520, 0.07f); // when the button is pressed
+    private static readonly SoundEffect TickSound = MakeBeep(900, 0.03f); // mouse arrives
+    private static readonly SoundEffect BlipSound = MakeBeep(520, 0.07f); // pressed
 
     private readonly bool _isBar;
-    private readonly ContainerRuntime _root;        // holds everything of this button
-    private readonly ColoredRectangleRuntime _back; // the coloured rectangle behind the text
-    private readonly TextRuntime _label;            // the text
-    private readonly TextRuntime _arrow;            // the ">" (rows only)
-    private readonly Rectangle _area;               // where the button is on the panel
+    private readonly ContainerRuntime _root;
+    private readonly ColoredRectangleRuntime _back;
+    private readonly TextRuntime _label;
+    private readonly TextRuntime _arrow; // rows only
+    private readonly Rectangle _area;
     private readonly Action _onClick;
-    private float _hover;                           // 0 = mouse is away, 1 = mouse is on it (changes slowly)
+    private float _hover; // 0 = mouse away, 1 = mouse on it
     private bool _wasOver;
 
-    public float Opacity = 1;     // 0 = invisible, 1 = fully visible
-    public bool Over => _wasOver; // was the mouse on this button in the last frame?
+    public float Opacity = 1;
+    public bool Over => _wasOver;
 
     public string Text { set => _label.Text = value; }
     public bool Visible { get => _root.Visible; set => _root.Visible = value; }
@@ -73,11 +73,11 @@ public class MenuButton
     }
 
     // ------------------------------------------------------------ every frame
-    // Fades, grows and moves down when pressed. Returns true if the mouse is on the button.
+    // Returns true if the mouse is on the button
     public bool Animate(float seconds, MenuUI ui, bool selected)
     {
         bool over = Visible && _area.Contains(ui.MousePoint);
-        if (over && !_wasOver) PlayTick(); // a tick when the mouse has just arrived
+        if (over && !_wasOver) PlayTick();
         _wasOver = over;
         _hover = MathHelper.Clamp(_hover + (over ? 10 : -10) * seconds, 0, 1);
 
@@ -90,9 +90,9 @@ public class MenuButton
 
     private void StyleBar(bool over, bool selected, MenuUI ui)
     {
-        int grow = (int)MathF.Round(_hover * 3);  // a bit wider while hovered
+        int grow = (int)MathF.Round(_hover * 3);  // wider while hovered
         _back.X = -grow;
-        _back.Y = over && ui.MouseDown ? 1 : 0;   // one pixel down while clicked
+        _back.Y = over && ui.MouseDown ? 1 : 0;   // down 1px while clicked
         _back.Width = _area.Width + grow * 2;
         _back.Color = selected ? Color.White : Color.Lerp(MenuUI.Grey, new Color(90, 90, 90), _hover);
         _label.Y = _back.Y - 2;
@@ -105,7 +105,7 @@ public class MenuButton
         _back.Color = Color.Lerp(Color.Black, MenuUI.Grey, _hover);
     }
 
-    // This must come last, because changing a colour resets its alpha.
+    // Must be last: changing a color resets its alpha
     private void ApplyOpacity()
     {
         int alpha = (int)(255 * MathHelper.Clamp(Opacity, 0, 1));
@@ -114,7 +114,7 @@ public class MenuButton
         if (!_isBar) _arrow.Alpha = alpha;
     }
 
-    // ------------------------------------------------------------ a short sound made by code (no sound files needed)
+    // Short beep made in code, no sound files needed
     private static SoundEffect MakeBeep(float frequency, float seconds)
     {
         byte[] data = new byte[(int)(44100 * seconds) * 2];
