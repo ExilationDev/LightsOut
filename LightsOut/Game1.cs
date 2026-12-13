@@ -1,14 +1,18 @@
+using Gum;
+using LightsOut.Scripts.Entities;
 using LightsOut.Scripts.Screens;
 using Microsoft.Xna.Framework;
-using MonoGame.Extended.Screens;
+using Microsoft.Xna.Framework.Content;
+using Microsoft.Xna.Framework.Input;
 using MonoGame.Extended.Input;
+using MonoGame.Extended.Screens;
 using MonoGameLibrary;
-using Gum;
 
 namespace LightsOut;
 
 public class Game1 : Core
 {
+    public static KeyboardStateExtended KeyboardStateExtended { get; private set; }
 
     private ScreenManager screenManager;
     private GumService GumUI => GumService.Default;
@@ -23,6 +27,11 @@ public class Game1 : Core
 
     protected override void Initialize()
     {
+        ContentTypeReaderManager.AddTypeCreator(
+            typeof(EntityDataReader).FullName,
+            () => new EntityDataReader()
+        );
+
         base.Initialize();
         GumUI.Initialize(this, Gum.Forms.DefaultVisualsVersion.V3);
         screenManager.ShowScreen(new GameplayScreen(Instance));
@@ -38,6 +47,7 @@ public class Game1 : Core
         KeyboardExtended.Update();
         GumUI.Update(gameTime);
         base.Update(gameTime);
+        KeyboardStateExtended = KeyboardExtended.GetState();
     }
 
     protected override void Draw(GameTime gameTime)

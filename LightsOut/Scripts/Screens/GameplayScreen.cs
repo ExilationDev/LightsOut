@@ -3,6 +3,8 @@ using Gum.Forms.Controls;
 using Gum.GueDeriving;
 using LightsOut.Scripts.Debug;
 using LightsOut.Scripts.DualGridSystem;
+using LightsOut.Scripts.Entities;
+using LightsOut.Scripts.Pathfinding;
 using LightsOut.Scripts.Physics;
 using LightsOut.Scripts.Renderers;
 using LightsOut.Scripts.WorldGen;
@@ -24,7 +26,12 @@ public sealed class GameplayScreen : GameScreen
     private const int fixedHeight = 270;
 
     private World world;
+
+    private EntityDataManager entityDataManager;
     private Player player;
+    private Enemy[] enemies = new Enemy[25];
+    private PathfindingGrid pathfindingGrid;
+
     private OrthographicCamera camera;
 
     private BoxingViewportAdapter viewportAdapter;
@@ -49,13 +56,22 @@ public sealed class GameplayScreen : GameScreen
 
     public override void Initialize()
     {
-        world = new World();
-        player = new Player(world);
         worldGeneration = new WorldGeneration(worldSeed);
+
         // worldGenerationRenderer = new GridRenderer(tileSize, Vector2.Zero);
         cavernsDualGridTilemap = new DualGridTilemap(worldGeneration.grid, DungeonTile.Path, DungeonTile.Room);
         dungeonsDualGridTilemap = new DualGridTilemap(worldGeneration.grid, DungeonTile.Room);
         dualGridTilemapRenderer = new GridRenderer(tileSize, new Vector2(-tileSize * 0.5f, -tileSize * 0.5f));
+
+        world = new World();
+        player = new Player(world);
+
+        pathfindingGrid = new PathfindingGrid(worldGeneration.grid, tileSize);
+        for (int i = 0; i < enemies.Length; i++)
+        {
+            enemies[i] = new Enemy(world, pathfindingGrid);
+        }
+
         collisionManager = new DungeonCollisionManager(world, worldGeneration.grid, tileSize);
         collisionManager.BuildAllChunks();
         
@@ -68,10 +84,18 @@ public sealed class GameplayScreen : GameScreen
 
     public override void LoadContent()
     {
-        player.LoadContent(Content);
+        entityDataManager = new EntityDataManager(Content);
+        player.LoadContent(Content, entityDataManager.CreateEntityVisuals("sprites/data/entities/jessiee", "idle_back"));
+
+        foreach (Enemy enemy in enemies)
+        {
+            enemy.LoadContent(Content, entityDataManager.CreateEntityVisuals("sprites/data/entities/squidspider", "idle_back"));
+            enemy.enemyPhysicsController.Teleport(new Vector2(worldGeneration.GetMainRoom().CenterX, worldGeneration.GetMainRoom().CenterY));
+        }
+
         worldGeneration.LoadContent(Content);
-        cavernsDualGridTilemap.LoadContent(Content, "sprites/data/caverns_tileset");
-        dungeonsDualGridTilemap.LoadContent(Content, "sprites/data/dungeonV2_tileset");
+        cavernsDualGridTilemap.LoadContent(Content, "sprites/data/tilesets/caverns_tileset");
+        dungeonsDualGridTilemap.LoadContent(Content, "sprites/data/tilesets/dungeonV2_tileset");
         player.playerPhysicsController.Teleport(new Vector2(worldGeneration.GetMainRoom().CenterX, worldGeneration.GetMainRoom().CenterY));
 
         renderTarget = new RenderTarget2D(GraphicsDevice, fixedWidth + 2, fixedHeight + 2);
@@ -90,8 +114,19 @@ public sealed class GameplayScreen : GameScreen
         float dt = (float)gameTime.ElapsedGameTime.TotalSeconds; // delta time
 
         player.Update(gameTime);
+        foreach (Enemy enemy in enemies)
+        {
+            enemy.Update(gameTime);
+        }
+
         world.Step(dt);
+
         player.PostPhysicsUpdate(gameTime);
+        foreach (Enemy enemy in enemies)
+        {
+            enemy.Target = player;
+            enemy.PostPhysicsUpdate(gameTime);
+        }
 
         float t = 1f - MathF.Exp(-10f * dt); // amount w/ delta time
 
@@ -154,9 +189,13 @@ public sealed class GameplayScreen : GameScreen
         Core.SpriteBatch.End();
 
         Matrix entityMatrix = GetSmoothEntityMatrix(scale);
-        Core.SpriteBatch.Begin(sortMode: SpriteSortMode.Deferred, samplerState: SamplerState.PointClamp, transformMatrix: entityMatrix);
+        Core.SpriteBatch.Begin(sortMode: SpriteSortMode.FrontToBack, samplerState: SamplerState.PointClamp, transformMatrix: entityMatrix);
         {
             player.Draw(Core.SpriteBatch);
+            foreach (Enemy enemy in enemies)
+            {
+                enemy.Draw(Core.SpriteBatch);
+            }
             physicsDebugRenderer.Draw(Core.SpriteBatch, world, 1f);
         }
         Core.SpriteBatch.End();
@@ -193,6 +232,7 @@ public class GameplayDebugUI : Panel
     }
 
     private DebugNavigatorState debugNavigatorState;
+    KeyboardStateExtended keyboardState;
 
     StackPanel panel;
     Label title;
@@ -242,7 +282,8 @@ public class GameplayDebugUI : Panel
 
     public void Update()
     {
-        KeyboardStateExtended keyboardState = KeyboardExtended.GetState();
+        keyboardState = Game1.KeyboardStateExtended;
+
         if (keyboardState.WasKeyPressed(Keys.F1))
         {
             debugNavigatorState--;
@@ -277,7 +318,6 @@ public class GameplayDebugUI : Panel
 
         Vector2 subpixelOffset = camera.Position - roundedPos;
 
-        KeyboardStateExtended keyboardState = KeyboardExtended.GetState();
         if (keyboardState.WasKeyPressed(Keys.F6)) physicsDebugRenderer.Enabled = !physicsDebugRenderer.Enabled;
 
         info.Text = debugNavigatorState switch {
