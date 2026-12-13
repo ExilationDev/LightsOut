@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using Gum.Forms.Controls;
-using Gum.GueDeriving;
 using LightsOut.Scripts.Debug;
 using LightsOut.Scripts.DualGridSystem;
 using LightsOut.Scripts.Entities;
@@ -11,9 +10,7 @@ using LightsOut.Scripts.Renderers;
 using LightsOut.Scripts.WorldGen;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework.Input;
 using MonoGame.Extended;
-using MonoGame.Extended.Input;
 using MonoGame.Extended.Screens;
 using MonoGame.Extended.ViewportAdapters;
 using MonoGameLibrary;
@@ -97,13 +94,9 @@ public sealed class GameplayScreen : GameScreen
         float dt = (float)gameTime.ElapsedGameTime.TotalSeconds; // delta time
 
         player.Update(gameTime);
-
         foreach (Entity entity in entities)
         {
-            if (entity is Enemy enemy)
-            {
-                enemy.Update(gameTime);
-            }
+            entity.Update(gameTime);
         }
 
         world.Step(dt);
@@ -111,19 +104,7 @@ public sealed class GameplayScreen : GameScreen
         player.PostPhysicsUpdate(gameTime);
         foreach (Entity entity in entities)
         {
-            if (entity is Enemy enemy)
-            {
-                enemy.Target = player;
-                enemy.PostPhysicsUpdate(gameTime);
-            }
-            else if (entity is Chest chest)
-            {
-                chest.PostPhysicsUpdate(gameTime);
-            }
-            else if (entity is Portal portal)
-            {
-                portal.PostPhysicsUpdate(gameTime);
-            }
+            entity.PostPhysicsUpdate(gameTime);
         }
 
         float t = 1f - MathF.Exp(-10f * dt); // amount w/ delta time
@@ -142,7 +123,7 @@ public sealed class GameplayScreen : GameScreen
         // Debug.WriteLine(player.PlayerPosition);
 
         gameplayDebugUI.Update();
-        gameplayDebugUI.UpdateInfo(player, camera, world, worldGeneration, physicsDebugRenderer, gameTime);
+        gameplayDebugUI.UpdateInfo(this, player, camera, world, worldGeneration, physicsDebugRenderer, gameTime);
 
         if (pendingNextLevel)
         {
@@ -199,18 +180,7 @@ public sealed class GameplayScreen : GameScreen
 
             foreach (Entity entity in entities)
             {
-                if (entity is Enemy enemy)
-                {
-                    enemy.Draw(Core.SpriteBatch);
-                }
-                else if (entity is Chest chest)
-                {
-                    chest.Draw(Core.SpriteBatch);
-                }
-                else if (entity is Portal portal)
-                {
-                    portal.Draw(Core.SpriteBatch);
-                }
+                entity.Draw(Core.SpriteBatch);
             }
             physicsDebugRenderer.Draw(Core.SpriteBatch, world, 1f);
         }
@@ -237,7 +207,7 @@ public sealed class GameplayScreen : GameScreen
                         break;
 
                     case DungeonTile.Enemy:
-                        Enemy enemy = new Enemy(world, pathfindingGrid);
+                        Enemy enemy = new Enemy(world, pathfindingGrid, player);
                         enemy.enemyPhysicsController.Teleport(worldPos);
                         entities.Add(enemy);
                         break;
@@ -287,19 +257,6 @@ public sealed class GameplayScreen : GameScreen
 
         pathfindingGrid = new PathfindingGrid(worldGeneration.grid, tileSize);
 
-        entities.Clear();
-        SpawnEntitiesFromMarkers();
-
-        foreach (Entity entity in entities)
-        {
-            if (entity is Enemy enemy)
-                enemy.LoadContent(Content, entityDataManager.CreateEntityVisuals("sprites/data/entities/squidspider", "idle_back"));
-            else if (entity is Chest chest)
-                chest.LoadContent(Content, entityDataManager.CreateEntityVisuals("sprites/data/entities/chest", "chest_close"));
-            else if (entity is Portal portal)
-                portal.LoadContent(Content, entityDataManager.CreateEntityVisuals("sprites/data/entities/portal", "door_idle"));
-        }
-
         if (player == null)
         {
             player = new Player(world, entities);
@@ -313,26 +270,18 @@ public sealed class GameplayScreen : GameScreen
         Vector2 spawnPos = new Vector2(worldGeneration.GetMainRoom().CenterX, worldGeneration.GetMainRoom().CenterY);
         player.playerPhysicsController.Teleport(spawnPos);
         cameraPos = spawnPos;
-    }
 
-    void LoadEntityVisuals()
-    {
-        player.LoadContent(Content, entityDataManager.CreateEntityVisuals("sprites/data/entities/jessiee", "idle_back"));
+        entities.Clear();
+        SpawnEntitiesFromMarkers();
 
         foreach (Entity entity in entities)
         {
             if (entity is Enemy enemy)
-            {
                 enemy.LoadContent(Content, entityDataManager.CreateEntityVisuals("sprites/data/entities/squidspider", "idle_back"));
-            }
             else if (entity is Chest chest)
-            {
                 chest.LoadContent(Content, entityDataManager.CreateEntityVisuals("sprites/data/entities/chest", "chest_close"));
-            }
             else if (entity is Portal portal)
-            {
                 portal.LoadContent(Content, entityDataManager.CreateEntityVisuals("sprites/data/entities/portal", "door_idle"));
-            }
         }
     }
 
@@ -346,149 +295,6 @@ public sealed class GameplayScreen : GameScreen
                 (fixedHeight * 0.5f) * scale,
                 0f
             );
-    }
-}
-
-public class GameplayDebugUI : Panel
-{
-    public enum DebugNavigatorState
-    {
-        Player,
-        Camera,
-        World,
-        Colliders,
-        Entities,
-        Game
-    }
-
-    private DebugNavigatorState debugNavigatorState;
-    KeyboardStateExtended keyboardState;
-
-    StackPanel panel;
-    Label title;
-    Label navigator;
-    Label info;
-    TextRuntime textRuntime;
-
-    string navigatorString;
-
-    public GameplayDebugUI()
-    {
-        Dock(Gum.Wireframe.Dock.Fill);
-
-        panel = new StackPanel();
-        panel.X = 32;
-        panel.Y = 32;
-        panel.Width = -48;
-        panel.Height = -48;
-
-        title = new Label{
-            Text = "========== DEBUG MODE (press F5 to disable) ==========\n",
-        };
-        textRuntime = (TextRuntime)title.TextComponent;
-        textRuntime.UseCustomFont = true;
-        textRuntime.CustomFontFile = "fonts/jersey_10.fnt";
-        textRuntime.FontScale = 2f;
-        panel.AddChild(title);
-
-        navigator = new Label();
-        textRuntime = (TextRuntime)navigator.TextComponent;
-        textRuntime.UseCustomFont = true;
-        textRuntime.CustomFontFile = "fonts/jersey_10.fnt";
-        textRuntime.FontScale = 2f;
-        panel.AddChild(navigator);
-        UpdateNavigator();
-
-        info = new Label();
-        textRuntime = (TextRuntime)info.TextComponent;
-        textRuntime.UseCustomFont = true;
-        textRuntime.CustomFontFile = "fonts/jersey_10.fnt";
-        textRuntime.FontScale = 2f;
-        panel.AddChild(info);
-
-        AddChild(panel);
-        IsVisible = false;
-    }
-
-    public void Update()
-    {
-        keyboardState = Game1.KeyboardStateExtended;
-
-        if (keyboardState.WasKeyPressed(Keys.F1))
-        {
-            debugNavigatorState--;
-            if (debugNavigatorState < DebugNavigatorState.Player) debugNavigatorState = DebugNavigatorState.Game;
-            UpdateNavigator();
-        }
-        if (keyboardState.WasKeyPressed(Keys.F3))
-        {
-            debugNavigatorState++;
-            if (debugNavigatorState > DebugNavigatorState.Game) debugNavigatorState = DebugNavigatorState.Player;
-            UpdateNavigator();
-        }
-
-        if (keyboardState.WasKeyPressed(Keys.F5)) IsVisible = !IsVisible;
-    }
-
-    public void UpdateNavigator()
-    {
-        navigatorString = $"""
-           {((int)debugNavigatorState == 0 ? "-> " : "")}Player |{((int)debugNavigatorState == 1 ? " ->" : "")} Camera |{((int)debugNavigatorState == 2 ? " ->" : "")} World |{((int)debugNavigatorState == 3 ? " ->" : "")} Colliders |{((int)debugNavigatorState == 4 ? " ->" : "")} Entities |{((int)debugNavigatorState == 5 ? " ->" : "")} Game
-           <(F1) {debugNavigatorState.ToString()} (F3)>
-           """;
-        navigator.Text = navigatorString;
-    }
-
-    public void UpdateInfo(Player player, OrthographicCamera camera, World world, WorldGeneration worldGeneration, PhysicsDebugRenderer physicsDebugRenderer, GameTime gameTime)
-    {
-        Vector2 roundedPos = new Vector2(
-            MathF.Round(camera.Position.X),
-            MathF.Round(camera.Position.Y)
-        );
-
-        Vector2 subpixelOffset = camera.Position - roundedPos;
-
-        if (keyboardState.WasKeyPressed(Keys.F6)) physicsDebugRenderer.Enabled = !physicsDebugRenderer.Enabled;
-
-        info.Text = debugNavigatorState switch {
-            DebugNavigatorState.Player => $"""
-            PlayerSpeed: {player.PlayerSpeed}
-            PlayerPosition: {player.PlayerPosition}
-            PlayerVelocity: {player.PlayerVelocity}
-            InputMovement: {player.InputMovement}
-            PreviousMovement: {player.PreviousMovement}
-            AnimationState: {player.AnimationState}
-            """,
-            DebugNavigatorState.Camera => $"""
-            CameraPosition: {camera.Position}
-            CameraZoom: {camera.Zoom}
-            CameraBoundView: {camera.BoundingRectangle}
-            SubpixelOffsetInterval: {new Vector2(
-                -(1f + subpixelOffset.X * camera.Zoom) * Core.GraphicsDevice.Viewport.Width / camera.BoundingRectangle.Width - 2,
-                -(1f + subpixelOffset.Y * camera.Zoom) * Core.GraphicsDevice.Viewport.Width / camera.BoundingRectangle.Width - 2
-            )}
-            """,
-            DebugNavigatorState.World => $"""
-            TileSize: {worldGeneration.TileSize}
-            WorldSeed: {worldGeneration.currentSeed}
-            WorldSize: {new Vector2(worldGeneration.Width * worldGeneration.TileSize, worldGeneration.Height * worldGeneration.TileSize)}
-            RoomCount: {worldGeneration.RoomCount}
-            CandidateRoomCount: {worldGeneration.CandidateRoomCount}
-            MainRoom: {new Vector2(worldGeneration.GetMainRoom().CenterX * worldGeneration.TileSize, worldGeneration.GetMainRoom().CenterY * worldGeneration.TileSize)}
-            """,
-            DebugNavigatorState.Colliders => $"""
-            DrawColliderGizmos: {physicsDebugRenderer.Enabled} (press F6 to enable/disable)
-            ContactCount: {world.ContactCount}
-            ProxyCount: {world.ProxyCount}
-            """,
-            DebugNavigatorState.Game => $"""
-            FPS: {FpsCounter.CurrentFps}
-            GameResolution: {Core.GraphicsDevice.Viewport.Width} X {Core.GraphicsDevice.Viewport.Height}
-            DisplayResolution: {GraphicsAdapter.DefaultAdapter.CurrentDisplayMode.Width} X {GraphicsAdapter.DefaultAdapter.CurrentDisplayMode.Height}
-            ActiveGPU: {Core.GraphicsDevice.Adapter.Description}
-            """,
-            _ => "Nothing to see here, unfortunately"
-        };
     }
 }
 

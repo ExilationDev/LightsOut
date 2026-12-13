@@ -27,8 +27,9 @@ public class Enemy : Entity
 
     public EnemyPhysicsController enemyPhysicsController;
 
-    public Enemy(World world, PathfindingGrid pathfindingGrid)
+    public Enemy(World world, PathfindingGrid pathfindingGrid, Entity target)
     {
+        Target = target;
         this.pathfindingGrid = pathfindingGrid;
         enemyPhysicsController = new EnemyPhysicsController(world, entityPosition, radius: 0.2f, colliderOffsetPixels: new Vector2(0f, -2f));
         entityPosition = enemyPhysicsController.PixelPosition;
@@ -184,7 +185,7 @@ public class ChaseState : IEnemyState
 
         float dist = Vector2.Distance(enemy.Position, enemy.Target.entityPosition);
 
-        if (dist > 100f)
+        if (dist > 150f)
         {
             enemy.StateMachine.ChangeState(new IdleState());
             return;

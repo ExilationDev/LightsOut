@@ -31,7 +31,10 @@ public class Portal: Entity, IInteractable
         animatedSprite = data.animatedSprite;
     }
 
-    public override void Update(GameTime gameTime) { }
+    public override void Update(GameTime gameTime)
+    {
+        if (CanInteract) animatedSprite.SetAnimation(IsHighlighted ? "door_highlight" : "door_idle");
+    }
 
     public override void PostPhysicsUpdate(GameTime gameTime)
     {
@@ -44,7 +47,6 @@ public class Portal: Entity, IInteractable
         float entityFeetY = entityPosition.Y + animatedSprite.TextureRegion.Height / 2.5f;
         animatedSprite.Depth = DepthHelper.GetYSortDepth(entityFeetY);
 
-        if (CanInteract) animatedSprite.SetAnimation(IsHighlighted ? "door_highlight" : "door_idle");
         spriteBatch.Draw(animatedSprite, entityPosition);
     }
 
