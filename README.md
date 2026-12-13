@@ -1,5 +1,6 @@
+<img src="https://raw.githubusercontent.com/ExilationDev/LightsOut/refs/heads/main/Branding/game_preview_1.webp"></img>
 # Lights Out
-You find yourself in a strange cave. you must keep your torch lit for if it dies so will you. you dive deeper into the abyss finding treasure, getting stronger and keeping yourself alive.
+You find yourself in a strange cave. You must keep your soul flame lit, or you will die with it. You dive deeper into the abyss, find treasure, grow stronger, and keep yourself alive.
 
 ## Description
-Lights Out is a roguelike dungeon crawler game created by the `3Ds` for a school project. It consists of randomly generated dungeons (caves in this game) with rooms and layouts that can either ruin or benefit your run.
+Lights Out is a roguelike dungeon crawler game created by the `3Ds` for a school project. It consists of randomly generated dungeons (caves in this game) with rooms and layouts.
