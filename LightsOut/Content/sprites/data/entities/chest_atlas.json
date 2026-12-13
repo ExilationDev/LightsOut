@@ -1,0 +1,85 @@
+{
+    "textures": [
+        {
+            "filename": "../../interactables/chest_spritesheet.png",
+            "frames": {
+                "chest_open_001": {
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 16,
+                        "h": 32
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1
+                    }
+                },
+                "chest_open_002": {
+                    "frame": {
+                        "x": 16,
+                        "y": 0,
+                        "w": 16,
+                        "h": 32
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1
+                    }
+                },
+                "chest_open_003": {
+                    "frame": {
+                        "x": 32,
+                        "y": 0,
+                        "w": 16,
+                        "h": 32
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1
+                    }
+                },
+                "chest_open_004": {
+                    "frame": {
+                        "x": 48,
+                        "y": 0,
+                        "w": 16,
+                        "h": 32
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1
+                    }
+                },
+                "chest_open_005": {
+                    "frame": {
+                        "x": 64,
+                        "y": 0,
+                        "w": 16,
+                        "h": 32
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1
+                    }
+                },
+                "chest_highlight_001": {
+                    "frame": {
+                        "x": 80,
+                        "y": 0,
+                        "w": 16,
+                        "h": 32
+                    },
+                    "pivot": {
+                        "x": 0.5,
+                        "y": 1
+                    }
+                }
+            }
+        }
+    ],
+    "meta": {
+        "dataformat": "monogame-extended",
+        "version": "1.2"
+    }
+}

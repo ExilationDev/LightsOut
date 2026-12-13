@@ -1,0 +1,49 @@
+{
+    "name": "chest",
+    "spriteAtlas": "sprites/data/entities/chest_atlas",
+    "animations": {
+        "chest_close": {
+            "isLooping": true,
+            "frames": [
+                {
+                    "region": "chest_open_001",
+                    "duration": 1
+                }
+            ]
+        },
+        "chest_highlight": {
+            "isLooping": true,
+            "frames": [
+                {
+                    "region": "chest_highlight_001",
+                    "duration": 1
+                }
+            ]
+        },
+        "chest_open": {
+            "isLooping": false,
+            "frames": [
+                {
+                    "region": "chest_open_001",
+                    "duration": 0.05
+                },
+                {
+                    "region": "chest_open_002",
+                    "duration": 0.05
+                },
+                {
+                    "region": "chest_open_003",
+                    "duration": 0.05
+                },
+                {
+                    "region": "chest_open_004",
+                    "duration": 0.1
+                },
+                {
+                    "region": "chest_open_005",
+                    "duration": 0.05
+                }
+            ]
+        }
+    }
+}

@@ -1,4 +1,4 @@
-﻿using System;
+﻿using System.Collections.Generic;
 using LightsOut.Scripts.Effects;
 using LightsOut.Scripts.Physics;
 using Microsoft.Xna.Framework;
@@ -13,6 +13,9 @@ namespace LightsOut.Scripts.Entities;
 
 public class Player : Entity
 {
+    private readonly List<Entity> worldEntities;
+
+    private KeyboardStateExtended keyboardState;
     private Vector2 inputMovement;
     private Vector2 prevMovement;
 
@@ -26,7 +29,9 @@ public class Player : Entity
     public Vector2 PlayerVelocity { get => playerPhysicsController.PixelVelocity; }
     public string AnimationState { get => animatedSprite.CurrentAnimation; }
 
-    public Player(World world) {
+    public Player(World world, List<Entity> entities) {
+        worldEntities = entities;
+
         playerPhysicsController = new PlayerPhysicsController(world, entityPosition, radius: 0.2f, colliderOffsetPixels: new Vector2(0f, -2f));
         entityPosition = playerPhysicsController.PixelPosition;
     }
@@ -42,7 +47,36 @@ public class Player : Entity
 
     public override void Update(GameTime gameTime)
     {
+        keyboardState = KeyboardExtended.GetState();
         CheckKeyboardInput();
+
+        IInteractable closestInteractable = null;
+        float closestDistance = float.MaxValue;
+
+        foreach (Entity entity in worldEntities)
+        {
+            if (entity is IInteractable interactable)
+            {
+                interactable.IsHighlighted = false;
+                if (!interactable.CanInteract) continue;
+
+                float distance = Vector2.DistanceSquared(PlayerPosition, entity.entityPosition);
+                if (distance < interactable.InteractionRange * interactable.InteractionRange && distance < closestDistance * closestDistance)
+                {
+                    closestDistance = distance;
+                    closestInteractable = interactable;
+                }
+            }
+        }
+
+        if (closestInteractable != null)
+        {
+            closestInteractable.IsHighlighted = true;
+            if (keyboardState.WasKeyPressed(Keys.E))
+            {
+                closestInteractable.Interact(this);
+            }
+        }
     }
 
     public override void PostPhysicsUpdate(GameTime gameTime)
@@ -88,7 +122,6 @@ public class Player : Entity
 
     private void CheckKeyboardInput()
     {
-        KeyboardStateExtended keyboardState = KeyboardExtended.GetState();
         float speed = entitySpeed;
 
         if (inputMovement.LengthSquared() > 0) prevMovement = inputMovement;

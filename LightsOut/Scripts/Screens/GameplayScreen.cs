@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Gum.Forms.Controls;
 using Gum.GueDeriving;
 using LightsOut.Scripts.Debug;
@@ -30,6 +31,7 @@ public sealed class GameplayScreen : GameScreen
     private EntityDataManager entityDataManager;
     private Player player;
     private Enemy[] enemies = new Enemy[1];
+    private Chest[] chests = new Chest[1];
     private PathfindingGrid pathfindingGrid;
 
     private OrthographicCamera camera;
@@ -64,13 +66,20 @@ public sealed class GameplayScreen : GameScreen
         dualGridTilemapRenderer = new GridRenderer(tileSize, new Vector2(-tileSize * 0.5f, -tileSize * 0.5f));
 
         world = new World();
-        player = new Player(world);
+        List<Entity> interactableEntities = new List<Entity>();  
+        for (int i = 0; i < chests.Length; i++)
+        {
+            chests[i] = new Chest(world);
+            interactableEntities.Add(chests[i]);
+        }
 
         pathfindingGrid = new PathfindingGrid(worldGeneration.grid, tileSize);
         for (int i = 0; i < enemies.Length; i++)
         {
             enemies[i] = new Enemy(world, pathfindingGrid);
         }
+
+        player = new Player(world, interactableEntities);
 
         collisionManager = new DungeonCollisionManager(world, worldGeneration.grid, tileSize);
         collisionManager.BuildAllChunks();
@@ -86,6 +95,12 @@ public sealed class GameplayScreen : GameScreen
     {
         entityDataManager = new EntityDataManager(Content);
         player.LoadContent(Content, entityDataManager.CreateEntityVisuals("sprites/data/entities/jessiee", "idle_back"));
+
+        foreach (Chest chest in chests)
+        {
+            chest.LoadContent(Content, entityDataManager.CreateEntityVisuals("sprites/data/entities/chest", "chest_close"));
+            chest.interactablePhysicsController.Teleport(new Vector2(worldGeneration.GetMainRoom().CenterX + 1, worldGeneration.GetMainRoom().CenterY + 1));
+        }
 
         foreach (Enemy enemy in enemies)
         {
@@ -122,6 +137,7 @@ public sealed class GameplayScreen : GameScreen
         world.Step(dt);
 
         player.PostPhysicsUpdate(gameTime);
+        foreach (Chest chest in chests) chest.PostPhysicsUpdate(gameTime);
         foreach (Enemy enemy in enemies)
         {
             enemy.Target = player;
@@ -192,6 +208,10 @@ public sealed class GameplayScreen : GameScreen
         Core.SpriteBatch.Begin(sortMode: SpriteSortMode.FrontToBack, samplerState: SamplerState.PointClamp, transformMatrix: entityMatrix);
         {
             player.Draw(Core.SpriteBatch);
+            foreach (Chest chest in chests)
+            {
+                chest.Draw(Core.SpriteBatch);
+            }
             foreach (Enemy enemy in enemies)
             {
                 enemy.Draw(Core.SpriteBatch);
