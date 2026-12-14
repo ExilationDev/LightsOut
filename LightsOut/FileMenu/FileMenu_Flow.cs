@@ -5,7 +5,7 @@ using Microsoft.Xna.Framework;
 namespace LightsOut.Scripts.Screens;
 
 // Second half of MainMenuScreen: what happens after each choice.
-public sealed partial class MainMenuScreen
+public sealed partial class FileMenu_Screen
 {
     // ============================================================ typing
     private void OnTyped(object sender, TextInputEventArgs e) =>

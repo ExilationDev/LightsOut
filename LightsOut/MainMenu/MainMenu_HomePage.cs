@@ -6,17 +6,17 @@ using RenderingLibrary.Graphics;
 namespace LightsOut.Scripts.Screens.Art_menu;
 
 // Main menu: four signs over the animated background (the background always stays).
-public class HomePage : MenuPage
+public class MainMenu_HomePage : MainMenu_Pages
 {
     public const string BackgroundName = "StartingScreenBackground";
 
     // click area + the page it opens
     private static readonly (string HitArea, string Page)[] Signs =
     {
-        ("HitArea",  Pages.NewGame),
-        ("HitArea1", Pages.LoadGame),
-        ("HitArea2", Pages.Settings),
-        ("HitArea3", Pages.Quit),
+        ("HitArea",  SignNames.NewGame),
+        ("HitArea1", SignNames.LoadGame),
+        ("HitArea2", SignNames.Settings),
+        ("HitArea3", SignNames.Quit),
     };
 
     // old glows from the Gum editor, always hidden
@@ -28,7 +28,7 @@ public class HomePage : MenuPage
 
     private readonly bool[] _wasOver = new bool[Signs.Length];
 
-    public HomePage(ArtMenu menu, GraphicalUiElement element) : base(menu, element)
+    public MainMenu_HomePage(MainMenu menu, GraphicalUiElement element) : base(menu, element)
     {
         for (int i = 0; i < Signs.Length; i++) _glows[i] = MakeGlow(Find(Signs[i].HitArea));
 
@@ -73,7 +73,7 @@ public class HomePage : MenuPage
             }
         }
 
-        if (pageToOpen == Pages.LoadGame) Menu.LoadGame();
+        if (pageToOpen == SignNames.LoadGame) Menu.LoadGame();
         else if (pageToOpen != null) Menu.GoTo(pageToOpen);
     }
 

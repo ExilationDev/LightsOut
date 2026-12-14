@@ -4,11 +4,11 @@ using Gum.Wireframe;
 namespace LightsOut.Scripts.Screens.Art_menu;
 
 // A page whose buttons just run an action (New Game, Load Game, Quit).
-public class ButtonPage : MenuPage
+public class ButtonPage : MainMenu_Pages
 {
     private readonly (string Button, Action Click)[] _buttons;
 
-    public ButtonPage(ArtMenu menu, GraphicalUiElement element, params (string, Action)[] buttons)
+    public ButtonPage(MainMenu menu, GraphicalUiElement element, params (string, Action)[] buttons)
         : base(menu, element) => _buttons = buttons;
 
     public override void Update(MenuPointer pointer)
@@ -23,18 +23,18 @@ public class ButtonPage : MenuPage
 }
 
 // Sfx / Music / Vfx toggles (picture only for now) and Back.
-public class SettingsPage : MenuPage
+public class SettingsPage : MainMenu_Pages
 {
     private static readonly string[] Settings = { "SettingsSfx", "SettingsMusic", "SettingsVfx" };
 
-    public SettingsPage(ArtMenu menu, GraphicalUiElement element) : base(menu, element) { }
+    public SettingsPage(MainMenu menu, GraphicalUiElement element) : base(menu, element) { }
 
     public override void Update(MenuPointer pointer)
     {
         foreach (string setting in Settings)
             if (ButtonClicked(setting, pointer)) Toggle(setting);
 
-        if (ButtonClicked("SettingsBack", pointer)) Menu.GoTo(Pages.Home);
+        if (ButtonClicked("SettingsBack", pointer)) Menu.GoTo(SignNames.Home);
     }
 
     // Swap the "on" and "off" texts

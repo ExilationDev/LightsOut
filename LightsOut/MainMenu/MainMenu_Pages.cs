@@ -5,13 +5,13 @@ using LightsOut.Scripts.Screens.File_menu;
 namespace LightsOut.Scripts.Screens.Art_menu;
 
 // One page of the art menu. The Gum editor makes the look, the page class decides what buttons do.
-public abstract class MenuPage
+public abstract class MainMenu_Pages
 {
-    protected readonly ArtMenu Menu;
+    protected readonly MainMenu Menu;
     private readonly HashSet<string> _over = new HashSet<string>(); // hovered buttons (for the tick sound)
     public GraphicalUiElement Element { get; }
 
-    protected MenuPage(ArtMenu menu, GraphicalUiElement element)
+    protected MainMenu_Pages(MainMenu menu, GraphicalUiElement element)
     {
         Menu = menu;
         Element = element;

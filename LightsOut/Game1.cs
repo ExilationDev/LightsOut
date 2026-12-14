@@ -20,13 +20,13 @@ public class Game1 : Core
 
     private readonly ScreenManager screenManager = new ScreenManager();
     private readonly WindowController windowController;
-    private readonly ArtMenu artMenu;
+    private readonly MainMenu artMenu;
     private GumService GumUI => GumService.Default;
 
     private Stage stage = Stage.FileMenu;
     private Stage? nextStage;           // set by the menus, handled in Update
     private string fileMenuFolder;      // Gum folder the file menu needs
-    private MainMenuScreen fileMenu;
+    private FileMenu_Screen fileMenu;
 
     public Game1() : base(Config.Window.Title, Config.Window.Width, Config.Window.Height, Config.Window.FullScreen)
     {
@@ -36,7 +36,7 @@ public class Game1 : Core
         windowController = new WindowController(this, Graphics);
         windowController.Start(Config.Window.Width, Config.Window.Height);
 
-        artMenu = new ArtMenu(this, Config,
+        artMenu = new MainMenu(this, Config,
             onNewGame: () => nextStage = Stage.FileMenu,
             onLoadGame: () => nextStage = Stage.Gameplay,
             onQuit: Exit);
@@ -98,7 +98,7 @@ public class Game1 : Core
     {
         IsMouseVisible = true;
         ToolsUtilities.FileManager.RelativeDirectory = fileMenuFolder;
-        fileMenu = new MainMenuScreen(Instance)
+        fileMenu = new FileMenu_Screen(Instance)
         {
             OnNewGame = () => nextStage = Stage.ArtMenu,
             OnBackToMainMenu = () => nextStage = Stage.ArtMenu

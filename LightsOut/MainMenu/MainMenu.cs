@@ -14,7 +14,7 @@ namespace LightsOut.Scripts.Screens.Art_menu;
 
 // The art main menu (Gum/MainMenu.gumx). Loads the pages and shows one at a time.
 // Drawn into a render target at a whole-number zoom, then stretched over the window.
-public class ArtMenu
+public class MainMenu
 {
     private static GumService GumUI => GumService.Default;
 
@@ -24,10 +24,10 @@ public class ArtMenu
     private readonly Action _onLoadGame;
     private readonly Action _onQuit;
     private readonly MenuPointer _pointer = new MenuPointer();
-    private readonly Dictionary<string, MenuPage> _pages = new Dictionary<string, MenuPage>();
+    private readonly Dictionary<string, MainMenu_Pages> _pages = new Dictionary<string, MainMenu_Pages>();
 
-    private HomePage _home;
-    private MenuPage _current;
+    private MainMenu_HomePage _home;
+    private MainMenu_Pages _current;
     private StartingScreenAnimation _animation;
     private RenderTarget2D _picture;
     private int _designWidth, _designHeight; // size the art was made at in Gum
@@ -35,7 +35,7 @@ public class ArtMenu
     private SpriteBatch _batch;
     private bool _shown;
 
-    public ArtMenu(Game game, GameConfig config, Action onNewGame, Action onLoadGame, Action onQuit)
+    public MainMenu(Game game, GameConfig config, Action onNewGame, Action onLoadGame, Action onQuit)
     {
         _game = game;
         _config = config;
@@ -62,16 +62,16 @@ public class ArtMenu
         foreach (var screen in project.Screens)
             screens[screen.Name] = screen.ToGraphicalUiElement();
 
-        Action home = () => GoTo(Pages.Home);
+        Action home = () => GoTo(SignNames.Home);
 
-        _home = new HomePage(this, screens[Pages.Home]);
-        _pages[Pages.Home] = _home;
-        _pages[Pages.NewGame] = new ButtonPage(this, screens[Pages.NewGame],
+        _home = new MainMenu_HomePage(this, screens[SignNames.Home]);
+        _pages[SignNames.Home] = _home;
+        _pages[SignNames.NewGame] = new ButtonPage(this, screens[SignNames.NewGame],
             ("NewGameYes", StartNewGame), ("NewGameBack", home));
-        _pages[Pages.LoadGame] = new ButtonPage(this, screens[Pages.LoadGame],
+        _pages[SignNames.LoadGame] = new ButtonPage(this, screens[SignNames.LoadGame],
             ("LoadGameBack", home));
-        _pages[Pages.Settings] = new SettingsPage(this, screens[Pages.Settings]);
-        _pages[Pages.Quit] = new ButtonPage(this, screens[Pages.Quit],
+        _pages[SignNames.Settings] = new SettingsPage(this, screens[SignNames.Settings]);
+        _pages[SignNames.Quit] = new ButtonPage(this, screens[SignNames.Quit],
             ("QuitNope", home), ("QuitYes", QuitGame));
     }
 
@@ -102,7 +102,7 @@ public class ArtMenu
 
         _pointer.IgnoreClicksUntilReleased();
         _game.IsMouseVisible = true;
-        GoTo(Pages.Home);
+        GoTo(SignNames.Home);
     }
 
     public void Hide()

@@ -8,7 +8,7 @@ namespace LightsOut.Scripts.Screens;
 
 // The file menu: database -> save file -> main dialog -> Apply.
 // Split in two files: this one (fields, building dialogs) and Database_Steps.cs (what happens after each choice).
-public sealed partial class MainMenuScreen : GameScreen
+public sealed partial class FileMenu_Screen : GameScreen
 {
     // set by Game1
     public Action OnNewGame;
@@ -33,7 +33,7 @@ public sealed partial class MainMenuScreen : GameScreen
     private bool _changingDatabase; // list hides the database in use
     private bool _changingSave;     // list hides the save in use
 
-    public MainMenuScreen(Game game) : base(game) { }
+    public FileMenu_Screen(Game game) : base(game) { }
 
     // ------------------------------------------------------------ build
     public override void LoadContent()
