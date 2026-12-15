@@ -218,7 +218,6 @@ class DungeonGenerator
 
     public void DrawTriangulateWithMST(SpriteBatch spriteBatch)
     {
-        // TODO: Implement MST from a Delaunay Graph
         if (Rooms.Count < 1)
             throw new Exception("""
                 Could not draw triangulation edges of the dungeon structure because there are no rooms.
