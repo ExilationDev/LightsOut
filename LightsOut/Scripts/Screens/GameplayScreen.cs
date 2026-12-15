@@ -54,6 +54,7 @@ public sealed class GameplayScreen : GameScreen
 
     public GameplayScreen(Game game) : base(game) {}
 
+    // will generate new map whenever a user initiates a new game or proceeds to next level
     public override void Initialize()
     {
         worldGeneration = new WorldGeneration(worldSeed);
@@ -73,6 +74,7 @@ public sealed class GameplayScreen : GameScreen
         camera = new OrthographicCamera(new FixedViewportAdapter(GraphicsDevice, fixedWidth + 2, fixedHeight + 2));
     }
 
+    // loads data to entity data object
     public override void LoadContent()
     {
         entityDataManager = new EntityDataManager(Content);

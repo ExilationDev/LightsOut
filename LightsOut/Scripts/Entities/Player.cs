@@ -9,6 +9,7 @@ using MonoGame.Extended.Graphics;
 using MonoGame.Extended.Input;
 using nkast.Aether.Physics2D.Dynamics;
 
+
 namespace LightsOut.Scripts.Entities;
 
 public class Player : Entity
