@@ -1,11 +1,10 @@
 ﻿using Gum.Wireframe;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
 namespace LightsOut.Scripts.Screens.Art_menu;
 
-// Mouse position and clicks, in the art menu's own size.
+// the mouse for the art menu: where it is and if it clicked
 public class MenuPointer
 {
     private bool _wasDown;
@@ -13,32 +12,66 @@ public class MenuPointer
 
     public Vector2 Position { get; private set; }
 
-    // True only on the frame the button goes down
     public bool Clicked { get; private set; }
 
-    public void Update(Viewport viewport, int designWidth, int designHeight)
+    // pictureArea = where the picture is drawn in the window (can go outside if cropped)
+    public void Update(Rectangle pictureArea, int designWidth, int designHeight)
     {
         MouseState mouse = Mouse.GetState();
 
-        // The picture is stretched over the window, so scale straight to the design size
-        if (viewport.Width > 0 && viewport.Height > 0)
+        UpdatePosition(mouse, pictureArea, designWidth, designHeight);
+        UpdateClick(mouse);
+    }
+
+    // convert window mouse position to the art's design size
+    private void UpdatePosition(MouseState mouse, Rectangle pictureArea, int designWidth, int designHeight)
+    {
+        if (pictureArea.Width <= 0)
         {
-            Position = new Vector2(
-                mouse.X * designWidth / (float)viewport.Width,
-                mouse.Y * designHeight / (float)viewport.Height);
+            return;
         }
 
+        if (pictureArea.Height <= 0)
+        {
+            return;
+        }
+
+        float x = (mouse.X - pictureArea.X) * designWidth / (float)pictureArea.Width;
+        float y = (mouse.Y - pictureArea.Y) * designHeight / (float)pictureArea.Height;
+        Position = new Vector2(x, y);
+    }
+
+    // Clicked is true only on the frame the button goes down
+    private void UpdateClick(MouseState mouse)
+    {
         bool down = mouse.LeftButton == ButtonState.Pressed;
-        if (!down) _ignoreClicks = false;
-        Clicked = down && !_wasDown && !_ignoreClicks;
+
+        if (down == false)
+        {
+            _ignoreClicks = false;
+        }
+
+        bool justPressed = down && _wasDown == false;
+        Clicked = justPressed && _ignoreClicks == false;
         _wasDown = down;
     }
 
-    // Skip the click that is still held from the previous menu
-    public void IgnoreClicksUntilReleased() => _ignoreClicks = true;
+    // ignore clicks until the button is let go (so a leftover click doesn't hit something)
+    public void IgnoreClicksUntilReleased()
+    {
+        _ignoreClicks = true;
+    }
 
-    public bool IsOver(GraphicalUiElement element) =>
-        element != null
-        && Position.X >= element.AbsoluteLeft && Position.X <= element.AbsoluteRight
-        && Position.Y >= element.AbsoluteTop && Position.Y <= element.AbsoluteBottom;
+    // true if the pointer is inside the element
+    public bool IsOver(GraphicalUiElement element)
+    {
+        if (element == null)
+        {
+            return false;
+        }
+
+        bool insideX = Position.X >= element.AbsoluteLeft && Position.X <= element.AbsoluteRight;
+        bool insideY = Position.Y >= element.AbsoluteTop && Position.Y <= element.AbsoluteBottom;
+        return insideX && insideY;
+    }
 }

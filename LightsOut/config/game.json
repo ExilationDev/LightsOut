@@ -1,8 +1,8 @@
 {
   "window": {
     "title": "Lights Out",
-    "width": 1920,
-    "height": 1080,
+    "width": 1510,
+    "height": 924,
     "fullScreen": false,
     "borderless": true,
     "allowUserResizing": true

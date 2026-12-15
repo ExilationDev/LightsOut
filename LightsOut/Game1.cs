@@ -10,10 +10,10 @@ using Gum;
 
 namespace LightsOut;
 
-// Runs the stages: FileMenu -> ArtMenu -> Gameplay.
+// main game class, switches between the menus, loading and gameplay
 public class Game1 : Core
 {
-    private enum Stage { FileMenu, ArtMenu, Gameplay }
+    private enum Stage { FileMenu, ArtMenu, Loading, Gameplay }
 
     private static readonly GameConfig Config = GameConfig.Load();
     private static readonly Color ClearColor = GameConfig.ParseColorOr(Config.Scene.ClearColor, new Color(11, 24, 48));
@@ -21,11 +21,12 @@ public class Game1 : Core
     private readonly ScreenManager screenManager = new ScreenManager();
     private readonly WindowController windowController;
     private readonly MainMenu artMenu;
+    private readonly LoadingScreen loadingScreen = new LoadingScreen();
     private GumService GumUI => GumService.Default;
 
-    private Stage stage = Stage.FileMenu;
-    private Stage? nextStage;           // set by the menus, handled in Update
-    private string fileMenuFolder;      // Gum folder the file menu needs
+    private Stage stage = Stage.ArtMenu;
+    private Stage? nextStage;           // menus set this, Update switches to it
+    private string fileMenuFolder;      // remember the gum folder for the file menu
     private FileMenu_Screen fileMenu;
 
     public Game1() : base(Config.Window.Title, Config.Window.Width, Config.Window.Height, Config.Window.FullScreen)
@@ -38,7 +39,7 @@ public class Game1 : Core
 
         artMenu = new MainMenu(this, Config,
             onNewGame: () => nextStage = Stage.FileMenu,
-            onLoadGame: () => nextStage = Stage.Gameplay,
+            onLoadGame: () => nextStage = Stage.Loading,
             onQuit: Exit);
     }
 
@@ -46,12 +47,11 @@ public class Game1 : Core
     {
         base.Initialize();
 
-        // Save the folder first: loading the art menu changes it
+        // grab the folder before the art menu changes it
         fileMenuFolder = ToolsUtilities.FileManager.RelativeDirectory;
         artMenu.Initialize();
-        artMenu.LoadContent();
 
-        ShowFileMenu();
+        nextStage = Stage.ArtMenu;
     }
 
     protected override void Update(GameTime gameTime)
@@ -62,7 +62,11 @@ public class Game1 : Core
         KeyboardExtended.Update();
         GumUI.Update(gameTime);
         if (stage == Stage.ArtMenu) artMenu.Update(gameTime);
-        if (stage == Stage.FileMenu) fileMenu?.GoToStartDatabase();
+        if (stage == Stage.Loading) loadingScreen.Update(gameTime);
+
+        // music only in menus, fades out otherwise
+        bool inMenus = stage == Stage.FileMenu || stage == Stage.ArtMenu;
+        MenuMusic.Update((float)gameTime.ElapsedGameTime.TotalSeconds, inMenus);
 
         base.Update(gameTime);
     }
@@ -76,7 +80,7 @@ public class Game1 : Core
         else GumUI.Draw();
     }
 
-    // ---------------------------------------------------------------- stages
+    // switches the stage if a menu asked for one
     private void ChangeStageIfRequested()
     {
         if (nextStage == null) return;
@@ -90,30 +94,38 @@ public class Game1 : Core
         {
             case Stage.FileMenu: ReturnToFileMenu(); break;
             case Stage.ArtMenu: artMenu.Show(); break;
-            case Stage.Gameplay: StartGameplay(); break;
+            case Stage.Loading: ShowLoadingScreen(); break;
+            case Stage.Gameplay: StartGameplay(); loadingScreen.Hide(); break;
         }
     }
 
+    // builds a fresh file menu screen
     private void ShowFileMenu()
     {
         IsMouseVisible = true;
         ToolsUtilities.FileManager.RelativeDirectory = fileMenuFolder;
         fileMenu = new FileMenu_Screen(Instance)
         {
-            OnNewGame = () => nextStage = Stage.ArtMenu,
+            OnNewGame = () => nextStage = Stage.Loading,
             OnBackToMainMenu = () => nextStage = Stage.ArtMenu
         };
         screenManager.ShowScreen(fileMenu);
     }
 
-    // New Game -> Yes: file menu again, straight to "New Save File"
+    // clear the old gum stuff then open the file menu
     private void ReturnToFileMenu()
     {
         GumUI.Root.Children.Clear();
         ShowFileMenu();
-        fileMenu.StartDatabase = GameSession.DatabaseName;
     }
 
+    private void ShowLoadingScreen()
+    {
+        IsMouseVisible = false;
+        loadingScreen.Show(GraphicsDevice, () => nextStage = Stage.Gameplay);
+    }
+
+    // uses the save's seed, or the config one if none
     private void StartGameplay()
     {
         int seed = GameSession.Seed != 0 ? GameSession.Seed : Config.Gameplay.WorldSeed;

@@ -4,29 +4,12 @@ using Microsoft.Xna.Framework;
 
 namespace LightsOut.Scripts.Screens;
 
-// Second half of MainMenuScreen: what happens after each choice.
+// Second half of FileMenu_Screen: what happens after each choice.
 public sealed partial class FileMenu_Screen
 {
     // ============================================================ typing
     private void OnTyped(object sender, TextInputEventArgs e) =>
         _current?.Typed(e.Character < ' ' ? '\0' : e.Character);
-
-    // ============================================================ coming from New Game
-    // If set, jumps straight to "New Save File" of that database
-    public string StartDatabase;
-
-    // Game1 calls this every frame, it runs once when the menu is ready
-    public void GoToStartDatabase()
-    {
-        if (string.IsNullOrEmpty(StartDatabase) || _current == null) return;
-
-        string database = StartDatabase;
-        StartDatabase = null;
-        if (!SaveStorage.IsValidDatabase(database)) return; // database is gone
-
-        _saves.FromNewGame = true; // set BEFORE the screen opens
-        ChooseDatabase(database);
-    }
 
     // ============================================================ showing dialogs
     private void ShowDialog(Dialog dialog)
@@ -42,60 +25,24 @@ public sealed partial class FileMenu_Screen
         ShowDialog(_loading);
     }
 
-    // ============================================================ choosing
-    // null = the database can't be used
-    private void ChooseDatabase(string database)
+    // X beside a save: ask first, then delete the file and show the list again
+    private void AskDelete(string name)
     {
-        if (database == null)
+        _confirm.Set("Delete " + name + "?", () =>
         {
-            if (_current != _databases) ShowDialog(_databases);
-            _databases.Message = "Can't use that database.";
-            return;
-        }
-
-        _changingDatabase = false;
-        _changingSave = false;
-        _databases.EmptyText = "No database exist";
-        _database = database;
-        _saves.Title = "Database: " + database;
-        ShowDialog(_saves);
-    }
-
-    private void ShowMainDialog(SaveData save)
-    {
-        _changingSave = false;
-        _save = save;
-        _saves.FromNewGame = false;
-        _current.Hide();
-        _current = _main;
-        _main.Open("Database: " + _database + "\nSave File: " + save.Name);
-    }
-
-    // ============================================================ deleting a database
-    private void AskDeleteDatabase(string database, Dialog back)
-    {
-        _dbToDelete = database;
-        _confirmBack = back;
-        int count = SaveStorage.ListSaves(database).Length;
-        _confirmDb.Message = "Delete this database?\n" + database + "\n" + count + " save file(s) inside";
-        ShowDialog(_confirmDb);
-    }
-
-    private void DeleteDatabaseNow()
-    {
-        bool deleted = SaveStorage.DeleteDatabase(_dbToDelete);
-        ShowDialog(_databases);
-        if (!deleted) _databases.Message = "Can't delete that database.";
+            SaveStorage.Delete(name);
+            ShowDialog(_saves);
+        }, () => ShowDialog(_saves));
+        ShowDialog(_confirm);
     }
 
     // ============================================================ leaving
-    // Apply: save the choice, close the menu, tell Game1
-    private void Play()
+    // A save was picked or created: remember it, close the menu, tell Game1
+    private void Start(SaveData save)
     {
-        GameSession.DatabaseName = _database;
-        GameSession.SaveName = _save.Name;
-        GameSession.Seed = _save.Seed;
-        GameSession.Difficulty = _save.Difficulty;
+        GameSession.SaveName = save.Name;
+        GameSession.Seed = save.Seed;
+        GameSession.Difficulty = save.Difficulty;
         CloseMenu();
         OnNewGame?.Invoke();
     }

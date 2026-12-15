@@ -30,6 +30,7 @@
 		<PackageReference Include="MonoGame.Extended.Content.Pipeline" Version="6.1.1" />
 		<PackageReference Include="MonoGame.Framework.DesktopGL" Version="3.8.*" />
 		<PackageReference Include="MonoGame.Content.Builder.Task" Version="3.8.*" />
+		<PackageReference Include="MySql.Data" Version="26.10.0" />
 	</ItemGroup>
 	<ItemGroup>
 		<ProjectReference Include="..\MonoGameLibrary\MonoGameLibrary.csproj" />

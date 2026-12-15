@@ -7,13 +7,14 @@ using RenderingLibrary.Graphics;
 
 namespace LightsOut.Scripts.Screens.File_menu;
 
-// One button of the file menu.
-//   bar = flat button, text in the middle, turns white when selected
+// a button in the file menu
+//   bar = flat button, centered text, white when selected
 //   row = line of text, shows ">" when selected
 public class MenuButton
 {
-    private static readonly SoundEffect TickSound = MakeBeep(900, 0.03f); // mouse arrives
-    private static readonly SoundEffect BlipSound = MakeBeep(520, 0.07f); // pressed
+    // retro pip sounds made in code
+    private static readonly SoundEffect TickSound = MakePips(0.25f, (1319f, 0.035f));                  // hover: one tiny pip
+    private static readonly SoundEffect BlipSound = MakePips(0.5f, (659f, 0.05f), (988f, 0.09f));      // press: two notes going up
 
     private readonly bool _isBar;
     private readonly ContainerRuntime _root;
@@ -62,9 +63,9 @@ public class MenuButton
         _label.HorizontalAlignment = HorizontalAlignment.Center;
     }
 
-    // ------------------------------------------------------------ sounds
-    public static void PlayBlip() => BlipSound?.Play(0.5f, 0, 0);
-    public static void PlayTick() => TickSound?.Play(0.25f, 0, 0);
+    // sounds, only play if SFX is on
+    public static void PlayBlip() { if (GameSession.SfxEnabled) BlipSound?.Play(0.5f, 0, 0); }
+    public static void PlayTick() { if (GameSession.SfxEnabled) TickSound?.Play(0.25f, 0, 0); }
 
     public void Press()
     {
@@ -72,8 +73,7 @@ public class MenuButton
         _onClick();
     }
 
-    // ------------------------------------------------------------ every frame
-    // Returns true if the mouse is on the button
+    // runs every frame, returns true if the mouse is on the button
     public bool Animate(float seconds, MenuUI ui, bool selected)
     {
         bool over = Visible && _area.Contains(ui.MousePoint);
@@ -90,9 +90,9 @@ public class MenuButton
 
     private void StyleBar(bool over, bool selected, MenuUI ui)
     {
-        int grow = (int)MathF.Round(_hover * 3);  // wider while hovered
+        int grow = (int)MathF.Round(_hover * 3);  // gets wider on hover
         _back.X = -grow;
-        _back.Y = over && ui.MouseDown ? 1 : 0;   // down 1px while clicked
+        _back.Y = over && ui.MouseDown ? 1 : 0;   // pushed down while clicking
         _back.Width = _area.Width + grow * 2;
         _back.Color = selected ? Color.White : Color.Lerp(MenuUI.Grey, new Color(90, 90, 90), _hover);
         _label.Y = _back.Y - 2;
@@ -105,7 +105,7 @@ public class MenuButton
         _back.Color = Color.Lerp(Color.Black, MenuUI.Grey, _hover);
     }
 
-    // Must be last: changing a color resets its alpha
+    // keep this last, setting a color resets alpha
     private void ApplyOpacity()
     {
         int alpha = (int)(255 * MathHelper.Clamp(Opacity, 0, 1));
@@ -114,18 +114,35 @@ public class MenuButton
         if (!_isBar) _arrow.Alpha = alpha;
     }
 
-    // Short beep made in code, no sound files needed
-    private static SoundEffect MakeBeep(float frequency, float seconds)
+    // builds a short beep from notes: pulse wave + quick fade + a bit of smoothing
+    private static SoundEffect MakePips(float duty, params (float Frequency, float Seconds)[] notes)
     {
-        byte[] data = new byte[(int)(44100 * seconds) * 2];
-        for (int i = 0; i < data.Length / 2; i++)
+        const int rate = 44100;
+        int total = 0;
+        foreach (var note in notes) total += (int)(rate * note.Seconds);
+
+        byte[] data = new byte[total * 2];
+        int position = 0;
+        float phase = 0, soft = 0;
+
+        foreach (var (frequency, seconds) in notes)
         {
-            float fade = 1 - i / (data.Length / 2f);
-            short sample = (short)(MathF.Sin(MathF.Tau * frequency * i / 44100) * fade * 9000);
-            BitConverter.GetBytes(sample).CopyTo(data, i * 2);
+            int count = (int)(rate * seconds);
+            for (int i = 0; i < count; i++, position++)
+            {
+                float t = i / (float)rate;
+                float envelope = MathF.Min(t / 0.002f, 1f) * MathF.Exp(-4f * i / count);
+
+                phase = (phase + frequency / rate) % 1f;
+                float wave = phase < duty ? 1f : -1f;
+                soft += 0.35f * (wave - soft); // low-pass so it's less harsh
+
+                short sample = (short)(soft * envelope * 7000);
+                BitConverter.GetBytes(sample).CopyTo(data, position * 2);
+            }
         }
 
-        try { return new SoundEffect(data, 44100, AudioChannels.Mono); }
-        catch (Exception) { return null; } // no sound device
+        try { return new SoundEffect(data, rate, AudioChannels.Mono); }
+        catch (Exception) { return null; }
     }
 }

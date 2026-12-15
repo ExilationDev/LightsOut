@@ -6,7 +6,7 @@ using Microsoft.Xna.Framework;
 
 namespace LightsOut.Scripts;
 
-// Settings loaded from config/game.json. Missing values use defaults.
+// settings from config/game.json, defaults if something is missing
 public class GameConfig
 {
     public WindowConfig Window { get; set; } = new WindowConfig();
@@ -15,10 +15,10 @@ public class GameConfig
     public GameplayConfig Gameplay { get; set; } = new GameplayConfig();
     public PlayerConfig Player { get; set; } = new PlayerConfig();
 
-    // What went wrong while loading (empty = fine)
+    // last load problem, empty if all good
     public static string LoadError { get; private set; } = "";
 
-    // Falls back to defaults if the file is missing or broken
+    // reads the json, falls back to defaults if missing or broken
     public static GameConfig Load()
     {
         string path = Path.Combine(AppContext.BaseDirectory, "config", "game.json");
@@ -50,22 +50,21 @@ public class GameConfig
 
     private static void Report()
     {
-        System.Diagnostics.Debug.WriteLine("[GameConfig] " + LoadError);
         Console.WriteLine("[GameConfig] " + LoadError);
     }
 
-    // Like ParseColor, but returns the fallback on a bad value
+    // same as ParseColor but gives the fallback if it fails
     public static Color ParseColorOr(string text, Color fallback)
     {
         try { return ParseColor(text); }
         catch (Exception) { return fallback; }
     }
 
-    // "#RRGGBB" or "#RRGGBBAA" -> Color
+    // "#RRGGBB" or "#RRGGBBAA" to Color
     public static Color ParseColor(string text)
     {
         string hex = (text ?? "").Trim().TrimStart('#');
-        if (hex.Length == 6) hex += "FF";
+        if (hex.Length == 6) hex += "FF"; // no alpha given = fully visible
 
         if (hex.Length != 8 || !uint.TryParse(hex, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out uint value))
             throw new FormatException("Invalid color value: " + text);

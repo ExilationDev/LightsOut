@@ -5,12 +5,12 @@ using RenderingLibrary.Graphics;
 
 namespace LightsOut.Scripts.Screens.Art_menu;
 
-// Main menu: four signs over the animated background (the background always stays).
+// the home page of the main menu: 4 signs on top of the background
 public class MainMenu_HomePage : MainMenu_Pages
 {
     public const string BackgroundName = "StartingScreenBackground";
 
-    // click area + the page it opens
+    // each sign's click area and the page it opens
     private static readonly (string HitArea, string Page)[] Signs =
     {
         ("HitArea",  SignNames.NewGame),
@@ -19,14 +19,14 @@ public class MainMenu_HomePage : MainMenu_Pages
         ("HitArea3", SignNames.Quit),
     };
 
-    // old glows from the Gum editor, always hidden
+    // leftover glows from the gum editor, we hide them
     private static readonly string[] EditorGlows = { "IconGlow", "IconGlow1", "IconGlow2", "IconGlow3", "temp" };
 
     private const int GlowAlpha = 152;
 
     private readonly GraphicalUiElement[] _glows = new GraphicalUiElement[Signs.Length];
 
-    private readonly bool[] _wasOver = new bool[Signs.Length];
+    private readonly bool[] _wasOver = new bool[Signs.Length]; // for the hover tick sound
 
     public MainMenu_HomePage(MainMenu menu, GraphicalUiElement element) : base(menu, element)
     {
@@ -51,6 +51,7 @@ public class MainMenu_HomePage : MainMenu_Pages
 
     public override void Hide() => SetSignsVisible(false);
 
+    // hover = glow + tick, click = blip and open the page
     public override void Update(MenuPointer pointer)
     {
         string pageToOpen = null;
@@ -73,16 +74,17 @@ public class MainMenu_HomePage : MainMenu_Pages
             }
         }
 
+        // open the page after the loop so we don't change pages mid-loop
         if (pageToOpen == SignNames.LoadGame) Menu.LoadGame();
         else if (pageToOpen != null) Menu.GoTo(pageToOpen);
     }
 
-    // Copies the sign picture as a bright additive sprite placed right above it
+    // copies the sign sprite as a bright additive one right above it
     private static GraphicalUiElement MakeGlow(GraphicalUiElement hitArea)
     {
         if (hitArea?.Parent is not GraphicalUiElement button) return null;
 
-        // the sign picture is the sprite with "sign" in its name
+        // the sign picture = the sprite with "sign" in its name
         GraphicalUiElement picture = null;
         foreach (var child in button.Children)
         {
@@ -94,11 +96,7 @@ public class MainMenu_HomePage : MainMenu_Pages
             }
         }
 
-        if (picture == null)
-        {
-            System.Diagnostics.Debug.WriteLine("[HomePage] no sign picture in " + button.Name);
-            return null;
-        }
+        if (picture == null) return null;
 
         var light = new SpriteRuntime
         {
@@ -131,7 +129,7 @@ public class MainMenu_HomePage : MainMenu_Pages
         return light;
     }
 
-    // Everything except the background
+    // show/hide everything except the background
     private void SetSignsVisible(bool visible)
     {
         GraphicalUiElement screen = Find("MainMenuScreen");

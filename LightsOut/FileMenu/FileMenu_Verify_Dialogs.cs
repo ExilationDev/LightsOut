@@ -4,15 +4,14 @@ using MonoGameGum.GueDeriving;
 
 namespace LightsOut.Scripts.Screens.File_menu;
 
-// Small dialogs: NewSaveDialog, MainDialog, ConfirmDialog, LoadingDialog.
+// the small dialogs: new save, loading bar, delete confirm
 
-// ============================================================ NewSaveDialog
-// Seed and difficulty for a new save.
+// asks for the seed and difficulty of a new save
 public class NewSaveDialog : Dialog
 {
     public Action<int, Difficulty> Create;
-    public Action Back, Advanced; // Advanced = open Options
-    public bool Keep;             // keep typed values (coming back from Options)
+    public Action Back, Advanced;
+    public bool Keep; // true = don't reset typed values (coming back from Options)
 
     private const int MaxSeedLength = 9;
 
@@ -32,6 +31,7 @@ public class NewSaveDialog : Dialog
     private MenuButton AddRow(string text, int y, Action onClick) =>
         Add(new MenuButton(Layer, new Rectangle(10, y, 130, 20), text, false, onClick));
 
+    // cycles Easy -> Normal -> Hard -> Easy
     private void NextDifficulty() =>
         _difficulty = (Difficulty)(((int)_difficulty + 1) % Enum.GetValues<Difficulty>().Length);
 
@@ -42,13 +42,14 @@ public class NewSaveDialog : Dialog
         base.Open();
     }
 
+    // digits only, backspace on empty seed goes back
     public override void Typed(char letter)
     {
         bool isBackspace = letter == '\b';
         bool isDigit = letter >= '0' && letter <= '9';
 
         if (isBackspace && _seed == "") Back?.Invoke();
-        else if (Field != 0) return; // only type on the seed row
+        else if (Field != 0) return;
         else if (isBackspace) _seed = _seed[..^1];
         else if (isDigit && _seed.Length < MaxSeedLength) _seed += letter;
     }
@@ -66,7 +67,7 @@ public class NewSaveDialog : Dialog
         _difficultyRow.Text = "Difficulty : " + _difficulty;
     }
 
-    // No seed typed = random
+    // empty seed = random one
     private void Confirm()
     {
         int seed = _seed == "" ? Random.Shared.Next(1, 1000000000) : int.Parse(_seed);
@@ -74,72 +75,7 @@ public class NewSaveDialog : Dialog
     }
 }
 
-// ============================================================ MainDialog
-// Shown after choosing a save. "Delete Save File" swaps the bottom row for Yes / No.
-public class MainDialog : Dialog
-{
-    private const int Left = 10, Right = 160, Width = 130, Row1 = 74, Row2 = 100;
-    private const int FirstQuestionButton = 4; // 0-3 normal, 4-5 are "No" and "Yes"
-
-    private string _info = "";
-
-    public MainDialog(MenuUI ui, Action play, Action changeSave, Action changeDatabase, Action delete) : base(ui)
-    {
-        Columns = 2;
-
-        AddBar("Apply ?", Left, Row1, Width, play);
-        AddBar("Change Save File", Right, Row1, Width, changeSave);
-        AddBar("Change Database", Left, Row2, Width, changeDatabase);
-        AddBar("Delete Save File", Right, Row2, Width, () => ShowQuestion(true));
-
-        // "No" sits where "Delete" was, so a double click can't delete by accident
-        AddBar("No, keep it", Right, Row2, Width, () => ShowQuestion(false));
-        AddBar("Yes, delete it", Left, Row2, Width, delete);
-    }
-
-    public void Open(string info)
-    {
-        _info = info;
-        Open();
-        ShowQuestion(false);
-    }
-
-    // true = Yes/No question, false = normal buttons
-    private void ShowQuestion(bool asking)
-    {
-        for (int i = 0; i < Buttons.Count; i++)
-        {
-            bool isQuestionButton = i >= FirstQuestionButton;
-            Buttons[i].Visible = isQuestionButton == asking;
-        }
-
-        Field = asking ? FirstQuestionButton : 0;
-        Message = asking ? "Delete this save file?\n" + _info : _info;
-    }
-}
-
-// ============================================================ ConfirmDialog
-// Yes / No before deleting a database. "No" starts selected.
-public class ConfirmDialog : Dialog
-{
-    private const int NoButton = 1;
-
-    public ConfirmDialog(MenuUI ui, Action yes, Action no) : base(ui)
-    {
-        Columns = 2;
-        AddBar("Yes, delete it", 10, 100, 130, yes);
-        AddBar("No, keep it", 160, 100, 130, no);
-    }
-
-    public override void Open()
-    {
-        base.Open();
-        Field = NoButton;
-    }
-}
-
-// ============================================================ LoadingDialog
-// A loading bar. Runs the saved action when it is full.
+// loading bar, runs the action once it's full
 public class LoadingDialog : Dialog
 {
     private const float WaitSeconds = 0.7f, BarWidth = 268;
@@ -157,7 +93,7 @@ public class LoadingDialog : Dialog
         _fill = MenuUI.AddRect(Layer, 16, 80, 0, 8, Color.White);
     }
 
-    // Call before Open()
+    // call this before Open()
     public void Set(string label, Action then)
     {
         _label = label;
@@ -165,6 +101,7 @@ public class LoadingDialog : Dialog
         _time = 0;
     }
 
+    // no keys do anything while loading
     protected override void Enter() { }
     protected override void Move(int step) { }
 
@@ -179,7 +116,39 @@ public class LoadingDialog : Dialog
         if (_time < WaitSeconds) return;
 
         Action done = _then;
-        _then = null; // run only once
+        _then = null; // so it only runs once
         done();
+    }
+}
+
+// "Delete <name>?" with No / Yes. No is selected first so Enter doesn't delete by accident
+public class ConfirmDialog : Dialog
+{
+    private readonly TextRuntime _text;
+    private Action _yes, _no;
+
+    public override Point PanelSize => new Point(250, 124);
+
+    public ConfirmDialog(MenuUI ui) : base(ui)
+    {
+        Columns = 2; // left/right switches No and Yes
+        _text = MenuUI.AddText(Layer, "", 16, 34);
+        MenuUI.AddText(Layer, "This cannot be undone.", 16, 54);
+        AddBar("No", 20, 96, 90, () => _no?.Invoke());
+        AddBar("Yes, delete", 140, 96, 90, () => _yes?.Invoke());
+    }
+
+    // call this before Open()
+    public void Set(string message, Action yes, Action no)
+    {
+        _text.Text = message;
+        _yes = yes;
+        _no = no;
+    }
+
+    // backspace = No
+    public override void Typed(char letter)
+    {
+        if (letter == '\b') _no?.Invoke();
     }
 }
