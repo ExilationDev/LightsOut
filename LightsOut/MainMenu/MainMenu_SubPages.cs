@@ -1,79 +1,177 @@
-﻿using System;
-using Gum.Wireframe;
+﻿using Gum.Wireframe;
 using LightsOut.Scripts.Screens.File_menu;
 
 namespace LightsOut.Scripts.Screens.Art_menu;
 
-// A page whose buttons just run an action (New Game, Load Game, Quit).
-public class ButtonPage : MainMenu_Pages
+public class NewGamePage : MainMenu_Pages
 {
-    private readonly (string Button, Action Click)[] _buttons;
-
-    public ButtonPage(MainMenu menu, GraphicalUiElement element, params (string, Action)[] buttons)
-        : base(menu, element) => _buttons = buttons;
+    public NewGamePage(MainMenu_Screen menu, GraphicalUiElement element) : base(menu, element)
+    {
+    }
 
     public override void Update(MenuPointer pointer)
     {
-        foreach (var (button, click) in _buttons)
+        if (ButtonClicked("NewGameYes", pointer))
         {
-            if (!ButtonClicked(button, pointer)) continue;
-            click();
-            return; // the click may change the page
+            Menu.StartNewGame();
+            return; // the page may have changed
+        }
+
+        if (ButtonClicked("NewGameBack", pointer))
+        {
+            Menu.GoHome();
         }
     }
 }
 
-// Sfx / Music / Vfx on-off switches (they really change GameSession) and Back.
-public class SettingsPage : MainMenu_Pages
+public class LoadGamePage : MainMenu_Pages
 {
-    private static readonly string[] Settings = { "SettingsSfx", "SettingsMusic", "SettingsVfx" };
-
-    public SettingsPage(MainMenu menu, GraphicalUiElement element) : base(menu, element) { }
-
-    // Show the real saved state every time the page opens
-    public override void Show()
+    public LoadGamePage(MainMenu_Screen menu, GraphicalUiElement element) : base(menu, element)
     {
-        base.Show();
-        foreach (string setting in Settings) ShowState(setting);
     }
 
     public override void Update(MenuPointer pointer)
     {
-        foreach (string setting in Settings)
-            if (ButtonClicked(setting, pointer)) Toggle(setting);
+        if (ButtonClicked("LoadGameBack", pointer))
+        {
+            Menu.GoHome();
+        }
+    }
+}
 
-        if (ButtonClicked("SettingsBack", pointer)) Menu.GoTo(SignNames.Home);
+public class QuitPage : MainMenu_Pages
+{
+    public QuitPage(MainMenu_Screen menu, GraphicalUiElement element) : base(menu, element)
+    {
     }
 
-    private static bool IsOn(string setting) => setting switch
+    public override void Update(MenuPointer pointer)
     {
-        "SettingsSfx" => GameSession.SfxEnabled,
-        "SettingsMusic" => GameSession.MusicEnabled,
-        _ => GameSession.VfxEnabled,
+        if (ButtonClicked("QuitNope", pointer))
+        {
+            Menu.GoHome();
+            return; // the page has changed
+        }
+
+        if (ButtonClicked("QuitYes", pointer))
+        {
+            Menu.QuitGame();
+        }
+    }
+}
+
+// Sfx / Music / Vfx switches and the Back button
+public class SettingsPage : MainMenu_Pages
+{
+    private readonly SettingSwitch[] _switches =
+    {
+        new SfxSwitch(),
+        new MusicSwitch(),
+        new VfxSwitch(),
     };
 
-    private static void SetOn(string setting, bool value)
+    public SettingsPage(MainMenu_Screen menu, GraphicalUiElement element) : base(menu, element)
     {
-        if (setting == "SettingsSfx") GameSession.SfxEnabled = value;
-        else if (setting == "SettingsMusic") GameSession.MusicEnabled = value; // MenuMusic fades to silence
-        else GameSession.VfxEnabled = value;
     }
 
-    private void Toggle(string setting)
+    // show the saved state every time the page opens
+    public override void Show()
     {
-        SetOn(setting, !IsOn(setting));
-        ShowState(setting);
+        base.Show();
+
+        foreach (SettingSwitch setting in _switches)
+        {
+            setting.ShowState(Element);
+        }
     }
 
-    // "...Text" = shown when on, "...OffText" = shown when off
-    private void ShowState(string setting)
+    public override void Update(MenuPointer pointer)
     {
-        GraphicalUiElement on = Find(setting + "Text");
-        GraphicalUiElement off = Find(setting + "OffText");
-        if (on == null || off == null) return;
+        foreach (SettingSwitch setting in _switches)
+        {
+            if (ButtonClicked(setting.ButtonName, pointer))
+            {
+                setting.Toggle();
+                setting.ShowState(Element);
+            }
+        }
 
-        bool isOn = IsOn(setting);
-        on.Visible = isOn;
-        off.Visible = !isOn;
+        if (ButtonClicked("SettingsBack", pointer))
+        {
+            Menu.GoHome();
+        }
+    }
+}
+
+// Base class for one on/off setting
+public abstract class SettingSwitch
+{
+    public string ButtonName { get; }
+
+    protected SettingSwitch(string buttonName)
+    {
+        ButtonName = buttonName;
+    }
+
+    // each child reads and writes its own value in GameSession
+    protected abstract bool IsOn { get; set; }
+
+    public void Toggle()
+    {
+        IsOn = !IsOn;
+    }
+
+    // "...Text" is shown when on, "...OffText" is shown when off
+    public void ShowState(GraphicalUiElement page)
+    {
+        GraphicalUiElement onText = page.GetGraphicalUiElementByName(ButtonName + "Text");
+        GraphicalUiElement offText = page.GetGraphicalUiElementByName(ButtonName + "OffText");
+
+        if (onText == null || offText == null)
+        {
+            return;
+        }
+
+        onText.Visible = IsOn;
+        offText.Visible = !IsOn;
+    }
+}
+
+public class SfxSwitch : SettingSwitch
+{
+    public SfxSwitch() : base("SettingsSfx")
+    {
+    }
+
+    protected override bool IsOn
+    {
+        get { return GameSession.SfxEnabled; }
+        set { GameSession.SfxEnabled = value; }
+    }
+}
+
+public class MusicSwitch : SettingSwitch
+{
+    public MusicSwitch() : base("SettingsMusic")
+    {
+    }
+
+    protected override bool IsOn
+    {
+        get { return GameSession.MusicEnabled; }
+        set { GameSession.MusicEnabled = value; } // MenuMusic fades to silence
+    }
+}
+
+public class VfxSwitch : SettingSwitch
+{
+    public VfxSwitch() : base("SettingsVfx")
+    {
+    }
+
+    protected override bool IsOn
+    {
+        get { return GameSession.VfxEnabled; }
+        set { GameSession.VfxEnabled = value; }
     }
 }

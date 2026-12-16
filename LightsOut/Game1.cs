@@ -9,6 +9,7 @@ using MonoGame.Extended.Input;
 using MonoGame.Extended.Screens;
 using MonoGameLibrary;
 using Gum;
+using LightsOut.MenuSupport;
 
 namespace LightsOut;
 
@@ -17,18 +18,19 @@ public class Game1 : Core
 {
     public static KeyboardStateExtended KeyboardStateExtended { get; private set; }
 
-    private enum Stage { FileMenu, ArtMenu, Loading, Gameplay }
+    private enum Stage { Entrance, FileMenu, ArtMenu, Loading, Gameplay }
 
     private static readonly GameConfig Config = GameConfig.Load();
     private static readonly Color ClearColor = GameConfig.ParseColorOr(Config.Scene.ClearColor, new Color(11, 24, 48));
 
     private readonly ScreenManager screenManager = new ScreenManager();
     private readonly WindowController windowController;
-    private readonly MainMenu artMenu;
+    private readonly MainMenu_Screen artMenu;
     private readonly LoadingScreen loadingScreen = new LoadingScreen();
+    private readonly EntranceScreen entranceScreen = new EntranceScreen();
     private GumService GumUI => GumService.Default;
 
-    private Stage stage = Stage.FileMenu;   // File Menu muna bago ang Main Menu
+    private Stage stage = Stage.Entrance;   // Entrance muna, then File Menu, then Main Menu
     private Stage? nextStage;           // menus set this, Update switches to it
     private bool fileMenuHasBack;       // false = first file menu at start, true = opened from New Game
     private string fileMenuFolder;      // remember the gum folder for the file menu
@@ -43,7 +45,7 @@ public class Game1 : Core
         windowController = new WindowController(this, Graphics);
         windowController.Start(Config.Window.Width, Config.Window.Height);
 
-        artMenu = new MainMenu(this, Config,
+        artMenu = new MainMenu_Screen(this, Config,
             onNewGame: () => { fileMenuHasBack = true; nextStage = Stage.FileMenu; },
             onLoadGame: LoadGame,
             onQuit: Exit);
@@ -61,7 +63,7 @@ public class Game1 : Core
         fileMenuFolder = ToolsUtilities.FileManager.RelativeDirectory;
         artMenu.Initialize();   // kailangan para ma-init ang Gum, pero hindi pa ipapakita
 
-        nextStage = Stage.FileMenu;   // File Menu ang una
+        nextStage = Stage.Entrance;   // entrance loading screen ang una
     }
 
     protected override void Update(GameTime gameTime)
@@ -74,6 +76,7 @@ public class Game1 : Core
         GumUI.Update(gameTime);
         if (stage == Stage.ArtMenu) artMenu.Update(gameTime);
         if (stage == Stage.Loading) loadingScreen.Update(gameTime);
+        if (stage == Stage.Entrance) entranceScreen.Update(gameTime);
 
         // music only in menus, fades out otherwise
         bool inMenus = stage == Stage.FileMenu || stage == Stage.ArtMenu;
@@ -101,14 +104,23 @@ public class Game1 : Core
         nextStage = null;
 
         if (stage != Stage.ArtMenu) artMenu.Hide();
+        if (previous == Stage.Entrance && stage != Stage.Entrance) entranceScreen.Hide();
 
         switch (stage)
         {
+            case Stage.Entrance: ShowEntranceScreen(); break;
             case Stage.FileMenu: ReturnToFileMenu(); break;
             case Stage.ArtMenu: LeaveGameplay(previous); artMenu.Show(); break;
             case Stage.Loading: ShowLoadingScreen(); break;
             case Stage.Gameplay: StartGameplay(); loadingScreen.Hide(); break;
         }
+    }
+
+    private void ShowEntranceScreen()
+    {
+        IsMouseVisible = false;
+        ToolsUtilities.FileManager.RelativeDirectory = fileMenuFolder; // art menu changed it
+        entranceScreen.Show(GraphicsDevice, () => nextStage = Stage.FileMenu);
     }
 
     // builds a fresh file menu screen

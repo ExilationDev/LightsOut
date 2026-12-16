@@ -41,7 +41,7 @@
 		<Folder Include="Scripts\Effects\" />
 	</ItemGroup>
 	<ItemGroup>
-	  <None Include="FileMenu\FileMenu_Data_Assessment.cs" />
+	  <None Include="FileMenu\FileMenu_Data_Checking.cs" />
 	  <None Include="FileMenu\FileMenu_Verify_Dialogs.cs" />
 	</ItemGroup>
 	<ItemGroup>

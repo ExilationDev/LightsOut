@@ -12,10 +12,15 @@ namespace LightsOut.Scripts.Screens.File_menu;
 //   row = line of text, shows ">" when selected
 public class MenuButton
 {
-    // retro pip sounds made in code
-    // MakePips(duty, amplitude, notes): amplitude is how loud the pip is (32767 = max)
-    private static readonly SoundEffect TickSound = MakePips(0.25f, 22000, (1319f, 0.035f));                // hover: one tiny pip, louder than the music
-    private static readonly SoundEffect BlipSound = MakePips(0.5f, 7000, (659f, 0.05f), (988f, 0.09f));     // press: two notes going up
+    private const float HoverSpeed = 10;   // how fast the hover effect fades in and out
+    private const int MaxGrow = 3;         // a bar gets this much wider on each side on hover
+    private const int PressedOffset = 1;   // a bar moves down this much while clicking
+    private const int BarLabelY = -2;
+    private const int RowLabelX = 6;
+    private const int ArrowX = -3;
+    private const int MaxAlpha = 255;
+
+    private static readonly Color HoverGrey = new Color(90, 90, 90);
 
     private readonly bool _isBar;
     private readonly ContainerRuntime _root;
@@ -23,15 +28,27 @@ public class MenuButton
     private readonly TextRuntime _label;
     private readonly TextRuntime _arrow; // rows only
     private readonly Rectangle _area;
-    private readonly Action _onClick;
-    private float _hover; // 0 = mouse away, 1 = mouse on it
+    private readonly Action _onClick;    // can be null = nothing happens
+    private float _hover;                // 0 = mouse away, 1 = mouse on it
     private bool _wasOver;
 
     public float Opacity = 1;
-    public bool Over => _wasOver;
 
-    public string Text { set => _label.Text = value; }
-    public bool Visible { get => _root.Visible; set => _root.Visible = value; }
+    public bool Over
+    {
+        get { return _wasOver; }
+    }
+
+    public string Text
+    {
+        set { _label.Text = value; }
+    }
+
+    public bool Visible
+    {
+        get { return _root.Visible; }
+        set { _root.Visible = value; }
+    }
 
     public MenuButton(ContainerRuntime layer, Rectangle area, string text, bool isBar, Action onClick)
     {
@@ -44,16 +61,17 @@ public class MenuButton
 
         if (isBar)
         {
-            _label = MenuUI.AddText(_root, text, 0, -2);
+            _label = MenuUI.AddText(_root, text, 0, BarLabelY);
             CenterTheLabel(area.Width);
         }
         else
         {
-            _label = MenuUI.AddText(_root, text, 6, 0);
-            _arrow = MenuUI.AddText(_root, ">", -3, 0);
+            _label = MenuUI.AddText(_root, text, RowLabelX, 0);
+            _arrow = MenuUI.AddText(_root, ">", ArrowX, 0);
         }
 
-        _root.Click += (_, _) => Press();
+        // "delegate { }" = run this when clicked, we don't need the click info
+        _root.Click += delegate { Press(); };
         layer.Children.Add(_root);
     }
 
@@ -65,13 +83,20 @@ public class MenuButton
     }
 
     // sounds, only play if SFX is on
-    public static void PlayBlip() { if (GameSession.SfxEnabled) BlipSound?.Play(0.5f, 0, 0); }
-    public static void PlayTick() { if (GameSession.SfxEnabled) TickSound?.Play(1f, 0, 0); }
+    public static void PlayBlip()
+    {
+        PipSounds.PlayBlip();
+    }
+
+    public static void PlayTick()
+    {
+        PipSounds.PlayTick();
+    }
 
     public void Press()
     {
         PlayBlip();
-        _onClick();
+        _onClick?.Invoke();
     }
 
     // runs every frame, returns true if the mouse is on the button
@@ -80,7 +105,9 @@ public class MenuButton
         bool over = Visible && _area.Contains(ui.MousePoint);
         if (over && !_wasOver) PlayTick();
         _wasOver = over;
-        _hover = MathHelper.Clamp(_hover + (over ? 10 : -10) * seconds, 0, 1);
+
+        float hoverChange = (over ? HoverSpeed : -HoverSpeed) * seconds;
+        _hover = MathHelper.Clamp(_hover + hoverChange, 0, 1);
 
         if (_isBar) StyleBar(over, selected, ui);
         else StyleRow(selected);
@@ -91,12 +118,14 @@ public class MenuButton
 
     private void StyleBar(bool over, bool selected, MenuUI ui)
     {
-        int grow = (int)MathF.Round(_hover * 3);  // gets wider on hover
+        int grow = (int)MathF.Round(_hover * MaxGrow);
+        bool beingClicked = over && ui.MouseDown;
+
         _back.X = -grow;
-        _back.Y = over && ui.MouseDown ? 1 : 0;   // pushed down while clicking
+        _back.Y = beingClicked ? PressedOffset : 0;
         _back.Width = _area.Width + grow * 2;
-        _back.Color = selected ? Color.White : Color.Lerp(MenuUI.Grey, new Color(90, 90, 90), _hover);
-        _label.Y = _back.Y - 2;
+        _back.Color = selected ? Color.White : Color.Lerp(MenuUI.Grey, HoverGrey, _hover);
+        _label.Y = _back.Y + BarLabelY;
         _label.Color = selected ? Color.Black : Color.White;
     }
 
@@ -109,41 +138,94 @@ public class MenuButton
     // keep this last, setting a color resets alpha
     private void ApplyOpacity()
     {
-        int alpha = (int)(255 * MathHelper.Clamp(Opacity, 0, 1));
+        int alpha = (int)(MaxAlpha * MathHelper.Clamp(Opacity, 0, 1));
         _back.Alpha = alpha;
         _label.Alpha = alpha;
         if (!_isBar) _arrow.Alpha = alpha;
     }
+}
+
+// retro pip sounds made in code (no sound files needed)
+public static class PipSounds
+{
+    // sound settings
+    private const int SampleRate = 44100;
+    private const int BytesPerSample = 2;
+    private const float AttackSeconds = 0.002f;   // tiny fade-in so it doesn't click
+    private const float DecayStrength = 4f;       // how fast the pip fades out
+    private const float Smoothing = 0.35f;        // low-pass so it's less harsh
+    private const float NoPitchChange = 0f;
+    private const float CenterPan = 0f;
+
+    // loudness (32767 = max)
+    private const float LoudAmplitude = 22000;    // hover pip, louder than the music
+    private const float SoftAmplitude = 7000;
+
+    // wave shape
+    private const float ThinPulse = 0.25f;
+    private const float SquarePulse = 0.5f;
+
+    // notes
+    private const float NoteE5 = 659f, NoteB5 = 988f, NoteE6 = 1319f;
+    private const float ShortNote = 0.035f, MediumNote = 0.05f, LongNote = 0.09f;
+
+    // how loud each one plays
+    private const float TickVolume = 1f;
+    private const float BlipVolume = 0.5f;
+
+    private static readonly SoundEffect Tick = Make(ThinPulse, LoudAmplitude, (NoteE6, ShortNote));                      // hover: one tiny pip
+    private static readonly SoundEffect Blip = Make(SquarePulse, SoftAmplitude, (NoteE5, MediumNote), (NoteB5, LongNote)); // press: two notes going up
+
+    public static void PlayTick()
+    {
+        Play(Tick, TickVolume);
+    }
+
+    public static void PlayBlip()
+    {
+        Play(Blip, BlipVolume);
+    }
+
+    private static void Play(SoundEffect sound, float volume)
+    {
+        if (sound == null || !GameSession.SfxEnabled) return;
+        sound.Play(volume, NoPitchChange, CenterPan);
+    }
+
+    private static int SamplesIn(float seconds)
+    {
+        return (int)(SampleRate * seconds);
+    }
 
     // builds a short beep from notes: pulse wave + quick fade + a bit of smoothing
-    private static SoundEffect MakePips(float duty, float amplitude, params (float Frequency, float Seconds)[] notes)
+    private static SoundEffect Make(float pulse, float amplitude, params (float Frequency, float Seconds)[] notes)
     {
-        const int rate = 44100;
-        int total = 0;
-        foreach (var note in notes) total += (int)(rate * note.Seconds);
+        int totalSamples = 0;
+        foreach (var note in notes) totalSamples += SamplesIn(note.Seconds);
 
-        byte[] data = new byte[total * 2];
+        byte[] data = new byte[totalSamples * BytesPerSample];
         int position = 0;
-        float phase = 0, soft = 0;
+        float phase = 0, smooth = 0;
 
-        foreach (var (frequency, seconds) in notes)
+        foreach (var note in notes)
         {
-            int count = (int)(rate * seconds);
+            int count = SamplesIn(note.Seconds);
+
             for (int i = 0; i < count; i++, position++)
             {
-                float t = i / (float)rate;
-                float envelope = MathF.Min(t / 0.002f, 1f) * MathF.Exp(-4f * i / count);
+                float time = i / (float)SampleRate;
+                float envelope = MathF.Min(time / AttackSeconds, 1f) * MathF.Exp(-DecayStrength * i / count);
 
-                phase = (phase + frequency / rate) % 1f;
-                float wave = phase < duty ? 1f : -1f;
-                soft += 0.35f * (wave - soft); // low-pass so it's less harsh
+                phase = (phase + note.Frequency / SampleRate) % 1f;
+                float wave = phase < pulse ? 1f : -1f;
+                smooth += Smoothing * (wave - smooth);
 
-                short sample = (short)(soft * envelope * amplitude);
-                BitConverter.GetBytes(sample).CopyTo(data, position * 2);
+                short sample = (short)(smooth * envelope * amplitude);
+                BitConverter.GetBytes(sample).CopyTo(data, position * BytesPerSample);
             }
         }
 
-        try { return new SoundEffect(data, rate, AudioChannels.Mono); }
+        try { return new SoundEffect(data, SampleRate, AudioChannels.Mono); }
         catch (Exception) { return null; }
     }
 }

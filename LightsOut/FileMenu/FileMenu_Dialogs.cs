@@ -9,6 +9,14 @@ namespace LightsOut.Scripts.Screens.File_menu;
 // base class of every file menu screen. Tab/arrows move, Enter presses, mouse works too
 public class Dialog
 {
+    protected const int Forward = 1;
+    protected const int Backward = -1;
+    protected const char Backspace = '\b';
+
+    private const int BarHeight = 16;
+    private const int MessageX = 16;
+    private const int MessageStartY = 8;
+
     protected readonly MenuUI Ui;
     protected readonly ContainerRuntime Layer;
     protected readonly List<MenuButton> Buttons = new(); // keyboard order
@@ -21,20 +29,30 @@ public class Dialog
     private KeyboardState _keys;
     private Vector2 _lastMouse;
 
-    public string Message { set => _message.Text = value; }
-    protected int MessageY { set => _message.Y = value; }
+    public string Message
+    {
+        set { _message.Text = value; }
+    }
+
+    protected int MessageY
+    {
+        set { _message.Y = value; }
+    }
 
     public Dialog(MenuUI ui)
     {
         Ui = ui;
         Layer = ui.AddLayer();
         Layer.Visible = false;
-        _message = MenuUI.AddText(Layer, "", 16, 8);
+        _message = MenuUI.AddText(Layer, "", MessageX, MessageStartY);
     }
 
     // ------------------------------------------------------------ adding buttons
-    public MenuButton AddBar(string text, int x, int y, int width, Action onClick) =>
-        Add(new MenuButton(Layer, new Rectangle(x, y, width, 16), text, true, onClick));
+    public MenuButton AddBar(string text, int x, int y, int width, Action onClick)
+    {
+        Rectangle area = new Rectangle(x, y, width, BarHeight);
+        return Add(new MenuButton(Layer, area, text, true, onClick));
+    }
 
     protected MenuButton Add(MenuButton button)
     {
@@ -44,7 +62,10 @@ public class Dialog
 
     // ------------------------------------------------------------ open / close
     // panel size, override for smaller popups
-    public virtual Point PanelSize => new Point(300, 132);
+    public virtual Point PanelSize
+    {
+        get { return new Point(MenuUI.DefaultWidth, MenuUI.DefaultHeight); }
+    }
 
     public virtual void Open()
     {
@@ -57,7 +78,10 @@ public class Dialog
         Refresh(0);
     }
 
-    public void Hide() => Layer.Visible = false;
+    public void Hide()
+    {
+        Layer.Visible = false;
+    }
 
     // ------------------------------------------------------------ every frame
     public void Update(float seconds)
@@ -66,22 +90,39 @@ public class Dialog
         _keys = Keyboard.GetState();
 
         HandleMoveKeys(before);
-        if (JustPressed(Keys.Back, before)) Typed('\b');
+        if (JustPressed(Keys.Back, before)) Typed(Backspace);
 
         if (JustPressed(Keys.Enter, before)) Enter();
         else Refresh(seconds);
     }
 
-    private bool JustPressed(Keys key, KeyboardState before) => _keys.IsKeyDown(key) && before.IsKeyUp(key);
+    private bool JustPressed(Keys key, KeyboardState before)
+    {
+        return _keys.IsKeyDown(key) && before.IsKeyUp(key);
+    }
 
     private void HandleMoveKeys(KeyboardState before)
     {
-        if (JustPressed(Keys.Tab, before)) { Active = true; Move(_keys.IsKeyDown(Keys.LeftShift) ? -1 : 1); }
-        if (JustPressed(Keys.Down, before)) { Active = true; Move(Columns); }
-        if (JustPressed(Keys.Up, before)) { Active = true; Move(-Columns); }
+        if (JustPressed(Keys.Tab, before))
+        {
+            Active = true;
+            Move(_keys.IsKeyDown(Keys.LeftShift) ? Backward : Forward);
+        }
 
-        bool rightWorked = JustPressed(Keys.Right, before) && Side(1);
-        bool leftWorked = JustPressed(Keys.Left, before) && Side(-1);
+        if (JustPressed(Keys.Down, before))
+        {
+            Active = true;
+            Move(Columns);
+        }
+
+        if (JustPressed(Keys.Up, before))
+        {
+            Active = true;
+            Move(-Columns);
+        }
+
+        bool rightWorked = JustPressed(Keys.Right, before) && Side(Forward);
+        bool leftWorked = JustPressed(Keys.Left, before) && Side(Backward);
         if (rightWorked || leftWorked) Active = true;
     }
 
@@ -101,17 +142,26 @@ public class Dialog
             bool mouseIsOver = Buttons[i].Animate(seconds, Ui, isSelected);
             mouseOverAButton |= mouseIsOver;
 
-            if (mouseIsOver && mouseMoved) { Field = i; Active = true; }
+            if (mouseIsOver && mouseMoved)
+            {
+                Field = i;
+                Active = true;
+            }
         }
         Mouse.SetCursor(mouseOverAButton ? MouseCursor.Hand : MouseCursor.Arrow);
     }
 
     // ------------------------------------------------------------ child dialogs override these
-    public virtual void Typed(char letter) { }                // '\b' = Backspace
-    protected virtual void Enter() => Buttons[Field].Press();
-    protected virtual void Show() { }                         // refresh texts every frame
+    public virtual void Typed(char letter) { }   // Backspace = '\b'
 
-    // Left (-1) / Right (+1), true if it did something
+    protected virtual void Enter()
+    {
+        Buttons[Field].Press();
+    }
+
+    protected virtual void Show() { }            // refresh texts every frame
+
+    // Left (Backward) / Right (Forward), true if it did something
     protected virtual bool Side(int direction)
     {
         if (Columns <= 1) return false;

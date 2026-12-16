@@ -11,11 +11,14 @@ public enum Difficulty { Easy, Normal, Hard }
 // holds what the player picked, shared by everything
 public static class GameSession
 {
+    private const float StartMusicVolume = 0.5f;
+    private const float StartSfxVolume = 1f;
+
     public static int Seed { get; set; }
     public static Difficulty Difficulty { get; set; } = Difficulty.Normal;
     public static string SaveName { get; set; } = "";
-    public static float MusicVolume { get; set; } = 0.5f;
-    public static float SfxVolume { get; set; } = 1f;
+    public static float MusicVolume { get; set; } = StartMusicVolume;
+    public static float SfxVolume { get; set; } = StartSfxVolume;
 
     // on/off switches from the Settings page
     public static bool SfxEnabled { get; set; } = true;
@@ -37,8 +40,16 @@ public record SaveInfo(int Seed, Difficulty Difficulty, DateTime Saved);
 // saves are json files in %AppData%\LightsOut\Saves\<name>.json
 public static class SaveStorage
 {
+    public const string DefaultName = "Save";
+
+    private const string GameFolder = "LightsOut";
+    private const string SavesFolder = "Saves";
+    private const string FileExtension = ".json";
+    private const string SearchPattern = "*" + FileExtension;
+    private const int FirstDuplicateNumber = 2; // taken names become Name2, Name3...
+
     private static readonly string Root = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "LightsOut", "Saves");
+        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), GameFolder, SavesFolder);
 
     private static readonly JsonSerializerOptions Json = new()
     {
@@ -53,15 +64,14 @@ public static class SaveStorage
         public Difficulty Difficulty { get; set; } = Difficulty.Normal;
     }
 
-    private static string FilePath(string name) => Path.Combine(Root, name + ".json");
-
+    // ------------------------------------------------------------ public
     // list of save names, newest first
     public static string[] ListSaves()
     {
-        Try(() => Directory.CreateDirectory(Root));
+        CreateFolder();
         if (!Directory.Exists(Root)) return Array.Empty<string>();
 
-        return Directory.GetFiles(Root, "*.json")
+        return Directory.GetFiles(Root, SearchPattern)
             .OrderByDescending(File.GetLastWriteTime)
             .Select(Path.GetFileNameWithoutExtension)
             .ToArray();
@@ -70,19 +80,15 @@ public static class SaveStorage
     // makes a new save, adds a number if the name is taken
     public static SaveData Create(string name, int seed, Difficulty difficulty)
     {
-        Try(() => Directory.CreateDirectory(Root));
-        string free = FreeName(name, "Save", n => File.Exists(FilePath(n)));
-
-        var file = new SaveFile { Seed = seed, Difficulty = difficulty };
-        Try(() => File.WriteAllText(FilePath(free), JsonSerializer.Serialize(file, Json)));
-        return new SaveData(free, seed, difficulty);
+        string freeName = FreeName(name);
+        WriteFile(freeName, seed, difficulty);
+        return new SaveData(freeName, seed, difficulty);
     }
 
     // reads a save, defaults if the file is bad
     public static SaveData Load(string name)
     {
-        SaveFile file = new SaveFile();
-        Try(() => file = JsonSerializer.Deserialize<SaveFile>(File.ReadAllText(FilePath(name)), Json) ?? file);
+        SaveFile file = ReadFile(name);
         return new SaveData(name, file.Seed, file.Difficulty);
     }
 
@@ -96,26 +102,65 @@ public static class SaveStorage
     // writes a save again (same name), used by Save in the pause menu. Updates the "Saved" time
     public static void Save(string name, int seed, Difficulty difficulty)
     {
-        Try(() => Directory.CreateDirectory(Root));
-        var file = new SaveFile { Seed = seed, Difficulty = difficulty };
-        Try(() => File.WriteAllText(FilePath(name), JsonSerializer.Serialize(file, Json)));
+        WriteFile(name, seed, difficulty);
     }
 
-    public static void Delete(string name) => Try(() => File.Delete(FilePath(name)));
-
-    // file errors just return false, no crash
-    private static bool Try(Action action)
+    public static void Delete(string name)
     {
-        try { action(); return true; }
-        catch (Exception) { return false; }
+        try { File.Delete(FilePath(name)); }
+        catch (Exception) { } // file errors are ignored, no crash
     }
 
-    // taken names become Name2, Name3...
-    private static string FreeName(string name, string fallback, Func<string, bool> taken)
+    // ------------------------------------------------------------ private
+    private static string FilePath(string name)
     {
-        string baseName = name.Trim().Length > 0 ? name.Trim() : fallback;
-        string result = baseName;
-        for (int number = 2; taken(result); number++) result = baseName + number;
-        return result;
+        return Path.Combine(Root, name + FileExtension);
+    }
+
+    private static void CreateFolder()
+    {
+        try { Directory.CreateDirectory(Root); }
+        catch (Exception) { }
+    }
+
+    private static void WriteFile(string name, int seed, Difficulty difficulty)
+    {
+        CreateFolder();
+        SaveFile file = new SaveFile { Seed = seed, Difficulty = difficulty };
+
+        try { File.WriteAllText(FilePath(name), JsonSerializer.Serialize(file, Json)); }
+        catch (Exception) { }
+    }
+
+    private static SaveFile ReadFile(string name)
+    {
+        try
+        {
+            string text = File.ReadAllText(FilePath(name));
+            return JsonSerializer.Deserialize<SaveFile>(text, Json) ?? new SaveFile();
+        }
+        catch (Exception)
+        {
+            return new SaveFile();
+        }
+    }
+
+    private static bool NameIsTaken(string name)
+    {
+        return File.Exists(FilePath(name));
+    }
+
+    // empty name becomes "Save", taken names become Name2, Name3...
+    private static string FreeName(string name)
+    {
+        string trimmed = name.Trim();
+        string baseName = trimmed == "" ? DefaultName : trimmed;
+        string freeName = baseName;
+
+        for (int number = FirstDuplicateNumber; NameIsTaken(freeName); number++)
+        {
+            freeName = baseName + number;
+        }
+        return freeName;
     }
 }

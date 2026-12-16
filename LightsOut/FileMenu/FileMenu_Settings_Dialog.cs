@@ -24,10 +24,10 @@ public class OptionsDialog : Dialog
         for (int row = 0; row < RowCount; row++)
         {
             int y = 34 + row * 28;
-            _rows[row] = Add(new MenuButton(Layer, new Rectangle(10, y, 130, 20), "", false, () => { }));
+            _rows[row] = Add(new MenuButton(Layer, new Rectangle(10, y, 130, 20), "", false, DoNothing));
             _sliders[row] = MakeSlider(y, row);
         }
-        AddBar("Back", 16, 100, 120, () => Back?.Invoke());
+        AddBar("Back", 16, 100, 120, GoBack);
     }
 
     private Slider MakeSlider(int y, int row)
@@ -35,16 +35,57 @@ public class OptionsDialog : Dialog
         var slider = new Slider { Minimum = 0, Maximum = 1, SmallChange = 0.1, LargeChange = 0.2, X = 150, Y = y, Width = 130 };
 
         // every change (also while dragging), no sound
-        slider.ValueChanged += (_, _) => ApplyVolume(row, (float)slider.Value);
+        SliderRow handler = new SliderRow(this, slider, row);
+        slider.ValueChanged += handler.OnValueChanged;
 
         // once when finished: play the sound
-        slider.ValueChangeCompleted += (_, _) => MenuButton.PlayBlip();
+        slider.ValueChangeCompleted += handler.OnChangeFinished;
 
         // hovering selects the row
-        slider.Visual.RollOn += (_, _) => { Field = row; Active = true; };
+        slider.Visual.RollOn += handler.OnHover;
 
         Layer.Children.Add(slider.Visual);
         return slider;
+    }
+
+    private void DoNothing()
+    {
+    }
+
+    private void GoBack()
+    {
+        Back?.Invoke();
+    }
+
+    // handles the events of one slider
+    private class SliderRow
+    {
+        private readonly OptionsDialog _dialog;
+        private readonly Slider _slider;
+        private readonly int _row;
+
+        public SliderRow(OptionsDialog dialog, Slider slider, int row)
+        {
+            _dialog = dialog;
+            _slider = slider;
+            _row = row;
+        }
+
+        public void OnValueChanged(object sender, EventArgs e)
+        {
+            ApplyVolume(_row, (float)_slider.Value);
+        }
+
+        public void OnChangeFinished(object sender, EventArgs e)
+        {
+            MenuButton.PlayBlip();
+        }
+
+        public void OnHover(object sender, EventArgs e)
+        {
+            _dialog.Field = _row;
+            _dialog.Active = true;
+        }
     }
 
     private static void ApplyVolume(int row, float value)
@@ -82,9 +123,8 @@ public class OptionsDialog : Dialog
     {
         for (int row = 0; row < RowCount; row++)
         {
-            string name = row == MusicRow ? "Music : " : "SFX : ";
-            int percent = (int)Math.Round(_sliders[row].Value * 100);
-            _rows[row].Text = name + percent + "%";
+            string name = row == MusicRow ? "Music" : "SFX";
+            _rows[row].Text = $"{name} : {Math.Round(_sliders[row].Value * 100)}%";
 
             bool isSelected = Active && Field == row;
             if (_sliders[row].IsFocused != isSelected) _sliders[row].IsFocused = isSelected;

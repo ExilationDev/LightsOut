@@ -6,15 +6,14 @@ using Microsoft.Xna.Framework.Graphics;
 
 namespace LightsOut.Scripts.Screens.Art_menu;
 
-// animates the starting screen background
-// the frames are side by side in one PNG (made from starting_screen.aseprite)
-// it draws the current frame itself, behind the Gum elements, and hides the still picture from Gum
-// if the PNG is missing, Gum's still picture stays and the console says where it looked
+// Animates the menu background. The frames are side by side in one PNG.
+// If the PNG is missing, Gum's still picture stays.
 public class BackgroundAnimation
 {
-    private readonly GraphicalUiElement _stillPicture; // the picture in the gum project, replaced by the animation
+    private readonly GraphicalUiElement _stillPicture;
     private readonly int _frameWidth;
     private readonly float _frameSeconds;
+
     private Texture2D _sheet;
     private int _frameCount;
     private int _frame;
@@ -27,55 +26,106 @@ public class BackgroundAnimation
         _frameWidth = frameWidth;
         _frameSeconds = frameSeconds;
 
-        string path = Array.Find(sheetPaths, File.Exists);
-        if (path == null)
-        {
-            Console.WriteLine("[BackgroundAnimation] starting_screen_sheet.png not found, background stays still. Looked in:");
-            foreach (string tried in sheetPaths) Console.WriteLine("    " + tried);
-            return;
-        }
-
-        using (FileStream stream = File.OpenRead(path)) _sheet = Texture2D.FromStream(device, stream);
-        _frameCount = Math.Max(1, _sheet.Width / frameWidth);
-
-        if (_stillPicture != null) _stillPicture.Visible = false;
-        Console.WriteLine($"[BackgroundAnimation] playing {_frameCount} frames from {path}");
+        LoadSheet(device, sheetPaths);
     }
 
     // call every frame
     public void Update(float seconds)
     {
-        if (_sheet == null || _frameCount <= 1 || _frameSeconds <= 0) return;
+        if (_sheet == null || _frameCount <= 1 || _frameSeconds <= 0)
+        {
+            return;
+        }
 
-        _time = (_time + seconds) % (_frameSeconds * _frameCount);
+        float loopSeconds = _frameSeconds * _frameCount;
+        _time = (_time + seconds) % loopSeconds;
         _frame = Math.Min((int)(_time / _frameSeconds), _frameCount - 1);
     }
 
-    // draws the current frame where the still picture was (scale = zoom of the picture being drawn into)
-    // call it before drawing Gum so the signs and buttons are on top
+    // call before drawing Gum so the signs and buttons are on top
     public void Draw(SpriteBatch batch, int scale, Rectangle wholePicture)
     {
-        if (_sheet == null) return;
-
-        Rectangle target = wholePicture;
-        if (_stillPicture != null)
+        if (_sheet == null)
         {
-            float width = _stillPicture.AbsoluteRight - _stillPicture.AbsoluteLeft;
-            float height = _stillPicture.AbsoluteBottom - _stillPicture.AbsoluteTop;
-            if (width > 0 && height > 0)
-            {
-                target = new Rectangle(
-                    (int)MathF.Round(_stillPicture.AbsoluteLeft * scale),
-                    (int)MathF.Round(_stillPicture.AbsoluteTop * scale),
-                    (int)MathF.Round(width * scale),
-                    (int)MathF.Round(height * scale));
-            }
+            return;
         }
 
+        Rectangle target = GetTargetArea(scale, wholePicture);
         Rectangle source = new Rectangle(_frame * _frameWidth, 0, _frameWidth, _sheet.Height);
 
         batch.Begin(blendState: BlendState.NonPremultiplied, samplerState: SamplerState.PointClamp);
         batch.Draw(_sheet, target, source, Color.White);
         batch.End();
+    }
+
+    private void LoadSheet(GraphicsDevice device, string[] sheetPaths)
+    {
+        string path = FindFirstExistingFile(sheetPaths);
+
+        if (path == null)
+        {
+            PrintMissingSheet(sheetPaths);
+            return;
+        }
+
+        using (FileStream stream = File.OpenRead(path))
+        {
+            _sheet = Texture2D.FromStream(device, stream);
+        }
+
+        _frameCount = Math.Max(1, _sheet.Width / _frameWidth);
+
+        if (_stillPicture != null)
+        {
+            _stillPicture.Visible = false;
+        }
+
+        Console.WriteLine($"[BackgroundAnimation] playing {_frameCount} frames from {path}");
+    }
+
+    private string FindFirstExistingFile(string[] paths)
+    {
+        foreach (string path in paths)
+        {
+            if (File.Exists(path))
+            {
+                return path;
+            }
+        }
+
+        return null;
+    }
+
+    private void PrintMissingSheet(string[] triedPaths)
+    {
+        Console.WriteLine("[BackgroundAnimation] starting_screen_sheet.png not found, background stays still. Looked in:");
+
+        foreach (string path in triedPaths)
+        {
+            Console.WriteLine("    " + path);
+        }
+    }
+
+    // the frame goes where the still picture was
+    private Rectangle GetTargetArea(int scale, Rectangle wholePicture)
+    {
+        if (_stillPicture == null)
+        {
+            return wholePicture;
+        }
+
+        float width = _stillPicture.AbsoluteRight - _stillPicture.AbsoluteLeft;
+        float height = _stillPicture.AbsoluteBottom - _stillPicture.AbsoluteTop;
+
+        if (width <= 0 || height <= 0)
+        {
+            return wholePicture;
+        }
+
+        return new Rectangle(
+            (int)MathF.Round(_stillPicture.AbsoluteLeft * scale),
+            (int)MathF.Round(_stillPicture.AbsoluteTop * scale),
+            (int)MathF.Round(width * scale),
+            (int)MathF.Round(height * scale));
     }
 }

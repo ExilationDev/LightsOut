@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using Gum;
 using Gum.Wireframe;
+using LightsOut.Scripts.Screens.Art_menu;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using MonoGameLibrary;
@@ -10,11 +11,11 @@ using RenderingLibrary;
 
 using BlendState = Microsoft.Xna.Framework.Graphics.BlendState;
 
-namespace LightsOut.Scripts.Screens.Art_menu;
+namespace LightsOut.Scripts.Screens;
 
 // the art main menu (Gum/MainMenu.gumx), loads the pages and shows one at a time
 // draws into a render target with whole-number zoom, then stretches it over the window
-public class MainMenu
+public class MainMenu_Screen
 {
     private readonly Game _game;
     private readonly GameConfig _config;
@@ -40,7 +41,7 @@ public class MainMenu
         get { return GumService.Default; }
     }
 
-    public MainMenu(Game game, GameConfig config, Action onNewGame, Action onLoadGame, Action onQuit)
+    public MainMenu_Screen(Game game, GameConfig config, Action onNewGame, Action onLoadGame, Action onQuit)
     {
         _game = game;
         _config = config;
@@ -98,20 +99,11 @@ public class MainMenu
             Path.Combine(AppContext.BaseDirectory, "Content", sheetName),
             Path.Combine(AppContext.BaseDirectory, sheetName));
 
-        _pages[SignNames.NewGame] = CreateNewGamePage(screens[SignNames.NewGame]);
-        _pages[SignNames.LoadGame] = CreateLoadGamePage(screens[SignNames.LoadGame]);
+        _pages[SignNames.NewGame] = new NewGamePage(this, screens[SignNames.NewGame]);
+        _pages[SignNames.LoadGame] = new LoadGamePage(this, screens[SignNames.LoadGame]);
         _pages[SignNames.Settings] = new SettingsPage(this, screens[SignNames.Settings]);
-        _pages[SignNames.Quit] = CreateQuitPage(screens[SignNames.Quit]);
+        _pages[SignNames.Quit] = new QuitPage(this, screens[SignNames.Quit]);
     }
-
-    private MainMenu_Pages CreateNewGamePage(GraphicalUiElement element) =>
-        new ButtonPage(this, element, ("NewGameYes", StartNewGame), ("NewGameBack", GoHome));
-
-    private MainMenu_Pages CreateLoadGamePage(GraphicalUiElement element) =>
-        new ButtonPage(this, element, ("LoadGameBack", GoHome));
-
-    private MainMenu_Pages CreateQuitPage(GraphicalUiElement element) =>
-        new ButtonPage(this, element, ("QuitNope", GoHome), ("QuitYes", QuitGame));
 
     public void Show()
     {
@@ -159,7 +151,11 @@ public class MainMenu
 
         _pointer.Update(GetPictureArea(), _designWidth, _designHeight);
         _current.Update(_pointer);
-        _background?.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
+
+        if (_background != null)
+        {
+            _background.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
+        }
     }
 
     // used instead of GumService.Draw()
@@ -178,7 +174,11 @@ public class MainMenu
         device.SetRenderTarget(_picture);
         device.Clear(Color.Black);
 
-        _background?.Draw(_batch, _scale, new Rectangle(0, 0, _picture.Width, _picture.Height));
+        if (_background != null)
+        {
+            Rectangle wholePicture = new Rectangle(0, 0, _picture.Width, _picture.Height);
+            _background.Draw(_batch, _scale, wholePicture);
+        }
 
         SystemManagers.Default.Renderer.Camera.Zoom = _scale;
         GumUI.Draw();
@@ -254,7 +254,7 @@ public class MainMenu
         _current.Show();
     }
 
-    private void GoHome()
+    public void GoHome()
     {
         GoTo(SignNames.Home);
     }

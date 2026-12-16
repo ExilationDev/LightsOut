@@ -46,13 +46,13 @@ public class MenuPointer
     {
         bool down = mouse.LeftButton == ButtonState.Pressed;
 
-        if (down == false)
+        if (!down)
         {
             _ignoreClicks = false;
         }
 
-        bool justPressed = down && _wasDown == false;
-        Clicked = justPressed && _ignoreClicks == false;
+        bool justPressed = down && !_wasDown;
+        Clicked = justPressed && !_ignoreClicks;
         _wasDown = down;
     }
 

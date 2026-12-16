@@ -16,7 +16,7 @@ public class MenuUI
 {
     public static readonly Color Grey = new Color(35, 35, 35);
 
-    private const int DefaultWidth = 300, DefaultHeight = 132;
+    public const int DefaultWidth = 300, DefaultHeight = 132;
 
     public Vector2 MousePoint { get; private set; } // mouse position relative to the panel
     public bool MouseDown { get; private set; }
@@ -42,14 +42,11 @@ public class MenuUI
     {
         if (width == _width && height == _height) return;
 
-        _width = width;
-        _height = height;
-        _panel.Width = width;
-        _panel.Height = height;
+        (_width, _height) = (width, height);
+        _panel.Width = _background.Width = width;
+        _panel.Height = _background.Height = height;
         _border.Width = width + 2;
         _border.Height = height + 2;
-        _background.Width = width;
-        _background.Height = height;
         Update();
     }
 
@@ -86,8 +83,10 @@ public class MenuUI
         return layer;
     }
 
-    public static ContainerRuntime Box(int x, int y, int width, int height) =>
-        new ContainerRuntime { X = x, Y = y, Width = width, Height = height };
+    public static ContainerRuntime Box(int x, int y, int width, int height)
+    {
+        return new ContainerRuntime { X = x, Y = y, Width = width, Height = height };
+    }
 
     public static ColoredRectangleRuntime AddRect(GraphicalUiElement parent, int x, int y, int width, int height, Color color)
     {

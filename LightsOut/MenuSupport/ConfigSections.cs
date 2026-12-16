@@ -1,4 +1,4 @@
-namespace LightsOut.Scripts;
+namespace LightsOut.MenuSupport;
 
 // Mga parte sa GameConfig. Parehas ang defaults sa config/game.json.
 

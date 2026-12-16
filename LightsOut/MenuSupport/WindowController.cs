@@ -4,7 +4,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using XnaInput = Microsoft.Xna.Framework.Input;
 
-namespace LightsOut.Scripts;
+namespace LightsOut.MenuSupport;
 
 // handles window size and borderless fullscreen (F11, Alt+Enter, maximize button)
 public class WindowController
