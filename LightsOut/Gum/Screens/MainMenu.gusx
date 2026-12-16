@@ -1295,63 +1295,6 @@
     <Variable Type="float" Name="SETTINGSButton.Y" Category="Position" SetsValue="true">
       <Value xsi:type="xsd:float">71</Value>
     </Variable>
-    <Variable Type="int" Name="StartingScreenBackground.Alpha" SetsValue="true">
-      <Value xsi:type="xsd:int">255</Value>
-    </Variable>
-    <Variable Type="Blend" Name="StartingScreenBackground.Blend" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="int" Name="StartingScreenBackground.Blue" SetsValue="true">
-      <Value xsi:type="xsd:int">255</Value>
-    </Variable>
-    <Variable Type="int" Name="StartingScreenBackground.Green" SetsValue="true">
-      <Value xsi:type="xsd:int">255</Value>
-    </Variable>
-    <Variable Type="float" Name="StartingScreenBackground.Height" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">108</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="StartingScreenBackground.HeightUnits" SetsValue="true">
-      <Value xsi:type="xsd:int">6</Value>
-    </Variable>
-    <Variable Type="string" Name="StartingScreenBackground.Parent" Category="Parent" SetsValue="true">
-      <Value xsi:type="xsd:string">MainMenuScreen</Value>
-    </Variable>
-    <Variable Type="int" Name="StartingScreenBackground.Red" SetsValue="true">
-      <Value xsi:type="xsd:int">255</Value>
-    </Variable>
-    <Variable Type="string" Name="StartingScreenBackground.SourceFile" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:string">../Content/ui/starting_screen.png</Value>
-    </Variable>
-    <Variable Type="TextureAddress" Name="StartingScreenBackground.TextureAddress" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:int">1</Value>
-    </Variable>
-    <Variable Type="int" Name="StartingScreenBackground.TextureHeight" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:int">108</Value>
-    </Variable>
-    <Variable Type="int" Name="StartingScreenBackground.TextureLeft" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="int" Name="StartingScreenBackground.TextureTop" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:int">0</Value>
-    </Variable>
-    <Variable Type="int" Name="StartingScreenBackground.TextureWidth" Category="Source" SetsValue="true">
-      <Value xsi:type="xsd:int">191</Value>
-    </Variable>
-    <Variable Type="bool" Name="StartingScreenBackground.Visible" SetsValue="true">
-      <Value xsi:type="xsd:boolean">true</Value>
-    </Variable>
-    <Variable Type="float" Name="StartingScreenBackground.Width" Category="Dimensions" SetsValue="true">
-      <Value xsi:type="xsd:float">191</Value>
-    </Variable>
-    <Variable Type="DimensionUnitType" Name="StartingScreenBackground.WidthUnits" SetsValue="true">
-      <Value xsi:type="xsd:int">6</Value>
-    </Variable>
-    <Variable Type="float" Name="StartingScreenBackground.X" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">3</Value>
-    </Variable>
-    <Variable Type="float" Name="StartingScreenBackground.Y" Category="Position" SetsValue="true">
-      <Value xsi:type="xsd:float">1.3333336</Value>
-    </Variable>
     <Variable Type="Blend" Name="TitleLetter0.Blend" Category="Rendering" SetsValue="true" />
     <Variable Type="float" Name="TitleLetter0.Height" Category="Dimensions" SetsValue="true">
       <Value xsi:type="xsd:float">14</Value>
@@ -1579,7 +1522,6 @@
     </Variable>
   </State>
   <Instance Name="MainMenuScreen" BaseType="Container" />
-  <Instance Name="StartingScreenBackground" BaseType="Sprite" />
   <Instance Name="TitleLetter0" BaseType="Sprite" />
   <Instance Name="TitleLetter1" BaseType="Sprite" />
   <Instance Name="TitleLetter2" BaseType="Sprite" />

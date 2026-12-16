@@ -6,12 +6,12 @@ using MonoGameGum.GueDeriving;
 
 namespace LightsOut.Scripts.Screens.File_menu;
 
-// base class for every file menu screen (keyboard + mouse handling)
+// base class of every file menu screen. Tab/arrows move, Enter presses, mouse works too
 public class Dialog
 {
     protected readonly MenuUI Ui;
     protected readonly ContainerRuntime Layer;
-    protected readonly List<MenuButton> Buttons = new(); // order = keyboard order
+    protected readonly List<MenuButton> Buttons = new(); // keyboard order
     protected int Field;       // which button is selected
     protected int Columns = 1; // buttons per row
     protected float Seconds;   // last frame time
@@ -32,6 +32,7 @@ public class Dialog
         _message = MenuUI.AddText(Layer, "", 16, 8);
     }
 
+    // ------------------------------------------------------------ adding buttons
     public MenuButton AddBar(string text, int x, int y, int width, Action onClick) =>
         Add(new MenuButton(Layer, new Rectangle(x, y, width, 16), text, true, onClick));
 
@@ -41,7 +42,8 @@ public class Dialog
         return button;
     }
 
-    // panel size, override for a smaller popup
+    // ------------------------------------------------------------ open / close
+    // panel size, override for smaller popups
     public virtual Point PanelSize => new Point(300, 132);
 
     public virtual void Open()
@@ -57,6 +59,7 @@ public class Dialog
 
     public void Hide() => Layer.Visible = false;
 
+    // ------------------------------------------------------------ every frame
     public void Update(float seconds)
     {
         KeyboardState before = _keys;
@@ -69,7 +72,6 @@ public class Dialog
         else Refresh(seconds);
     }
 
-    // true only on the frame the key goes down
     private bool JustPressed(Keys key, KeyboardState before) => _keys.IsKeyDown(key) && before.IsKeyUp(key);
 
     private void HandleMoveKeys(KeyboardState before)
@@ -83,7 +85,7 @@ public class Dialog
         if (rightWorked || leftWorked) Active = true;
     }
 
-    // updates texts then animates all buttons
+    // update texts then animate all buttons
     private void Refresh(float seconds)
     {
         Seconds = seconds;
@@ -104,12 +106,12 @@ public class Dialog
         Mouse.SetCursor(mouseOverAButton ? MouseCursor.Hand : MouseCursor.Arrow);
     }
 
-    // child dialogs override these
-    public virtual void Typed(char letter) { }
+    // ------------------------------------------------------------ child dialogs override these
+    public virtual void Typed(char letter) { }                // '\b' = Backspace
     protected virtual void Enter() => Buttons[Field].Press();
-    protected virtual void Show() { }
+    protected virtual void Show() { }                         // refresh texts every frame
 
-    // left (-1) / right (+1), true if something happened
+    // Left (-1) / Right (+1), true if it did something
     protected virtual bool Side(int direction)
     {
         if (Columns <= 1) return false;
@@ -117,7 +119,7 @@ public class Dialog
         return true;
     }
 
-    // go to the next visible button
+    // go to next button, skip hidden ones
     protected virtual void Move(int step)
     {
         do Field = (Field + step + Buttons.Count) % Buttons.Count;

@@ -21,6 +21,12 @@ public static class GameSession
     public static bool SfxEnabled { get; set; } = true;
     public static bool MusicEnabled { get; set; } = true;
     public static bool VfxEnabled { get; set; } = true;
+
+    // writes the current save file again (same name, seed and difficulty)
+    public static void SaveNow()
+    {
+        if (SaveName != "") SaveStorage.Save(SaveName, Seed, Difficulty);
+    }
 }
 
 public record SaveData(string Name, int Seed, Difficulty Difficulty);
@@ -85,6 +91,14 @@ public static class SaveStorage
     {
         SaveData data = Load(name);
         return new SaveInfo(data.Seed, data.Difficulty, File.GetLastWriteTime(FilePath(name)));
+    }
+
+    // writes a save again (same name), used by Save in the pause menu. Updates the "Saved" time
+    public static void Save(string name, int seed, Difficulty difficulty)
+    {
+        Try(() => Directory.CreateDirectory(Root));
+        var file = new SaveFile { Seed = seed, Difficulty = difficulty };
+        Try(() => File.WriteAllText(FilePath(name), JsonSerializer.Serialize(file, Json)));
     }
 
     public static void Delete(string name) => Try(() => File.Delete(FilePath(name)));

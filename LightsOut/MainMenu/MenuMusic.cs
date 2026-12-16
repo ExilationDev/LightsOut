@@ -7,8 +7,9 @@ using Microsoft.Xna.Framework.Audio;
 
 namespace LightsOut.Scripts;
 
-// menu music generated in code, no audio files
-// slow piano + pad in D minor with echo, loops seamlessly
+// sad cave music for the menus, made in code (no sound files), like the menu beeps
+// slow piano + soft pad in D minor with a long echo, loops seamlessly
+// call Update() every frame: wanted = true fades in, false fades out
 public static class MenuMusic
 {
     private const int SampleRate = 44100;
@@ -23,7 +24,6 @@ public static class MenuMusic
     private static float _fade; // 0 = silent, 1 = full
     private static bool _failed;
 
-    // call every frame, wanted = fade in, not wanted = fade out
     public static void Update(float seconds, bool wanted)
     {
         if (_failed) return;
@@ -31,16 +31,16 @@ public static class MenuMusic
         if (_instance == null)
         {
             if (!wanted) return;
-            _pending ??= Task.Run(Compose);          // compose in background so no lag
+            _pending ??= Task.Run(Compose);          // composed in the background so no lag
             if (!_pending.IsCompleted) return;
-            if (_pending.IsFaulted) { }
+            if (_pending.IsFaulted) {  }
             MakeInstance(_pending.Result);
             if (_instance == null) return;
         }
 
         _fade = MathHelper.Clamp(_fade + (wanted ? 1 : -1) * seconds / FadeSeconds, 0, 1);
 
-        // sfx volume is the master volume, so divide it out
+        // sfx volume is the master volume for all sounds so divide it out of the music
         float master = Math.Max(SoundEffect.MasterVolume, 0.01f);
         _instance.Volume = MathHelper.Clamp((GameSession.MusicEnabled ? GameSession.MusicVolume : 0f) * _fade * Loudness / master, 0, 1);
 
@@ -57,19 +57,20 @@ public static class MenuMusic
             _instance.IsLooped = true;
             _instance.Volume = 0;
             _instance.Play();
-
+            
         }
-        catch (Exception e) { }
+        catch (Exception e) {  }
     }
 
-    // builds the whole loop: Dm - Bb - Gm - Am, 8 seconds each
+    // ------------------------------------------------------------ the music
+    // Dm - Bb - Gm - Am, 8 seconds each chord
     private static byte[] Compose()
     {
         int length = SampleRate * LoopSeconds;
         float[] dry = new float[length];
         const double ChordSeconds = LoopSeconds / 4.0;
 
-        // each chord: bass note + 3 higher notes
+        // bass note + 3 higher notes per chord
         double[][] chords =
         {
             new[] { 73.42, 146.83, 174.61, 220.00 },   // Dm
@@ -84,7 +85,7 @@ public static class MenuMusic
             double start = bar * ChordSeconds;
             double[] chord = chords[bar];
 
-            // pad starts early so chords blend together
+            // pad starts early so chords blend
             for (int note = 0; note < chord.Length; note++)
                 AddPad(dry, start - 2, ChordSeconds + 4, chord[note], note == 0 ? 0.10 : 0.05);
 
@@ -93,7 +94,7 @@ public static class MenuMusic
                 AddPiano(dry, start + step, chord[arpeggio[step]] * 2, 0.05);
         }
 
-        // the lonely melody (time in seconds, frequency)
+        // lonely melody on top
         (double Time, double Frequency)[] melody =
         {
             (0.5, 440.00),  (2.5, 349.23),  (4.5, 293.66),  (6.0, 329.63),
@@ -106,7 +107,7 @@ public static class MenuMusic
         return ToBytes(AddEcho(dry));
     }
 
-    // soft long note that swells in and out, wraps around the loop
+    // soft long note, swells in and out, wraps around the loop
     private static void AddPad(float[] buffer, double startSeconds, double lengthSeconds, double frequency, double volume)
     {
         int start = (int)(startSeconds * SampleRate);
@@ -117,14 +118,14 @@ public static class MenuMusic
             double swell = Math.Sin(Math.PI * n / count);
             swell *= swell;
             double tone = Math.Sin(Tau * frequency * t)
-                        + 0.6 * Math.Sin(Tau * frequency * 1.004 * t)   // tiny detune for warmth
+                        + 0.6 * Math.Sin(Tau * frequency * 1.004 * t)   // tiny detune = warm
                         + 0.2 * Math.Sin(Tau * frequency * 2 * t);
             int index = ((start + n) % buffer.Length + buffer.Length) % buffer.Length;
             buffer[index] += (float)(tone * swell * volume);
         }
     }
 
-    // soft piano note, fast attack and slow fade, tail wraps around the loop
+    // soft piano note, quick attack and slow fade, tail wraps around the loop
     private static void AddPiano(float[] buffer, double startSeconds, double frequency, double volume)
     {
         int start = (int)(startSeconds * SampleRate);
@@ -140,7 +141,7 @@ public static class MenuMusic
         }
     }
 
-    // long echo for the empty cave feel, wraps so the loop stays seamless
+    // long echo = big empty cave, wraps so the loop stays seamless
     private static float[] AddEcho(float[] dry)
     {
         int[] delays = { (int)(0.43 * SampleRate), (int)(0.97 * SampleRate), (int)(1.61 * SampleRate),
@@ -158,7 +159,7 @@ public static class MenuMusic
         return wet;
     }
 
-    // normalize to 80% volume and convert to 16-bit
+    // loudest point = 80% of full scale, then convert to 16-bit
     private static byte[] ToBytes(float[] samples)
     {
         float peak = 0.0001f;

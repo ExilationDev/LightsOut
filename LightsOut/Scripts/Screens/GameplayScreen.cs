@@ -36,9 +36,10 @@ public sealed class GameplayScreen : GameScreen
 
     public int worldSeed = 0;
 
-    // Game1 sets these, used by the pause menu
-    public Action OnEndRun;
     private PauseMenu pauseMenu;
+
+    // Game1 sets this, called by Save and Quit in the pause menu
+    public Action OnSaveAndQuit;
     private KeyboardState previousKeys;
     const int tileSize = 16;
     WorldGeneration worldGeneration;
@@ -86,7 +87,7 @@ public sealed class GameplayScreen : GameScreen
         gameplayDebugUI = new GameplayDebugUI();
         gameplayDebugUI.AddToRoot();
 
-        pauseMenu = new PauseMenu(Game, () => OnEndRun?.Invoke());
+        pauseMenu = new PauseMenu(Game, () => OnSaveAndQuit?.Invoke());
         previousKeys = Keyboard.GetState(); // so a key held from the menu doesn't count
     }
 
@@ -100,10 +101,9 @@ public sealed class GameplayScreen : GameScreen
     {
         float dt = (float)gameTime.ElapsedGameTime.TotalSeconds;
 
-        // Esc (or P) opens/closes the pause menu, the game stands still while it's open
+        // Esc opens/closes the pause menu, the game stands still while it's open
         KeyboardState keys = Keyboard.GetState();
-        bool pausePressed = (keys.IsKeyDown(Keys.Escape) && previousKeys.IsKeyUp(Keys.Escape))
-                         || (keys.IsKeyDown(Keys.P) && previousKeys.IsKeyUp(Keys.P));
+        bool pausePressed = keys.IsKeyDown(Keys.Escape) && previousKeys.IsKeyUp(Keys.Escape);
         previousKeys = keys;
 
         if (pausePressed)

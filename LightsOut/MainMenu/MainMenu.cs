@@ -25,6 +25,7 @@ public class MainMenu
     private readonly Dictionary<string, MainMenu_Pages> _pages = new Dictionary<string, MainMenu_Pages>();
 
     private MainMenu_HomePage _home;
+    private BackgroundAnimation _background;
     private MainMenu_Pages _current;
 
     private RenderTarget2D _picture;
@@ -88,6 +89,15 @@ public class MainMenu
         _home = new MainMenu_HomePage(this, screens[SignNames.Home]);
         _pages[SignNames.Home] = _home;
 
+        // animated background: frames are in starting_screen_sheet.png (put it next to the .gumx)
+        // it draws itself behind the Gum elements, see DrawMenuIntoPicture
+        const string sheetName = "starting_screen_sheet.png";
+        _background = new BackgroundAnimation(_game.GraphicsDevice, _home.Background, 192, _config.Menu.BackgroundFrameSeconds,
+            Path.Combine(AppContext.BaseDirectory, _config.Menu.GumFolder, sheetName),
+            Path.Combine(AppContext.BaseDirectory, "Content", "ui", sheetName),
+            Path.Combine(AppContext.BaseDirectory, "Content", sheetName),
+            Path.Combine(AppContext.BaseDirectory, sheetName));
+
         _pages[SignNames.NewGame] = CreateNewGamePage(screens[SignNames.NewGame]);
         _pages[SignNames.LoadGame] = CreateLoadGamePage(screens[SignNames.LoadGame]);
         _pages[SignNames.Settings] = new SettingsPage(this, screens[SignNames.Settings]);
@@ -149,6 +159,7 @@ public class MainMenu
 
         _pointer.Update(GetPictureArea(), _designWidth, _designHeight);
         _current.Update(_pointer);
+        _background?.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
     }
 
     // used instead of GumService.Draw()
@@ -166,6 +177,8 @@ public class MainMenu
     {
         device.SetRenderTarget(_picture);
         device.Clear(Color.Black);
+
+        _background?.Draw(_batch, _scale, new Rectangle(0, 0, _picture.Width, _picture.Height));
 
         SystemManagers.Default.Renderer.Camera.Zoom = _scale;
         GumUI.Draw();

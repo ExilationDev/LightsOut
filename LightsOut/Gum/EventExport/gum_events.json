@@ -364,6 +364,13 @@
         "ElementType": "Screens",
         "EventType": 6,
         "TimestampUtc": "2026-12-13T10:14:25.9244353Z"
+      },
+      {
+        "NewName": null,
+        "OldName": "MainMenu.Sprite StartingScreenBackground in MainMenu",
+        "ElementType": "Screens",
+        "EventType": 6,
+        "TimestampUtc": "2026-12-16T10:37:20.8735296Z"
       }
     ],
     "c1c224b03cd9bc7b6a86d77f5dace40191766c485cd55dc48caf9ac873335d6f": [

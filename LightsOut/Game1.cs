@@ -33,6 +33,7 @@ public class Game1 : Core
     public Game1() : base(Config.Window.Title, Config.Window.Width, Config.Window.Height, Config.Window.FullScreen)
     {
         Window.AllowUserResizing = Config.Window.AllowUserResizing;
+        ExitOnEscape = false;   // Core quits on Esc by default, we use Esc for the pause menu
         Components.Add(screenManager);
 
         windowController = new WindowController(this, Graphics);
@@ -155,13 +156,13 @@ public class Game1 : Core
         screenManager.ShowScreen(new GameplayScreen(Instance)
         {
             worldSeed = seed,
-            OnEndRun = () => nextStage = Stage.ArtMenu   // pause menu, the save is already deleted
+            OnSaveAndQuit = () => nextStage = Stage.ArtMenu   // pause menu: save is already written, back to the main menu
         });
     }
 
-    // coming back from the game: swap the gameplay screen for an empty one so it stops running
+    // coming back from the game: remove the screens so gameplay stops running (and stops reading Esc)
     private void LeaveGameplay(Stage previous)
     {
-        if (previous == Stage.Gameplay) ;
+        if (previous == Stage.Gameplay) screenManager.ClearScreens();
     }
 }

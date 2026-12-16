@@ -13,8 +13,9 @@ namespace LightsOut.Scripts.Screens.File_menu;
 public class MenuButton
 {
     // retro pip sounds made in code
-    private static readonly SoundEffect TickSound = MakePips(0.25f, (1319f, 0.035f));                  // hover: one tiny pip
-    private static readonly SoundEffect BlipSound = MakePips(0.5f, (659f, 0.05f), (988f, 0.09f));      // press: two notes going up
+    // MakePips(duty, amplitude, notes): amplitude is how loud the pip is (32767 = max)
+    private static readonly SoundEffect TickSound = MakePips(0.25f, 22000, (1319f, 0.035f));                // hover: one tiny pip, louder than the music
+    private static readonly SoundEffect BlipSound = MakePips(0.5f, 7000, (659f, 0.05f), (988f, 0.09f));     // press: two notes going up
 
     private readonly bool _isBar;
     private readonly ContainerRuntime _root;
@@ -65,7 +66,7 @@ public class MenuButton
 
     // sounds, only play if SFX is on
     public static void PlayBlip() { if (GameSession.SfxEnabled) BlipSound?.Play(0.5f, 0, 0); }
-    public static void PlayTick() { if (GameSession.SfxEnabled) TickSound?.Play(0.25f, 0, 0); }
+    public static void PlayTick() { if (GameSession.SfxEnabled) TickSound?.Play(1f, 0, 0); }
 
     public void Press()
     {
@@ -115,7 +116,7 @@ public class MenuButton
     }
 
     // builds a short beep from notes: pulse wave + quick fade + a bit of smoothing
-    private static SoundEffect MakePips(float duty, params (float Frequency, float Seconds)[] notes)
+    private static SoundEffect MakePips(float duty, float amplitude, params (float Frequency, float Seconds)[] notes)
     {
         const int rate = 44100;
         int total = 0;
@@ -137,7 +138,7 @@ public class MenuButton
                 float wave = phase < duty ? 1f : -1f;
                 soft += 0.35f * (wave - soft); // low-pass so it's less harsh
 
-                short sample = (short)(soft * envelope * 7000);
+                short sample = (short)(soft * envelope * amplitude);
                 BitConverter.GetBytes(sample).CopyTo(data, position * 2);
             }
         }

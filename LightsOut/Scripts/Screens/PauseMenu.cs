@@ -4,25 +4,24 @@ using Microsoft.Xna.Framework;
 namespace LightsOut.Scripts.Screens.File_menu;
 
 // the pause menu inside the game, same look as the file menu
-// Resume / Options (volume sliders) / End Run (asks first, then deletes the save and ends the run)
+// Resume / Options (volume sliders) / Save and Quit (writes the save file, then leaves the game)
 // GameplayScreen opens it with Esc and stops the game while IsOpen
 public class PauseMenu
 {
     public bool IsOpen => _current != null;
 
     private readonly Game _game;
-    private readonly Action _endRun;
+    private readonly Action _quit;
 
     private MenuUI _ui;
     private PauseDialog _main;
     private OptionsDialog _options;
-    private ConfirmDialog _confirm;
     private Dialog _current;
 
-    public PauseMenu(Game game, Action endRun)
+    public PauseMenu(Game game, Action quit)
     {
         _game = game;
-        _endRun = endRun;
+        _quit = quit;
     }
 
     // built fresh every time so the zoom it saves is the one the game has right now
@@ -51,10 +50,9 @@ public class PauseMenu
         {
             Resume = Close,
             Options = () => ShowDialog(_options),
-            EndRun = AskEndRun
+            SaveAndQuit = SaveThenQuit
         };
         _options = new OptionsDialog(_ui) { Back = () => ShowDialog(_main) };
-        _confirm = new ConfirmDialog(_ui);
 
         _game.Window.TextInput += OnTyped;
         _game.IsMouseVisible = true;
@@ -80,18 +78,13 @@ public class PauseMenu
         _current.Update(seconds);
     }
 
-    // End Run: ask first. Yes = delete the save file, close the menu and tell the game the run is over
-    private void AskEndRun()
+    // Save and Quit: only replaces the current save file (no new file), closes the menu, then the game leaves gameplay
+    private void SaveThenQuit()
     {
-        string save = GameSession.SaveName;
-        _confirm.Set("End run? Deletes " + save, () =>
-        {
-            if (save != "") SaveStorage.Delete(save);
-            GameSession.SaveName = "";
-            Close();
-            _endRun?.Invoke();
-        }, () => ShowDialog(_main));
-        ShowDialog(_confirm);
+        GameSession.SaveNow();
+
+        Close();
+        _quit?.Invoke();
     }
 
     private void ShowDialog(Dialog dialog)
@@ -108,7 +101,7 @@ public class PauseMenu
 // the buttons of the pause menu
 public class PauseDialog : Dialog
 {
-    public Action Resume, Options, EndRun;
+    public Action Resume, Options, SaveAndQuit;
 
     public override Point PanelSize => new Point(200, 104);
 
@@ -119,6 +112,6 @@ public class PauseDialog : Dialog
         // order = keyboard order
         AddBar("Resume", 20, 30, 160, () => Resume?.Invoke());
         AddBar("Options", 20, 52, 160, () => Options?.Invoke());
-        AddBar("End Run", 20, 74, 160, () => EndRun?.Invoke());
+        AddBar("Save and Quit", 20, 74, 160, () => SaveAndQuit?.Invoke());
     }
 }

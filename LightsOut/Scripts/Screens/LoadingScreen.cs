@@ -3,19 +3,21 @@ using Gum;
 using LightsOut.Scripts.Screens.File_menu;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
 using MonoGameGum.GueDeriving;
 using RenderingLibrary;
 using RenderingLibrary.Graphics;
 
 namespace LightsOut.Scripts.Screens;
 
-// loading screen before the game: loading bar in the middle, "Loading..." above it and a random tip below
-// Show() it, call Update() every frame, it runs the action once when the bar is full
-// call Hide() after the game finished loading
+// loading screen before the game starts: black bg, title, loading bar, random tip
+// click the tip (or press Space) to see the next one
+// Show() it and call Update() every frame. When the bar is full it runs the action once
+// (the heavy loading goes there). Call Hide() after the game loaded
 public class LoadingScreen
 {
-    private const int DesignWidth = 320, DesignHeight = 180; // laid out at this size then zoomed
-    private const int BarX = 60, BarY = 87, BarWidth = 200;   // bar sits in the middle of the screen
+    private const int DesignWidth = 320, DesignHeight = 180; // laid out at this size then zoomed to fit
+    private const int BarX = 60, BarY = 86, BarWidth = 200;
     private const float MinSeconds = 2.5f;                  // shortest time it stays up
 
     private static readonly string[] Tips =
@@ -24,7 +26,7 @@ public class LoadingScreen
         "Not every shadow is empty.",
         "Listen. The cave talks back.",
         "Dark corners hide secrets.",
-        "Keep your lantern lit.",
+        "Keep your light on.",
     };
 
     private readonly Random _random = new Random();
@@ -35,28 +37,32 @@ public class LoadingScreen
     private GraphicsDevice _device;
     private Action _then;
     private float _time, _oldZoom;
-    private int _fullFrames;
+    private int _fullFrames, _scale, _tipIndex;
+    private bool _wasClicking;
+    private KeyboardState _prevKeys;
     private bool _shown;
 
     private GumService GumUI => GumService.Default;
 
-    // makes all the shapes and texts once
+    // ------------------------------------------------------------ build
     private void Build()
     {
-        _background = new ColoredRectangleRuntime { Color = new Color(4, 8, 16) };
+        _background = new ColoredRectangleRuntime { Color = Color.Black };
         _box = MenuUI.Box(0, 0, DesignWidth, DesignHeight);
+
+        CenteredText("LIGHTS OUT", 48);
 
         // loading bar: border, empty part, filled part
         MenuUI.AddRect(_box, BarX - 1, BarY - 1, BarWidth + 2, 8, new Color(200, 200, 200));
         MenuUI.AddRect(_box, BarX, BarY, BarWidth, 6, Color.Black);
         _fill = MenuUI.AddRect(_box, BarX, BarY, 0, 6, Color.White);
 
-        _status = CenteredText("Loading", BarY - 22);
-        _tip = CenteredText("", BarY + 22);
+        _status = CenteredText("Loading", 100);
+        _tip = CenteredText("", 128);
         _tip.Color = new Color(140, 140, 140);
     }
 
-    // text centered across the whole width
+    // text centered across the whole design width
     private TextRuntime CenteredText(string text, int y)
     {
         TextRuntime line = MenuUI.AddText(_box, text, 0, y);
@@ -66,6 +72,7 @@ public class LoadingScreen
         return line;
     }
 
+    // ------------------------------------------------------------ show / hide
     // then = runs once when the bar is full
     public void Show(GraphicsDevice device, Action then)
     {
@@ -78,13 +85,16 @@ public class LoadingScreen
 
         if (!_shown)
         {
-            _oldZoom = SystemManagers.Default.Renderer.Camera.Zoom; // save to restore later
+            _oldZoom = SystemManagers.Default.Renderer.Camera.Zoom;
             GumUI.Root.Children.Add(_background);
             GumUI.Root.Children.Add(_box);
             _shown = true;
         }
 
-        _tip.Text = Tips[_random.Next(Tips.Length)];
+        _tipIndex = _random.Next(Tips.Length);
+        _tip.Text = Tips[_tipIndex];
+        _prevKeys = Keyboard.GetState();
+        _wasClicking = true; // a click that's still held from before doesn't count
         Layout();
     }
 
@@ -95,9 +105,11 @@ public class LoadingScreen
 
         GumUI.Root.Children.Remove(_background);
         GumUI.Root.Children.Remove(_box);
+        Mouse.SetCursor(MouseCursor.Arrow);
         SetZoom(_oldZoom);
     }
 
+    // ------------------------------------------------------------ every frame
     public void Update(GameTime gameTime)
     {
         if (!_shown) return;
@@ -108,19 +120,46 @@ public class LoadingScreen
         float progress = Math.Min(_time / MinSeconds, 1f);
         _fill.Width = BarWidth * progress;
         _status.Text = "Loading" + new string('.', (int)(_time * 3) % 4);
+        UpdateTip();
 
         if (progress < 1f || _then == null) return;
-        if (++_fullFrames < 2) return; // wait so the full bar gets drawn first
+        if (++_fullFrames < 2) return; // let the full bar draw first
 
         Action done = _then;
         _then = null; // only run once
         done();
     }
 
-    // whole-number zoom to fit the window, picture centered, dark background everywhere
+    // click the tip (or Space) = next tip, hand cursor when hovering it
+    private void UpdateTip()
+    {
+        MouseState mouse = Mouse.GetState();
+        KeyboardState keys = Keyboard.GetState();
+
+        // mouse position in design coordinates
+        float x = mouse.X / (float)_scale - _box.X;
+        float y = mouse.Y / (float)_scale - _box.Y;
+        bool overTip = x >= 40 && x <= DesignWidth - 40 && y >= 124 && y <= 142;
+        Mouse.SetCursor(overTip ? MouseCursor.Hand : MouseCursor.Arrow);
+
+        bool clicking = mouse.LeftButton == ButtonState.Pressed;
+        bool clicked = overTip && clicking && !_wasClicking;
+        bool space = keys.IsKeyDown(Keys.Space) && _prevKeys.IsKeyUp(Keys.Space);
+        _wasClicking = clicking;
+        _prevKeys = keys;
+
+        if (!clicked && !space) return;
+
+        _tipIndex = (_tipIndex + 1) % Tips.Length;
+        _tip.Text = Tips[_tipIndex];
+        MenuButton.PlayTick();
+    }
+
+    // whole number zoom that fits, picture in the middle, black bg everywhere
     private void Layout()
     {
         int scale = Math.Max(1, Math.Min(_device.Viewport.Width / DesignWidth, _device.Viewport.Height / DesignHeight));
+        _scale = scale;
         SetZoom(scale);
 
         float width = _device.Viewport.Width / (float)scale;
