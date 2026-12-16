@@ -5,6 +5,7 @@ using LightsOut.Scripts.Debug;
 using LightsOut.Scripts.DualGridSystem;
 using LightsOut.Scripts.Physics;
 using LightsOut.Scripts.Renderers;
+using LightsOut.Scripts.Screens.File_menu;
 using LightsOut.Scripts.WorldGen;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -34,6 +35,11 @@ public sealed class GameplayScreen : GameScreen
     private Vector2 subpixelOffset;
 
     public int worldSeed = 0;
+
+    // Game1 sets these, used by the pause menu
+    public Action OnEndRun;
+    private PauseMenu pauseMenu;
+    private KeyboardState previousKeys;
     const int tileSize = 16;
     WorldGeneration worldGeneration;
     GridRenderer worldGenerationRenderer;
@@ -79,16 +85,38 @@ public sealed class GameplayScreen : GameScreen
 
         gameplayDebugUI = new GameplayDebugUI();
         gameplayDebugUI.AddToRoot();
+
+        pauseMenu = new PauseMenu(Game, () => OnEndRun?.Invoke());
+        previousKeys = Keyboard.GetState(); // so a key held from the menu doesn't count
     }
 
     public override void UnloadContent()
     {
+        pauseMenu?.Close();
         gameplayDebugUI?.RemoveFromRoot();
     }
 
     public override void Update(GameTime gameTime)
     {
         float dt = (float)gameTime.ElapsedGameTime.TotalSeconds;
+
+        // Esc (or P) opens/closes the pause menu, the game stands still while it's open
+        KeyboardState keys = Keyboard.GetState();
+        bool pausePressed = (keys.IsKeyDown(Keys.Escape) && previousKeys.IsKeyUp(Keys.Escape))
+                         || (keys.IsKeyDown(Keys.P) && previousKeys.IsKeyUp(Keys.P));
+        previousKeys = keys;
+
+        if (pausePressed)
+        {
+            if (pauseMenu.IsOpen) pauseMenu.Close();
+            else pauseMenu.Open();
+        }
+
+        if (pauseMenu.IsOpen)
+        {
+            pauseMenu.Update(dt);
+            return;
+        }
 
         player.Update(gameTime);
         world.Step(dt);

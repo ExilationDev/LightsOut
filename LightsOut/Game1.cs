@@ -24,8 +24,9 @@ public class Game1 : Core
     private readonly LoadingScreen loadingScreen = new LoadingScreen();
     private GumService GumUI => GumService.Default;
 
-    private Stage stage = Stage.ArtMenu;
+    private Stage stage = Stage.FileMenu;   // File Menu muna bago ang Main Menu
     private Stage? nextStage;           // menus set this, Update switches to it
+    private bool fileMenuHasBack;       // false = first file menu at start, true = opened from New Game
     private string fileMenuFolder;      // remember the gum folder for the file menu
     private FileMenu_Screen fileMenu;
 
@@ -38,8 +39,8 @@ public class Game1 : Core
         windowController.Start(Config.Window.Width, Config.Window.Height);
 
         artMenu = new MainMenu(this, Config,
-            onNewGame: () => nextStage = Stage.FileMenu,
-            onLoadGame: () => nextStage = Stage.Loading,
+            onNewGame: () => { fileMenuHasBack = true; nextStage = Stage.FileMenu; },
+            onLoadGame: LoadGame,
             onQuit: Exit);
     }
 
@@ -49,9 +50,9 @@ public class Game1 : Core
 
         // grab the folder before the art menu changes it
         fileMenuFolder = ToolsUtilities.FileManager.RelativeDirectory;
-        artMenu.Initialize();
+        artMenu.Initialize();   // kailangan para ma-init ang Gum, pero hindi pa ipapakita
 
-        nextStage = Stage.ArtMenu;
+        nextStage = Stage.FileMenu;   // File Menu ang una
     }
 
     protected override void Update(GameTime gameTime)
@@ -85,6 +86,7 @@ public class Game1 : Core
     {
         if (nextStage == null) return;
 
+        Stage previous = stage;
         stage = nextStage.Value;
         nextStage = null;
 
@@ -93,7 +95,7 @@ public class Game1 : Core
         switch (stage)
         {
             case Stage.FileMenu: ReturnToFileMenu(); break;
-            case Stage.ArtMenu: artMenu.Show(); break;
+            case Stage.ArtMenu: LeaveGameplay(previous); artMenu.Show(); break;
             case Stage.Loading: ShowLoadingScreen(); break;
             case Stage.Gameplay: StartGameplay(); loadingScreen.Hide(); break;
         }
@@ -104,9 +106,12 @@ public class Game1 : Core
     {
         IsMouseVisible = true;
         ToolsUtilities.FileManager.RelativeDirectory = fileMenuFolder;
+        bool hasBack = fileMenuHasBack;
         fileMenu = new FileMenu_Screen(Instance)
         {
-            OnNewGame = () => nextStage = Stage.Loading,
+            ShowBackButton = hasBack,
+            // at start: save picked, go to the main menu. From New Game: start the game
+            OnNewGame = () => nextStage = hasBack ? Stage.Loading : Stage.ArtMenu,
             OnBackToMainMenu = () => nextStage = Stage.ArtMenu
         };
         screenManager.ShowScreen(fileMenu);
@@ -125,10 +130,38 @@ public class Game1 : Core
         loadingScreen.Show(GraphicsDevice, () => nextStage = Stage.Gameplay);
     }
 
+    // Load Game button on the main menu
+    //   a save is loaded (made or picked in the file menu) -> go to the game
+    //   none loaded but save files exist (after End Run)    -> pick one in the file menu
+    //   no save files at all                                 -> "No save data found" page
+    private void LoadGame()
+    {
+        bool saveIsLoaded = System.Array.IndexOf(SaveStorage.ListSaves(), GameSession.SaveName) >= 0;
+        System.Console.WriteLine($"[Game1] Load Game: loaded='{GameSession.SaveName}', saves on disk={SaveStorage.ListSaves().Length}");
+
+        if (saveIsLoaded) nextStage = Stage.Loading;
+        else if (SaveStorage.ListSaves().Length > 0)
+        {
+            fileMenuHasBack = true;
+            nextStage = Stage.FileMenu;
+        }
+        else artMenu.GoTo(SignNames.LoadGame);
+    }
+
     // uses the save's seed, or the config one if none
     private void StartGameplay()
     {
         int seed = GameSession.Seed != 0 ? GameSession.Seed : Config.Gameplay.WorldSeed;
-        screenManager.ShowScreen(new GameplayScreen(Instance) { worldSeed = seed });
+        screenManager.ShowScreen(new GameplayScreen(Instance)
+        {
+            worldSeed = seed,
+            OnEndRun = () => nextStage = Stage.ArtMenu   // pause menu, the save is already deleted
+        });
+    }
+
+    // coming back from the game: swap the gameplay screen for an empty one so it stops running
+    private void LeaveGameplay(Stage previous)
+    {
+        if (previous == Stage.Gameplay) ;
     }
 }

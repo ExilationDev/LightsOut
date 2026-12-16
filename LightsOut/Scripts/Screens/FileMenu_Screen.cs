@@ -12,6 +12,7 @@ public sealed partial class FileMenu_Screen : GameScreen
     // Game1 sets these
     public Action OnNewGame;
     public Action OnBackToMainMenu;
+    public bool ShowBackButton = true; // false = first file menu at game start (no Back to Main Menu)
 
     // the dialogs
     private MenuUI _ui;
@@ -48,6 +49,8 @@ public sealed partial class FileMenu_Screen : GameScreen
         _saves = new PickerDialog(_ui, "New Save File :", "Save")
         {
             Items = SaveStorage.ListSaves,
+            Details = SaveStorage.GetInfo,
+            ShowBack = ShowBackButton,
             Create = name => { _newName = name; ShowDialog(_newSave); },
             Pick = name =>
             {

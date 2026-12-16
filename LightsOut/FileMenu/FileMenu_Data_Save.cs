@@ -25,6 +25,9 @@ public static class GameSession
 
 public record SaveData(string Name, int Seed, Difficulty Difficulty);
 
+// what the save picker shows under the list
+public record SaveInfo(int Seed, Difficulty Difficulty, DateTime Saved);
+
 // saves are json files in %AppData%\LightsOut\Saves\<name>.json
 public static class SaveStorage
 {
@@ -75,6 +78,13 @@ public static class SaveStorage
         SaveFile file = new SaveFile();
         Try(() => file = JsonSerializer.Deserialize<SaveFile>(File.ReadAllText(FilePath(name)), Json) ?? file);
         return new SaveData(name, file.Seed, file.Difficulty);
+    }
+
+    // details for the save picker: seed, difficulty and when the file was saved
+    public static SaveInfo GetInfo(string name)
+    {
+        SaveData data = Load(name);
+        return new SaveInfo(data.Seed, data.Difficulty, File.GetLastWriteTime(FilePath(name)));
     }
 
     public static void Delete(string name) => Try(() => File.Delete(FilePath(name)));
