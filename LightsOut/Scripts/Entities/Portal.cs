@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using LightsOut.Scripts.Effects;
 using LightsOut.Scripts.Physics;
 using Microsoft.Xna.Framework;
@@ -58,4 +58,3 @@ public class Portal: Entity, IInteractable
         OnPortalActivated?.Invoke();
     }
 }
-

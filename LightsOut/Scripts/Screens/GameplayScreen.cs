@@ -7,9 +7,11 @@ using LightsOut.Scripts.Entities;
 using LightsOut.Scripts.Pathfinding;
 using LightsOut.Scripts.Physics;
 using LightsOut.Scripts.Renderers;
+using LightsOut.Scripts.Screens.File_menu;
 using LightsOut.Scripts.WorldGen;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
 using MonoGame.Extended;
 using MonoGame.Extended.Screens;
 using MonoGame.Extended.ViewportAdapters;
@@ -40,6 +42,11 @@ public sealed class GameplayScreen : GameScreen
     public int currentLevel = 1;
     public int worldSeed = 0;
     bool pendingNextLevel = false;
+
+    private PauseMenu pauseMenu;
+    public Action OnSaveAndQuit;
+    private KeyboardState previousKeys;
+
     const int tileSize = 16;
     WorldGeneration worldGeneration;
     GridRenderer worldGenerationRenderer;
@@ -65,8 +72,7 @@ public sealed class GameplayScreen : GameScreen
         pathfindingGrid = new PathfindingGrid(worldGeneration.grid, tileSize);
 
         entities = new List<Entity>();
-        SpawnEntitiesFromMarkers();
-        
+
         physicsDebugRenderer = new PhysicsDebugRenderer(Core.GraphicsDevice);
         physicsDebugRenderer.Enabled = false;
 
@@ -83,17 +89,37 @@ public sealed class GameplayScreen : GameScreen
         gameplayDebugUI = new GameplayDebugUI();
         gameplayDebugUI.AddToRoot();
 
+        pauseMenu = new PauseMenu(Game, () => OnSaveAndQuit?.Invoke());
+        previousKeys = Keyboard.GetState();
+
         LoadWorldLevel(currentLevel);
     }
 
     public override void UnloadContent()
     {
+        pauseMenu?.Close();
         gameplayDebugUI?.RemoveFromRoot();
     }
 
     public override void Update(GameTime gameTime)
     {
         float dt = (float)gameTime.ElapsedGameTime.TotalSeconds; // delta time
+
+        KeyboardState keys = Keyboard.GetState();
+        bool pausePressed = keys.IsKeyDown(Keys.Escape) && previousKeys.IsKeyUp(Keys.Escape);
+        previousKeys = keys;
+
+        if (pausePressed)
+        {
+            if (pauseMenu.IsOpen) pauseMenu.Close();
+            else pauseMenu.Open();
+        }
+
+        if (pauseMenu.IsOpen)
+        {
+            pauseMenu.Update(dt);
+            return;
+        }
 
         player.Update(gameTime);
         foreach (Entity entity in entities)
@@ -119,7 +145,7 @@ public sealed class GameplayScreen : GameScreen
         );
 
         subpixelOffset = cameraPos - roundedPos;
-        
+
         camera.LookAt(roundedPos);
         // Debug.WriteLine(camera.Position);
         // Debug.WriteLine(player.PlayerPosition);

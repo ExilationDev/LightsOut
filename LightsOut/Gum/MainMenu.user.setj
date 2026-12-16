@@ -1,0 +1,14 @@
+{
+  "TreeViewState": {
+    "ExpandedNodes": [
+      "Screens",
+      "Screens/mainmenu.gusxmainmenuscreen",
+      "Screens/MainMenu",
+      "Screens/MainMenu/MainMenuScreen",
+      "Screens/MainMenu/MainMenuScreen/NEWGAMEButton",
+      "Screens/MainMenu/MainMenuScreen/LOADGAMEButton",
+      "Screens/MainMenu/MainMenuScreen/SETTINGSButton",
+      "Screens/MainMenu/MainMenuScreen/QUITButton"
+    ]
+  }
+}

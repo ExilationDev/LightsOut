@@ -60,7 +60,7 @@ public class WorldGeneration : ITileSource
 
     public void LoadContent(ContentManager content)
     {
-        Tileset = content.Load<TilemapTileset>("sprites/data/dungeongen_tileset1");
+        Tileset = content.Load<TilemapTileset>("sprites/data/tilesets/dungeongen_tileset1");
     }
 
     public void Update(GameTime gameTime) { }
