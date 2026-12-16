@@ -2,6 +2,7 @@
   "TreeViewState": {
     "ExpandedNodes": [
       "Screens",
+      "Screens/mainmenu.gusxmainmenuscreen",
       "Screens/MainMenu",
       "Screens/MainMenu/MainMenuScreen",
       "Screens/MainMenu/MainMenuScreen/NEWGAMEButton",
