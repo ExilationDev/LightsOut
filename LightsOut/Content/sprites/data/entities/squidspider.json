@@ -1,0 +1,145 @@
+{
+    "name": "squidspider",
+    "spriteAtlas": "sprites/data/entities/squidspider_atlas",
+    "health": 250,
+    "speed": 4,
+    "attackType": 1,
+    "telegraphDuration": 0.3,
+    "attackCooldown": 0.5,
+    "attackRange": 45,
+    "attackDamage": 1,
+    "animations": {
+        "idle_back": {
+            "isLooping": true,
+            "frames": [
+                {
+                    "region": "squidspider_idle_back_001",
+                    "duration": 1
+                }
+            ]
+        },
+        "idle_side": {
+            "isLooping": true,
+            "frames": [
+                {
+                    "region": "squidspider_idle_side_001",
+                    "duration": 1
+                }
+            ]
+        },
+        "idle_front": {
+            "isLooping": true,
+            "frames": [
+                {
+                    "region": "squidspider_idle_front_001",
+                    "duration": 1
+                }
+            ]
+        },
+        "walk_back": {
+            "isLooping": true,
+            "frames": [
+                {
+                    "region": "squidspider_walk_back_001",
+                    "duration": 0.2
+                },
+                {
+                    "region": "squidspider_walk_back_002",
+                    "duration": 0.2
+                },
+                {
+                    "region": "squidspider_walk_back_003",
+                    "duration": 0.2
+                },
+                {
+                    "region": "squidspider_walk_back_004",
+                    "duration": 0.2
+                }
+            ]
+        },
+        "walk_side": {
+            "isLooping": true,
+            "frames": [
+                {
+                    "region": "squidspider_walk_side_001",
+                    "duration": 0.2
+                },
+                {
+                    "region": "squidspider_walk_side_002",
+                    "duration": 0.2
+                },
+                {
+                    "region": "squidspider_walk_side_003",
+                    "duration": 0.2
+                },
+                {
+                    "region": "squidspider_walk_side_004",
+                    "duration": 0.2
+                }
+            ]
+        },
+        "walk_front": {
+            "isLooping": true,
+            "frames": [
+                {
+                    "region": "squidspider_walk_front_001",
+                    "duration": 0.2
+                },
+                {
+                    "region": "squidspider_walk_front_002",
+                    "duration": 0.2
+                },
+                {
+                    "region": "squidspider_walk_front_003",
+                    "duration": 0.2
+                },
+                {
+                    "region": "squidspider_walk_front_004",
+                    "duration": 0.2
+                }
+            ]
+        },
+        "attack": {
+            "isLooping": false,
+            "frames": [
+                {
+                    "region": "squidspider_attack_004",
+                    "duration": 0.1
+                },
+                {
+                    "region": "squidspider_attack_005",
+                    "duration": 0.1
+                },
+                {
+                    "region": "squidspider_attack_006",
+                    "duration": 0.1
+                },
+                {
+                    "region": "squidspider_attack_007",
+                    "duration": 0.2
+                },
+                {
+                    "region": "squidspider_attack_001",
+                    "duration": 0.1
+                }
+            ]
+        },
+        "telegraph": {
+            "isLooping": false,
+            "frames": [
+                {
+                    "region": "squidspider_attack_001",
+                    "duration": 0.1
+                },
+                {
+                    "region": "squidspider_attack_002",
+                    "duration": 0.1
+                },
+                {
+                    "region": "squidspider_attack_003",
+                    "duration": 0.1
+                }
+            ]
+        }
+    }
+}

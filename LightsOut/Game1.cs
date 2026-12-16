@@ -1,8 +1,10 @@
 using LightsOut.Scripts;
+using LightsOut.Scripts.Entities;
 using LightsOut.Scripts.Screens;
 using LightsOut.Scripts.Screens.Art_menu;
 using LightsOut.Scripts.Screens.File_menu;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Content;
 using MonoGame.Extended.Input;
 using MonoGame.Extended.Screens;
 using MonoGameLibrary;
@@ -13,6 +15,8 @@ namespace LightsOut;
 // main game class, switches between the menus, loading and gameplay
 public class Game1 : Core
 {
+    public static KeyboardStateExtended KeyboardStateExtended { get; private set; }
+
     private enum Stage { FileMenu, ArtMenu, Loading, Gameplay }
 
     private static readonly GameConfig Config = GameConfig.Load();
@@ -47,6 +51,10 @@ public class Game1 : Core
 
     protected override void Initialize()
     {
+        ContentTypeReaderManager.AddTypeCreator(
+            typeof(EntityDataReader).FullName,
+            () => new EntityDataReader());
+
         base.Initialize();
 
         // grab the folder before the art menu changes it
@@ -62,6 +70,7 @@ public class Game1 : Core
         ChangeStageIfRequested();
 
         KeyboardExtended.Update();
+        KeyboardStateExtended = KeyboardExtended.GetState();
         GumUI.Update(gameTime);
         if (stage == Stage.ArtMenu) artMenu.Update(gameTime);
         if (stage == Stage.Loading) loadingScreen.Update(gameTime);
