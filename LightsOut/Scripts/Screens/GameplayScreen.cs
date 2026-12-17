@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Gum.Forms.Controls;
 using LightsOut.Scripts.Debug;
 using LightsOut.Scripts.DualGridSystem;
@@ -29,7 +30,8 @@ public sealed class GameplayScreen : GameScreen
 
     private EntityDataManager entityDataManager;
     private Player player;
-    private List<Entity> entities;
+    private List<Entity> entities = new(); // made here so loading can start before Initialize
+    private bool loaded;                     // true once LoadSteps finished
     private PathfindingGrid pathfindingGrid;
 
     private OrthographicCamera camera;
@@ -59,19 +61,12 @@ public sealed class GameplayScreen : GameScreen
     PhysicsDebugRenderer physicsDebugRenderer;
     GameplayDebugUI gameplayDebugUI;
 
-    public GameplayScreen(Game game) : base(game) {}
+    public GameplayScreen(Game game) : base(game) { }
 
     // will generate new map whenever a user initiates a new game or proceeds to next level
     public override void Initialize()
     {
-        worldGeneration = new WorldGeneration(worldSeed);
         dualGridTilemapRenderer = new GridRenderer(tileSize, new Vector2(-tileSize * 0.5f, -tileSize * 0.5f));
-
-        world = new World();
-
-        pathfindingGrid = new PathfindingGrid(worldGeneration.grid, tileSize);
-
-        entities = new List<Entity>();
 
         physicsDebugRenderer = new PhysicsDebugRenderer(Core.GraphicsDevice);
         physicsDebugRenderer.Enabled = false;
@@ -80,19 +75,28 @@ public sealed class GameplayScreen : GameScreen
         camera = new OrthographicCamera(new FixedViewportAdapter(GraphicsDevice, fixedWidth + 2, fixedHeight + 2));
     }
 
-    // loads data to entity data object
+    // the loading screen already ran LoadSteps, so this is quick. Without it, load everything here
     public override void LoadContent()
+    {
+        if (!loaded) foreach (float _ in LoadSteps()) { }
+
+        gameplayDebugUI.AddToRoot();
+        previousKeys = Keyboard.GetState();
+    }
+
+    // all the heavy loading in small steps. Each yield is a moment for the loading bar to draw
+    public IEnumerable<float> LoadSteps()
     {
         entityDataManager = new EntityDataManager(Content);
         renderTarget = new RenderTarget2D(GraphicsDevice, fixedWidth + 2, fixedHeight + 2);
-
         gameplayDebugUI = new GameplayDebugUI();
-        gameplayDebugUI.AddToRoot();
+        pauseMenu = new PauseMenu(Game, SaveAndQuit);
+        yield return 0.1f;
 
-        pauseMenu = new PauseMenu(Game, () => OnSaveAndQuit?.Invoke());
-        previousKeys = Keyboard.GetState();
+        foreach (float progress in LoadLevelSteps(currentLevel, GameSession.Progress))
+            yield return 0.1f + progress * 0.9f;
 
-        LoadWorldLevel(currentLevel);
+        loaded = true;
     }
 
     public override void UnloadContent()
@@ -156,7 +160,7 @@ public sealed class GameplayScreen : GameScreen
         if (pendingNextLevel)
         {
             pendingNextLevel = false;
-            LoadWorldLevel(currentLevel + 1);
+            LoadWorldLevel(currentLevel + 1, null); // new level starts at its spawn
         }
     }
 
@@ -215,8 +219,9 @@ public sealed class GameplayScreen : GameScreen
         Core.SpriteBatch.End();
     }
 
-    private void SpawnEntitiesFromMarkers()
+    private void SpawnEntitiesFromMarkers(GameProgress saved)
     {
+        List<Vector2> enemySpots = new();
         int width = worldGeneration.entityMarkers.Width;
         int height = worldGeneration.entityMarkers.Height;
 
@@ -235,9 +240,7 @@ public sealed class GameplayScreen : GameScreen
                         break;
 
                     case DungeonTile.Enemy:
-                        Enemy enemy = new Enemy(world, pathfindingGrid, player);
-                        enemy.enemyPhysicsController.Teleport(worldPos);
-                        entities.Add(enemy);
+                        enemySpots.Add(worldPos);
                         break;
 
                     case DungeonTile.Portal:
@@ -249,6 +252,17 @@ public sealed class GameplayScreen : GameScreen
                 }
             }
         }
+
+        // saved level: the saved enemies (dead ones are missing), else the generated ones
+        if (saved?.EnemySpots != null) enemySpots = saved.EnemySpots.Select(spot => spot.ToSim()).ToList();
+        foreach (Vector2 spot in enemySpots) AddEnemy(spot);
+    }
+
+    private void AddEnemy(Vector2 spot)
+    {
+        Enemy enemy = new Enemy(world, pathfindingGrid, player);
+        enemy.enemyPhysicsController.Teleport(spot);
+        entities.Add(enemy);
     }
 
     private int GetLevelSeed(int masterSeed, int level)
@@ -265,25 +279,45 @@ public sealed class GameplayScreen : GameScreen
         }
     }
 
-    private void LoadWorldLevel(int level)
+    // Save and Quit from the pause menu: take a picture of the run, write it, leave
+    private void SaveAndQuit()
+    {
+        GameSession.Progress = GameProgress.Capture(currentLevel, player, entities);
+        GameSession.SaveNow();
+        OnSaveAndQuit?.Invoke();
+    }
+
+    // saved = the progress to restore (null for a brand new level)
+    // for the next level (portal): everything at once
+    private void LoadWorldLevel(int level, GameProgress saved)
+    {
+        foreach (float _ in LoadLevelSteps(level, saved)) { }
+    }
+
+    // builds one level, the yields give the progress 0..1
+    private IEnumerable<float> LoadLevelSteps(int level, GameProgress saved)
     {
         currentLevel = level;
+        GameSession.Progress = new GameProgress { Level = level }; // fresh until the next save
         int levelSeed = GetLevelSeed(worldSeed, currentLevel);
 
         worldGeneration = new WorldGeneration(levelSeed);
         worldGeneration.LoadContent(Content);
+        yield return 0.3f;
 
         cavernsDualGridTilemap = new DualGridTilemap(worldGeneration.grid, DungeonTile.Path, DungeonTile.Room);
         cavernsDualGridTilemap.LoadContent(Content, "sprites/data/tilesets/caverns_tileset");
 
         dungeonsDualGridTilemap = new DualGridTilemap(worldGeneration.grid, DungeonTile.Room);
         dungeonsDualGridTilemap.LoadContent(Content, "sprites/data/tilesets/dungeonV2_tileset");
+        yield return 0.6f;
 
         world = new World();
         collisionManager = new DungeonCollisionManager(world, worldGeneration.grid, tileSize);
         collisionManager.BuildAllChunks();
 
         pathfindingGrid = new PathfindingGrid(worldGeneration.grid, tileSize);
+        yield return 0.8f;
 
         if (player == null)
         {
@@ -295,12 +329,12 @@ public sealed class GameplayScreen : GameScreen
             player.RebuildPhysics(world);
         }
 
-        Vector2 spawnPos = new Vector2(worldGeneration.GetMainRoom().CenterX, worldGeneration.GetMainRoom().CenterY);
+        Vector2 spawnPos = saved?.PlayerSpot?.ToSim() ?? new Vector2(worldGeneration.GetMainRoom().CenterX, worldGeneration.GetMainRoom().CenterY);
         player.playerPhysicsController.Teleport(spawnPos);
-        cameraPos = spawnPos;
+        cameraPos = PhysicsScale.ToDisplay(spawnPos); // camera is in pixels
 
         entities.Clear();
-        SpawnEntitiesFromMarkers();
+        SpawnEntitiesFromMarkers(saved);
 
         foreach (Entity entity in entities)
         {
@@ -311,6 +345,7 @@ public sealed class GameplayScreen : GameScreen
             else if (entity is Portal portal)
                 portal.LoadContent(Content, entityDataManager.CreateEntityVisuals("sprites/data/entities/portal", "door_idle"));
         }
+        yield return 1f;
     }
 
     private Matrix GetSmoothEntityMatrix(float scale)

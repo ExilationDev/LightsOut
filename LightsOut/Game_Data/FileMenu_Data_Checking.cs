@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Globalization;
+using LightsOut.Game_Data;
 using Microsoft.Xna.Framework;
 using MonoGameGum.GueDeriving;
 

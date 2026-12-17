@@ -1,10 +1,11 @@
 using System;
+using LightsOut.Scripts.Screens;
 using LightsOut.Scripts.Screens.File_menu;
 using Microsoft.Xna.Framework;
 using MonoGameGum.GueDeriving;
 using RenderingLibrary.Graphics;
 
-namespace LightsOut.Scripts.Screens;
+namespace LightsOut.MenuSupport;
 
 // The "LIGHTS OUT" text and its animation
 public class EntranceTitle

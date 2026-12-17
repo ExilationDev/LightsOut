@@ -35,6 +35,7 @@ public class Game1 : Core
     private bool fileMenuHasBack;       // false = first file menu at start, true = opened from New Game
     private string fileMenuFolder;      // remember the gum folder for the file menu
     private FileMenu_Screen fileMenu;
+    private GameplayScreen pendingGameplay;   // built while the loading screen is up
 
     public Game1() : base(Config.Window.Title, Config.Window.Width, Config.Window.Height, Config.Window.FullScreen)
     {
@@ -149,7 +150,9 @@ public class Game1 : Core
     private void ShowLoadingScreen()
     {
         IsMouseVisible = false;
-        loadingScreen.Show(GraphicsDevice, () => nextStage = Stage.Gameplay);
+        pendingGameplay = CreateGameplayScreen();
+        // the loading screen runs the real loading step by step, so nothing freezes afterwards
+        loadingScreen.Show(GraphicsDevice, pendingGameplay.LoadSteps(), () => nextStage = Stage.Gameplay);
     }
 
     // Load Game button on the main menu
@@ -171,14 +174,22 @@ public class Game1 : Core
     }
 
     // uses the save's seed, or the config one if none
-    private void StartGameplay()
+    private GameplayScreen CreateGameplayScreen()
     {
         int seed = GameSession.Seed != 0 ? GameSession.Seed : Config.Gameplay.WorldSeed;
-        screenManager.ShowScreen(new GameplayScreen(Instance)
+        return new GameplayScreen(Instance)
         {
             worldSeed = seed,
+            currentLevel = GameSession.Progress.Level,
             OnSaveAndQuit = () => nextStage = Stage.ArtMenu   // pause menu: save is already written, back to the main menu
-        });
+        };
+    }
+
+    // already loaded by the loading screen, so this is instant
+    private void StartGameplay()
+    {
+        screenManager.ShowScreen(pendingGameplay ?? CreateGameplayScreen());
+        pendingGameplay = null;
     }
 
     // coming back from the game: remove the screens so gameplay stops running (and stops reading Esc)
