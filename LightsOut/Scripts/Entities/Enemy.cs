@@ -70,6 +70,12 @@ public class Enemy : Entity
         spriteBatch.Draw(animatedSprite, entityPosition);
     }
 
+    public override void SetProgress(EntityProgress progress)
+    {
+        base.SetProgress(progress);
+        enemyPhysicsController.Teleport(entityPosition / PixelsPerTile);
+    }
+
     public void SetDestination(Vector2 targetWorldPos)
     {
         currentPath = pathfindingGrid.FindPath(Position, targetWorldPos);
@@ -279,7 +285,8 @@ public class AttackState : IEnemyState
         }
     }
 
-    public void Exit(Enemy enemy) {
+    public void Exit(Enemy enemy)
+    {
         if (activeController != null)
         {
             activeController.OnAnimationEvent -= OnAttackAnimationEvent;
@@ -374,8 +381,6 @@ public class JumpAttackState : IEnemyState
         Vector2 toTarget = enemy.Target.entityPosition - enemy.Position;
         jumpDirection = toTarget != Vector2.Zero ? Vector2.Normalize(toTarget) : Vector2.Zero;
 
-        System.Diagnostics.Debug.WriteLine(jumpDirection);
-
         activeController = enemy.AnimatedSprite.SetAnimation("attack");
         activeController.OnAnimationEvent += OnJumpAnimationEvent;
     }
@@ -403,7 +408,6 @@ public class JumpAttackState : IEnemyState
             activeController = null;
         }
         enemy.InputMovement = Vector2.Zero;
-        enemy = null;
     }
 }
 

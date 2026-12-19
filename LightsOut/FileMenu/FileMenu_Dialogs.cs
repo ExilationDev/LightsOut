@@ -7,6 +7,8 @@ using MonoGameGum.GueDeriving;
 namespace LightsOut.Scripts.Screens.File_menu;
 
 // base class of every file menu screen. Tab/arrows move, Enter presses, mouse works too
+// Gum has no "dialog", this is our own class: one dialog = one ContainerRuntime layer inside the panel
+// (Open shows the layer, Hide hides it) + the buttons on it
 public class Dialog
 {
     protected const int Forward = 1;

@@ -66,16 +66,24 @@ public class MainMenu_HomePage : MainMenu_Pages
         }
     }
 
-    // Load Game opens the file menu instead of a page
+    // every sign opens a popup (made in code, same look as the Options popup)
     private void OpenPage(string pageName)
     {
-        if (pageName == SignNames.LoadGame)
+        if (pageName == SignNames.NewGame)
+        {
+            Menu.StartNewGame();
+        }
+        else if (pageName == SignNames.LoadGame)
         {
             Menu.LoadGame();
         }
+        else if (pageName == SignNames.Settings)
+        {
+            Menu.OpenSettings();
+        }
         else
         {
-            Menu.GoTo(pageName);
+            Menu.QuitGame();
         }
     }
 

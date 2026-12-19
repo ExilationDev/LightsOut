@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Gum.Forms.Controls;
 using LightsOut.Scripts.Debug;
 using LightsOut.Scripts.DualGridSystem;
@@ -59,7 +60,7 @@ public sealed class GameplayScreen : GameScreen
     PhysicsDebugRenderer physicsDebugRenderer;
     GameplayDebugUI gameplayDebugUI;
 
-    public GameplayScreen(Game game) : base(game) {}
+    public GameplayScreen(Game game) : base(game) { }
 
     // will generate new map whenever a user initiates a new game or proceeds to next level
     public override void Initialize()
@@ -92,11 +93,17 @@ public sealed class GameplayScreen : GameScreen
         pauseMenu = new PauseMenu(Game, () => OnSaveAndQuit?.Invoke());
         previousKeys = Keyboard.GetState();
 
-        LoadWorldLevel(currentLevel);
+        // a loaded save continues where it stopped
+        GameProgress saved = GameSession.Progress;
+        LoadWorldLevel(saved?.Level ?? currentLevel);
+        if (saved != null) RestoreProgress(saved);
+
+        GameSession.Capture = TakeProgress;   // the pause menu's Save asks for this
     }
 
     public override void UnloadContent()
     {
+        GameSession.Capture = null;
         pauseMenu?.Close();
         gameplayDebugUI?.RemoveFromRoot();
     }
@@ -310,6 +317,40 @@ public sealed class GameplayScreen : GameScreen
                 chest.LoadContent(Content, entityDataManager.CreateEntityVisuals("sprites/data/entities/chest", "chest_close"));
             else if (entity is Portal portal)
                 portal.LoadContent(Content, entityDataManager.CreateEntityVisuals("sprites/data/entities/portal", "door_idle"));
+        }
+    }
+
+    // ---------------- save / load progress
+    private GameProgress TakeProgress()
+    {
+        return new GameProgress
+        {
+            Level = currentLevel,
+            Player = player.GetProgress(),
+            Enemies = entities.OfType<Enemy>().Select(enemy => enemy.GetProgress()).ToList(),
+            Chests = entities.OfType<Chest>().Select(chest => chest.GetProgress()).ToList()
+        };
+    }
+
+    // the level is already rebuilt from the seed, put the player, enemies and chests back
+    private void RestoreProgress(GameProgress saved)
+    {
+        if (saved.Player != null)
+        {
+            player.SetProgress(saved.Player);
+            cameraPos = player.PlayerPosition;
+        }
+
+        RestoreAll(entities.OfType<Enemy>(), saved.Enemies);
+        RestoreAll(entities.OfType<Chest>(), saved.Chests);
+    }
+
+    // entities spawn in the same order every time, so the saved list matches by position
+    private static void RestoreAll(IEnumerable<Entity> spawned, List<EntityProgress> saved)
+    {
+        foreach (var (entity, progress) in spawned.Zip(saved))
+        {
+            entity.SetProgress(progress);
         }
     }
 

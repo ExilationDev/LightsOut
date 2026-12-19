@@ -12,6 +12,15 @@ using RenderingLibrary;
 namespace LightsOut.Scripts.Screens.File_menu;
 
 // the black panel in the middle + mouse info + helpers for adding stuff to it
+//
+// Gum basics (same ideas as the "Implementing UI with Gum" chapters of the MonoGame tutorial):
+//   Root     : Gum updates and draws everything that is added under GumService.Default.Root (AddToRoot)
+//   Runtimes : the building blocks we create in code
+//                ContainerRuntime        = an invisible box that holds other elements (Panel is its Forms version)
+//                ColoredRectangleRuntime = a solid colored box
+//                TextRuntime             = text
+//   Forms    : ready-made controls like Button and Slider (OptionsDialog uses a Slider)
+//   Zoom     : Camera.Zoom makes the pixel art bigger, so one Gum unit = several screen pixels
 public class MenuUI
 {
     public static readonly Color Grey = new Color(35, 35, 35);
@@ -34,7 +43,7 @@ public class MenuUI
         _device = device;
         _border = AddRect(_panel, -1, -1, DefaultWidth + 2, DefaultHeight + 2, new Color(200, 200, 200));
         _background = AddRect(_panel, 0, 0, DefaultWidth, DefaultHeight, Color.Black);
-        GumService.Default.Root.Children.Add(_panel);
+        _panel.AddToRoot(); // from now on Gum updates and draws the panel
     }
 
     // resize the panel (for popups)
@@ -70,7 +79,7 @@ public class MenuUI
     // remove the panel and put the zoom/cursor back
     public void Close()
     {
-        GumService.Default.Root.Children.Remove(_panel);
+        _panel.RemoveFromRoot();
         Mouse.SetCursor(MouseCursor.Arrow);
         SetZoom(_oldZoom);
     }
@@ -83,6 +92,7 @@ public class MenuUI
         return layer;
     }
 
+    // a box with a position and size (children are placed relative to it)
     public static ContainerRuntime Box(int x, int y, int width, int height)
     {
         return new ContainerRuntime { X = x, Y = y, Width = width, Height = height };
@@ -95,9 +105,11 @@ public class MenuUI
         return rect;
     }
 
-    // full path so the font is always found
-    private static readonly string FontPath = Path.Combine(AppContext.BaseDirectory, "Content", "fonts", "jersey_10.fnt");
+    // full path so the font is always found (a short path like "fonts/..." breaks once Gum loads another project)
+    // public so the debug menu uses the same font
+    public static readonly string FontPath = Path.Combine(AppContext.BaseDirectory, "Content", "fonts", "jersey_10.fnt");
 
+    // text in the Jersey bitmap font. Width and height follow the text itself (RelativeToChildren)
     public static TextRuntime AddText(GraphicalUiElement parent, string text, int x, int y)
     {
         var element = new TextRuntime
@@ -117,6 +129,7 @@ public class MenuUI
         return element;
     }
 
+    // zoom = scale of the pixel art. The canvas is the size of Gum's "screen" in Gum units
     private void SetZoom(float zoom)
     {
         SystemManagers.Default.Renderer.Camera.Zoom = zoom;

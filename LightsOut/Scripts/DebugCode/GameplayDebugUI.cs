@@ -4,6 +4,7 @@ using Gum.GueDeriving;
 using LightsOut.Scripts.Entities;
 using LightsOut.Scripts.Physics;
 using LightsOut.Scripts.Screens;
+using LightsOut.Scripts.Screens.File_menu;
 using LightsOut.Scripts.WorldGen;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -31,10 +32,8 @@ public class GameplayDebugUI : Panel
     KeyboardStateExtended keyboardState;
 
     StackPanel panel;
-    Label title;
     Label navigator;
     Label info;
-    TextRuntime textRuntime;
 
     string navigatorString;
 
@@ -42,39 +41,27 @@ public class GameplayDebugUI : Panel
     {
         Dock(Gum.Wireframe.Dock.Fill);
 
-        panel = new StackPanel();
-        panel.X = 32;
-        panel.Y = 32;
-        panel.Width = -48;
-        panel.Height = -48;
+        panel = new StackPanel { X = 32, Y = 32, Width = -48, Height = -48 };
 
-        title = new Label
-        {
-            Text = "========== DEBUG MODE (press F5 to disable) ==========\n",
-        };
-        textRuntime = (TextRuntime)title.TextComponent;
-        textRuntime.UseCustomFont = true;
-        textRuntime.CustomFontFile = "fonts/jersey_10.fnt";
-        textRuntime.FontScale = 2f;
-        panel.AddChild(title);
-
-        navigator = new Label();
-        textRuntime = (TextRuntime)navigator.TextComponent;
-        textRuntime.UseCustomFont = true;
-        textRuntime.CustomFontFile = "fonts/jersey_10.fnt";
-        textRuntime.FontScale = 2f;
-        panel.AddChild(navigator);
+        AddLabel("========== DEBUG MODE (press F5 to disable) ==========\n");
+        navigator = AddLabel();
+        info = AddLabel();
         UpdateNavigator();
-
-        info = new Label();
-        textRuntime = (TextRuntime)info.TextComponent;
-        textRuntime.UseCustomFont = true;
-        textRuntime.CustomFontFile = "fonts/jersey_10.fnt";
-        textRuntime.FontScale = 2f;
-        panel.AddChild(info);
 
         AddChild(panel);
         IsVisible = false;
+    }
+
+    // a label in the Jersey font, same as the menus
+    private Label AddLabel(string text = "")
+    {
+        Label label = new Label { Text = text };
+        TextRuntime font = (TextRuntime)label.TextComponent;
+        font.UseCustomFont = true;
+        font.CustomFontFile = MenuUI.FontPath;
+        font.FontScale = 2f;
+        panel.AddChild(label);
+        return label;
     }
 
     public void Update()

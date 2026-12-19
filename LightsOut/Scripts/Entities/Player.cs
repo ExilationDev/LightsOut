@@ -30,7 +30,8 @@ public class Player : Entity
     public Vector2 PlayerVelocity { get => playerPhysicsController.PixelVelocity; }
     public string AnimationState { get => animatedSprite.CurrentAnimation; }
 
-    public Player(World world, List<Entity> entities) {
+    public Player(World world, List<Entity> entities)
+    {
         worldEntities = entities;
 
         playerPhysicsController = new PlayerPhysicsController(world, entityPosition, radius: 0.2f, colliderOffsetPixels: new Vector2(0f, -2f));
@@ -97,6 +98,12 @@ public class Player : Entity
             entityPosition
         );
     }
+    public override void SetProgress(EntityProgress progress)
+    {
+        base.SetProgress(progress);
+        playerPhysicsController.Teleport(entityPosition / PixelsPerTile);
+    }
+
     public void RebuildPhysics(World newWorld)
     {
         playerPhysicsController = new PlayerPhysicsController(

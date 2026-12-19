@@ -8,8 +8,7 @@ namespace LightsOut.Scripts.Screens.File_menu;
 public class NewSaveDialog : Dialog
 {
     public Action<int, Difficulty> Create;
-    public Action Back, Advanced;
-    public bool Keep; // true = keep typed values on next Open
+    public Action Back;
 
     private const int MaxSeedLength = 9;
 
@@ -17,13 +16,17 @@ public class NewSaveDialog : Dialog
     private string _seed = "";
     private Difficulty _difficulty;
 
+    public override Point PanelSize
+    {
+        get { return new Point(MenuUI.DefaultWidth, 100); }
+    }
+
     public NewSaveDialog(MenuUI ui) : base(ui)
     {
         _seedRow = AddRow("", 14, SelectSeed);
         _difficultyRow = AddRow("", 38, NextDifficulty);
-        AddRow("Advanced Settings", 74, OpenAdvanced);
-        AddBar("Back", 80, 109, 60, GoBack);
-        AddBar("Create", 160, 109, 60, Confirm);
+        AddBar("Back", 80, 72, 60, GoBack);
+        AddBar("Create", 160, 72, 60, Confirm);
     }
 
     private MenuButton AddRow(string text, int y, Action onClick)
@@ -35,11 +38,6 @@ public class NewSaveDialog : Dialog
     private void SelectSeed()
     {
         Field = 0;
-    }
-
-    private void OpenAdvanced()
-    {
-        Advanced?.Invoke();
     }
 
     private void GoBack()
@@ -55,8 +53,7 @@ public class NewSaveDialog : Dialog
 
     public override void Open()
     {
-        if (!Keep) (_seed, _difficulty) = ("", Difficulty.Normal);
-        Keep = false;
+        (_seed, _difficulty) = ("", Difficulty.Normal);
         base.Open();
     }
 
@@ -89,6 +86,7 @@ public class NewSaveDialog : Dialog
 }
 
 // loading bar, runs the action once when full
+// the bar is a ColoredRectangleRuntime whose Width grows every frame
 public class LoadingDialog : Dialog
 {
     private const float WaitSeconds = 0.7f, BarWidth = 268;
@@ -133,10 +131,12 @@ public class LoadingDialog : Dialog
     }
 }
 
-// delete confirmation. "No" is first so Enter doesn't delete by accident
+// "are you sure?" popup. "No" is first so Enter never confirms by accident
+// used for: delete, rename, new game, quit
 public class ConfirmDialog : Dialog
 {
-    private readonly TextRuntime _text;
+    private readonly TextRuntime _text, _detail;
+    private readonly MenuButton _yesButton;
     private Action _yes, _no;
 
     public override Point PanelSize
@@ -148,15 +148,17 @@ public class ConfirmDialog : Dialog
     {
         Columns = 2;
         _text = MenuUI.AddText(Layer, "", 16, 34);
-        MenuUI.AddText(Layer, "This cannot be undone.", 16, 54);
+        _detail = MenuUI.AddText(Layer, "", 16, 54);
         AddBar("No", 20, 96, 90, SayNo);
-        AddBar("Yes, delete", 140, 96, 90, SayYes);
+        _yesButton = AddBar("Yes", 140, 96, 90, SayYes);
     }
 
     // call before Open()
-    public void Set(string message, Action yes, Action no)
+    public void Set(string message, string detail, string yesLabel, Action yes, Action no)
     {
         _text.Text = message;
+        _detail.Text = detail;
+        _yesButton.Text = yesLabel;
         _yes = yes;
         _no = no;
     }
@@ -174,5 +176,119 @@ public class ConfirmDialog : Dialog
     public override void Typed(char letter)
     {
         if (letter == '\b') SayNo();
+    }
+}
+
+// a message with one Back button (for example "No save data found")
+public class MessageDialog : Dialog
+{
+    public Action Back;
+
+    private readonly TextRuntime _text;
+
+    public override Point PanelSize
+    {
+        get { return new Point(250, 104); }
+    }
+
+    public MessageDialog(MenuUI ui) : base(ui)
+    {
+        _text = MenuUI.AddText(Layer, "", 16, 34);
+        AddBar("Back", 20, 74, 210, GoBack);
+    }
+
+    // call before Open()
+    public void Set(string title, string text)
+    {
+        Message = title;
+        _text.Text = text;
+    }
+
+    private void GoBack()
+    {
+        Back?.Invoke();
+    }
+
+    public override void Typed(char letter)
+    {
+        if (letter == '\b') GoBack();
+    }
+}
+
+// rename a save: edit the name and press Rename (the confirm dialog then asks "are you sure?")
+// the same name is invalid (nothing to change), a taken name becomes Name(2) later in SaveStorage
+public class RenameDialog : Dialog
+{
+    public Action<string> Rename; // gets the new name
+    public Action Back;
+
+    private const int NameRow = 0;
+
+    private readonly MenuButton _nameRow;
+    private readonly TextRuntime _oldText, _invalid;
+    private string _oldName = "";
+    private string _typed = "";
+
+    public override Point PanelSize
+    {
+        get { return new Point(250, 124); }
+    }
+
+    public RenameDialog(MenuUI ui) : base(ui)
+    {
+        Message = "Rename save file";
+        _oldText = MenuUI.AddText(Layer, "", 16, 28);
+        _nameRow = Add(new MenuButton(Layer, new Rectangle(10, 48, 230, 20), "", false, SelectName));
+        _invalid = MenuUI.AddText(Layer, "", 16, 72);
+        _invalid.Color = new Color(230, 90, 90);
+        AddBar("Back", 20, 100, 90, GoBack);
+        AddBar("Rename", 140, 100, 90, Confirm);
+    }
+
+    // call before Open(): the box starts with the old name so you can edit it
+    public void Set(string oldName)
+    {
+        _oldName = oldName;
+        _typed = oldName;
+        _invalid.Text = "";
+    }
+
+    private void SelectName()
+    {
+        Field = NameRow;
+    }
+
+    private void GoBack()
+    {
+        Back?.Invoke();
+    }
+
+    public override void Typed(char letter)
+    {
+        if (Field != NameRow) return;
+
+        _typed = SaveStorage.TypeInto(_typed, letter);
+        _invalid.Text = "";
+    }
+
+    protected override void Enter()
+    {
+        if (Field == NameRow) Confirm();
+        else base.Enter();
+    }
+
+    protected override void Show()
+    {
+        _oldText.Text = "Old : " + _oldName;
+        _nameRow.Text = "New : " + (Field == NameRow ? _typed + "_" : _typed);
+    }
+
+    private void Confirm()
+    {
+        string name = _typed.Trim();
+
+        if (name == "") _invalid.Text = "Invalid : type a name";
+        else if (string.Equals(name, _oldName, StringComparison.OrdinalIgnoreCase)) _invalid.Text = "Invalid : the name is the same";
+        else Rename?.Invoke(name);
     }
 }

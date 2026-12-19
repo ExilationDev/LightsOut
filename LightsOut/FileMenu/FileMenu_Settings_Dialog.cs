@@ -7,6 +7,8 @@ using Microsoft.Xna.Framework.Media;
 namespace LightsOut.Scripts.Screens.File_menu;
 
 // Music and SFX volume sliders. Up/Down pick a row, Left/Right change the volume.
+// Slider is a ready-made Gum Forms control. Its drawing is slider.Visual, so we add that to our layer.
+// Events: ValueChanged (every change), ValueChangeCompleted (when the mouse is released). IsFocused = focus look.
 public class OptionsDialog : Dialog
 {
     public Action Back;

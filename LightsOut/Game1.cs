@@ -5,6 +5,7 @@ using LightsOut.Scripts.Screens.Art_menu;
 using LightsOut.Scripts.Screens.File_menu;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
+using Microsoft.Xna.Framework.Input;
 using MonoGame.Extended.Input;
 using MonoGame.Extended.Screens;
 using MonoGameLibrary;
@@ -33,8 +34,13 @@ public class Game1 : Core
     private Stage stage = Stage.Entrance;   // Entrance muna, then File Menu, then Main Menu
     private Stage? nextStage;           // menus set this, Update switches to it
     private bool fileMenuHasBack;       // false = first file menu at start, true = opened from New Game
+    private MenuPage fileMenuPage = MenuPage.Saves; // the popup the file menu opens on (the main menu asks for the others)
     private string fileMenuFolder;      // remember the gum folder for the file menu
     private FileMenu_Screen fileMenu;
+    private bool popupOverMainMenu;     // true = a main menu sign opened the popup, so the cave shows behind it
+
+    // the cave only shows behind popups of the main menu (not the first file menu at game start)
+    private bool ShowCaveBehindPopup => stage == Stage.FileMenu && popupOverMainMenu;
 
     public Game1() : base(Config.Window.Title, Config.Window.Width, Config.Window.Height, Config.Window.FullScreen)
     {
@@ -46,9 +52,10 @@ public class Game1 : Core
         windowController.Start(Config.Window.Width, Config.Window.Height);
 
         artMenu = new MainMenu_Screen(this, Config,
-            onNewGame: () => { fileMenuHasBack = true; nextStage = Stage.FileMenu; },
+            onNewGame: () => OpenPopup(MenuPage.NewGame),
             onLoadGame: LoadGame,
-            onQuit: Exit);
+            onSettings: () => OpenPopup(MenuPage.Options),
+            onQuit: () => OpenPopup(MenuPage.Quit));
     }
 
     protected override void Initialize()
@@ -74,7 +81,12 @@ public class Game1 : Core
         KeyboardExtended.Update();
         KeyboardStateExtended = KeyboardExtended.GetState();
         GumUI.Update(gameTime);
-        if (stage == Stage.ArtMenu) artMenu.Update(gameTime);
+        if (stage == Stage.ArtMenu)
+        {
+            artMenu.Update(gameTime);
+            if (KeyboardStateExtended.WasKeyPressed(Keys.Escape)) OpenPopup(MenuPage.Quit); // Esc = the Quit popup
+        }
+        if (ShowCaveBehindPopup) artMenu.UpdateBackdrop(gameTime);
         if (stage == Stage.Loading) loadingScreen.Update(gameTime);
         if (stage == Stage.Entrance) entranceScreen.Update(gameTime);
 
@@ -90,8 +102,14 @@ public class Game1 : Core
         if (stage != Stage.Gameplay) GraphicsDevice.Clear(ClearColor);
 
         base.Draw(gameTime);
-        if (stage == Stage.ArtMenu) artMenu.Draw();
-        else GumUI.Draw();
+        if (stage == Stage.ArtMenu)
+        {
+            artMenu.Draw();
+            return;
+        }
+
+        if (ShowCaveBehindPopup) artMenu.DrawBackdrop();   // cave first
+        GumUI.Draw();                                      // then the popup on top
     }
 
     // switches the stage if a menu asked for one
@@ -128,13 +146,18 @@ public class Game1 : Core
     {
         IsMouseVisible = true;
         ToolsUtilities.FileManager.RelativeDirectory = fileMenuFolder;
-        bool hasBack = fileMenuHasBack;
+        MenuPage page = fileMenuPage;
+        fileMenuPage = MenuPage.Saves;
+
         fileMenu = new FileMenu_Screen(Instance)
         {
-            ShowBackButton = hasBack,
-            // at start: save picked, go to the main menu. From New Game: start the game
-            OnNewGame = () => nextStage = hasBack ? Stage.Loading : Stage.ArtMenu,
-            OnBackToMainMenu = () => nextStage = Stage.ArtMenu
+            ShowBackButton = fileMenuHasBack,
+            Page = page,
+            // a save was picked or created: back to the main menu (Load Game starts it)
+            OnNewGame = () => nextStage = Stage.ArtMenu,
+            OnBackToMainMenu = () => nextStage = Stage.ArtMenu,
+            // "Yes" on a popup: Quit closes the game, New Game opens the save picker
+            OnConfirm = page == MenuPage.Quit ? Exit : OpenNewGameSaves
         };
         screenManager.ShowScreen(fileMenu);
     }
@@ -152,22 +175,38 @@ public class Game1 : Core
         loadingScreen.Show(GraphicsDevice, () => nextStage = Stage.Gameplay);
     }
 
-    // Load Game button on the main menu
-    //   a save is loaded (made or picked in the file menu) -> go to the game
-    //   none loaded but save files exist (after End Run)    -> pick one in the file menu
-    //   no save files at all                                 -> "No save data found" page
+    // the signs of the main menu open popups. They are all made by the file menu screen
+    private void OpenPopup(MenuPage page)
+    {
+        fileMenuPage = page;
+        popupOverMainMenu = true;
+        nextStage = Stage.FileMenu;
+    }
+
+    // the save picker with a Back button (the first one at game start has none)
+    private void OpenSavePicker(MenuPage page)
+    {
+        fileMenuHasBack = true;
+        OpenPopup(page);
+    }
+
+    // "Yes" on New Game: pick or create a save file, its save state is replaced
+    private void OpenNewGameSaves()
+    {
+        OpenSavePicker(MenuPage.NewGameSaves);
+    }
+
+    // Load Game button on the main menu: loads the SAVE STATE of the current save file
+    //   the loaded save file has a state -> go to the game
+    //   no save file is loaded yet       -> pick one in the file menu
+    //   no state / no save files         -> "No save data found" popup
     private void LoadGame()
     {
         bool saveIsLoaded = System.Array.IndexOf(SaveStorage.ListSaves(), GameSession.SaveName) >= 0;
-        System.Console.WriteLine($"[Game1] Load Game: loaded='{GameSession.SaveName}', saves on disk={SaveStorage.ListSaves().Length}");
 
-        if (saveIsLoaded) nextStage = Stage.Loading;
-        else if (SaveStorage.ListSaves().Length > 0)
-        {
-            fileMenuHasBack = true;
-            nextStage = Stage.FileMenu;
-        }
-        else artMenu.GoTo(SignNames.LoadGame);
+        if (saveIsLoaded && GameSession.Progress != null) nextStage = Stage.Loading;
+        else if (!saveIsLoaded && SaveStorage.ListSaves().Length > 0) OpenSavePicker(MenuPage.Saves);
+        else OpenPopup(MenuPage.NoSaves);
     }
 
     // uses the save's seed, or the config one if none
