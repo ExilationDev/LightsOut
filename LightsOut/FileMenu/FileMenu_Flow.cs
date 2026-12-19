@@ -1,5 +1,4 @@
-﻿using LightsOut.Game_Data;
-using LightsOut.Scripts.Screens.File_menu;
+﻿using LightsOut.Scripts.Screens.File_menu;
 using Microsoft.Xna.Framework;
 
 namespace LightsOut.Scripts.Screens;
@@ -84,7 +83,9 @@ public sealed partial class FileMenu_Screen
     // a save was picked or created
     private void Start(SaveData save)
     {
-        GameSession.Begin(save);
+        GameSession.SaveName = save.Name;
+        GameSession.Seed = save.Seed;
+        GameSession.Difficulty = save.Difficulty;
         CloseMenu();
         OnNewGame?.Invoke();
     }

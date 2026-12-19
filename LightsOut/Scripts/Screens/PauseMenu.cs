@@ -78,10 +78,11 @@ public class PauseMenu
         _current.Update(seconds);
     }
 
-    // Save and Quit: closes the menu, then the game saves (level + position) and leaves gameplay
+    // Save and Quit: only replaces the current save file (no new file), closes the menu, then the game leaves gameplay
     private void SaveThenQuit()
     {
-        // GameplayScreen already saved before calling quit
+        GameSession.SaveNow();
+
         Close();
         _quit?.Invoke();
     }

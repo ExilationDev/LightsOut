@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using Gum;
 using LightsOut.Scripts.Screens.File_menu;
 using Microsoft.Xna.Framework;
@@ -13,13 +12,13 @@ namespace LightsOut.Scripts.Screens;
 
 // loading screen before the game starts: black bg, title, loading bar, random tip
 // click the tip (or press Space) to see the next one
-// Show() it and call Update() every frame. It runs the loading steps one per frame (so the bar keeps moving),
-// and when the work is done and the bar is full it runs the action once. Call Hide() after the game loaded
+// Show() it and call Update() every frame. When the bar is full it runs the action once
+// (the heavy loading goes there). Call Hide() after the game loaded
 public class LoadingScreen
 {
     private const int DesignWidth = 320, DesignHeight = 180; // laid out at this size then zoomed to fit
     private const int BarX = 60, BarY = 86, BarWidth = 200;
-    private const float MinSeconds = 1f;                    // shortest time it stays up
+    private const float MinSeconds = 2.5f;                  // shortest time it stays up
 
     private static readonly string[] Tips =
     {
@@ -37,8 +36,6 @@ public class LoadingScreen
     private TextRuntime _status, _tip;
     private GraphicsDevice _device;
     private Action _then;
-    private IEnumerator<float> _work;   // the real loading, one step per frame
-    private float _realProgress;
     private float _time, _oldZoom;
     private int _fullFrames, _scale, _tipIndex;
     private bool _wasClicking;
@@ -76,19 +73,11 @@ public class LoadingScreen
     }
 
     // ------------------------------------------------------------ show / hide
-    // then = runs once when the loading is done and the bar is full
+    // then = runs once when the bar is full
     public void Show(GraphicsDevice device, Action then)
-    {
-        Show(device, null, then);
-    }
-
-    // work = the heavy loading as small steps, each yield is the progress 0..1 (null = nothing to load)
-    public void Show(GraphicsDevice device, IEnumerable<float> work, Action then)
     {
         _device = device;
         _then = then;
-        _work = work?.GetEnumerator();
-        _realProgress = work == null ? 1f : 0f;
         _time = 0;
         _fullFrames = 0;
 
@@ -128,23 +117,12 @@ public class LoadingScreen
         _time += (float)gameTime.ElapsedGameTime.TotalSeconds;
         Layout();
 
-        // one loading step per frame, the bar is drawn between steps
-        if (_work != null)
-        {
-            if (_work.MoveNext()) _realProgress = _work.Current;
-            else
-            {
-                _work = null;
-                _realProgress = 1f;
-            }
-        }
-
-        float progress = Math.Min(_realProgress, Math.Min(_time / MinSeconds, 1f));
+        float progress = Math.Min(_time / MinSeconds, 1f);
         _fill.Width = BarWidth * progress;
         _status.Text = "Loading" + new string('.', (int)(_time * 3) % 4);
         UpdateTip();
 
-        if (progress < 1f || _work != null || _then == null) return;
+        if (progress < 1f || _then == null) return;
         if (++_fullFrames < 2) return; // let the full bar draw first
 
         Action done = _then;
