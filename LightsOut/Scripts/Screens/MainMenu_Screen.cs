@@ -1,6 +1,5 @@
 ﻿using System;
 using System.IO;
-using System.Linq;
 using Gum;
 using Gum.Wireframe;
 using LightsOut.Scripts.Screens.Art_menu;
@@ -13,16 +12,12 @@ using BlendState = Microsoft.Xna.Framework.Graphics.BlendState;
 
 namespace LightsOut.Scripts.Screens;
 
-// the art main menu (Gum/MainMenu.gumx): the home page with its 4 signs. The signs open popups (see Game1)
+// the art main menu (Gum/MainMenu.gumx): the home page with its 4 signs. Game1 opens the popup of the clicked sign
 // draws into a render target with whole-number zoom, then stretches it over the window
 public class MainMenu_Screen
 {
     private readonly Game _game;
     private readonly GameConfig _config;
-    private readonly Action _onNewGame;
-    private readonly Action _onLoadGame;
-    private readonly Action _onSettings;
-    private readonly Action _onQuit;
     private readonly MenuPointer _pointer = new MenuPointer();
 
     private MainMenu_HomePage _home;
@@ -34,20 +29,17 @@ public class MainMenu_Screen
     private int _scale;
     private SpriteBatch _batch;
     private bool _shown;
+    private string _clickedSign;   // name of the sign that was clicked, null = none
 
     private GumService GumUI
     {
         get { return GumService.Default; }
     }
 
-    public MainMenu_Screen(Game game, GameConfig config, Action onNewGame, Action onLoadGame, Action onSettings, Action onQuit)
+    public MainMenu_Screen(Game game, GameConfig config)
     {
         _game = game;
         _config = config;
-        _onNewGame = onNewGame;
-        _onLoadGame = onLoadGame;
-        _onSettings = onSettings;
-        _onQuit = onQuit;
     }
 
     // loads the gum project and builds the home page
@@ -60,8 +52,22 @@ public class MainMenu_Screen
         _batch = new SpriteBatch(_game.GraphicsDevice);
 
         // only the Home screen is Gum art. New Game, Load Game, Settings and Quit are popups (see FileMenu_Screen)
-        GraphicalUiElement home = project.Screens.First(screen => screen.Name == SignNames.Home).ToGraphicalUiElement();
+        GraphicalUiElement home = FindScreen(project, SignNames.Home).ToGraphicalUiElement();
         CreateHome(home);
+    }
+
+    // the screen made in the Gum editor with this name
+    private Gum.DataTypes.ScreenSave FindScreen(Gum.DataTypes.GumProjectSave project, string name)
+    {
+        foreach (Gum.DataTypes.ScreenSave screen in project.Screens)
+        {
+            if (screen.Name == name)
+            {
+                return screen;
+            }
+        }
+
+        return null;
     }
 
     private Gum.DataTypes.GumProjectSave LoadGumProject()
@@ -196,21 +202,14 @@ public class MainMenu_Screen
     }
 
     // where the picture goes in the window, same scale on X and Y (no stretching)
-    // FillWindow true = fills the window, edges get cropped
-    // FillWindow false = shows everything, may have black bars
+    // the whole picture always fits (nothing is cropped), the window may show black bars
     private Rectangle GetPictureArea()
     {
         PresentationParameters window = _game.GraphicsDevice.PresentationParameters;
 
         float scaleByWidth = window.BackBufferWidth / (float)_designWidth;
         float scaleByHeight = window.BackBufferHeight / (float)_designHeight;
-
         float scale = Math.Min(scaleByWidth, scaleByHeight);
-
-        if (_config.Menu.FillWindow)
-        {
-            scale = Math.Max(scaleByWidth, scaleByHeight);
-        }
 
         int width = (int)MathF.Round(_designWidth * scale);
         int height = (int)MathF.Round(_designHeight * scale);
@@ -238,25 +237,17 @@ public class MainMenu_Screen
         _picture = new RenderTarget2D(_game.GraphicsDevice, _designWidth * scale, _designHeight * scale);
     }
 
-    // the four signs of the home page call these (Game1 opens the matching popup)
-    public void StartNewGame()
+    // the home page calls this when a sign is clicked
+    public void ChooseSign(string signName)
     {
-        _onNewGame?.Invoke();
+        _clickedSign = signName;
     }
 
-    public void LoadGame()
+    // Game1 asks every frame: gives the clicked sign once, then forgets it (null = nothing clicked)
+    public string TakeClickedSign()
     {
-        _onLoadGame?.Invoke();
-    }
-
-    // opens the Options popup (same one as the pause menu)
-    public void OpenSettings()
-    {
-        _onSettings?.Invoke();
-    }
-
-    public void QuitGame()
-    {
-        _onQuit?.Invoke();
+        string signName = _clickedSign;
+        _clickedSign = null;
+        return signName;
     }
 }

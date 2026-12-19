@@ -59,31 +59,10 @@ public class MainMenu_HomePage : MainMenu_Pages
             }
         }
 
-        // open the page after the loop so we don't change pages mid-loop
+        // tell the menu after the loop (Game1 opens the popup of that sign)
         if (clickedSign != null)
         {
-            OpenPage(clickedSign.PageName);
-        }
-    }
-
-    // every sign opens a popup (made in code, same look as the Options popup)
-    private void OpenPage(string pageName)
-    {
-        if (pageName == SignNames.NewGame)
-        {
-            Menu.StartNewGame();
-        }
-        else if (pageName == SignNames.LoadGame)
-        {
-            Menu.LoadGame();
-        }
-        else if (pageName == SignNames.Settings)
-        {
-            Menu.OpenSettings();
-        }
-        else
-        {
-            Menu.QuitGame();
+            Menu.ChooseSign(clickedSign.PageName);
         }
     }
 

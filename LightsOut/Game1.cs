@@ -29,7 +29,10 @@ public class Game1 : Core
     private readonly MainMenu_Screen artMenu;
     private readonly LoadingScreen loadingScreen = new LoadingScreen();
     private readonly EntranceScreen entranceScreen = new EntranceScreen();
-    private GumService GumUI => GumService.Default;
+    private GumService GumUI
+    {
+        get { return GumService.Default; }
+    }
 
     private Stage stage = Stage.Entrance;   // Entrance muna, then File Menu, then Main Menu
     private Stage? nextStage;           // menus set this, Update switches to it
@@ -37,10 +40,12 @@ public class Game1 : Core
     private MenuPage fileMenuPage = MenuPage.Saves; // the popup the file menu opens on (the main menu asks for the others)
     private string fileMenuFolder;      // remember the gum folder for the file menu
     private FileMenu_Screen fileMenu;
-    private bool popupOverMainMenu;     // true = a main menu sign opened the popup, so the cave shows behind it
 
-    // the cave only shows behind popups of the main menu (not the first file menu at game start)
-    private bool ShowCaveBehindPopup => stage == Stage.FileMenu && popupOverMainMenu;
+    // the cave shows behind every file menu page
+    private bool ShowCaveBehindPopup
+    {
+        get { return stage == Stage.FileMenu; }
+    }
 
     public Game1() : base(Config.Window.Title, Config.Window.Width, Config.Window.Height, Config.Window.FullScreen)
     {
@@ -51,18 +56,12 @@ public class Game1 : Core
         windowController = new WindowController(this, Graphics);
         windowController.Start(Config.Window.Width, Config.Window.Height);
 
-        artMenu = new MainMenu_Screen(this, Config,
-            onNewGame: () => OpenPopup(MenuPage.NewGame),
-            onLoadGame: LoadGame,
-            onSettings: () => OpenPopup(MenuPage.Options),
-            onQuit: () => OpenPopup(MenuPage.Quit));
+        artMenu = new MainMenu_Screen(this, Config);
     }
 
     protected override void Initialize()
     {
-        ContentTypeReaderManager.AddTypeCreator(
-            typeof(EntityDataReader).FullName,
-            () => new EntityDataReader());
+        ContentTypeReaderManager.AddTypeCreator(typeof(EntityDataReader).FullName, CreateEntityDataReader);
 
         base.Initialize();
 
@@ -84,6 +83,7 @@ public class Game1 : Core
         if (stage == Stage.ArtMenu)
         {
             artMenu.Update(gameTime);
+            OpenClickedSign();
             if (KeyboardStateExtended.WasKeyPressed(Keys.Escape)) OpenPopup(MenuPage.Quit); // Esc = the Quit popup
         }
         if (ShowCaveBehindPopup) artMenu.UpdateBackdrop(gameTime);
@@ -138,7 +138,7 @@ public class Game1 : Core
     {
         IsMouseVisible = false;
         ToolsUtilities.FileManager.RelativeDirectory = fileMenuFolder; // art menu changed it
-        entranceScreen.Show(GraphicsDevice, () => nextStage = Stage.FileMenu);
+        entranceScreen.Show(GraphicsDevice, GoToFileMenu);
     }
 
     // builds a fresh file menu screen
@@ -154,10 +154,9 @@ public class Game1 : Core
             ShowBackButton = fileMenuHasBack,
             Page = page,
             // a save was picked or created: back to the main menu (Load Game starts it)
-            OnNewGame = () => nextStage = Stage.ArtMenu,
-            OnBackToMainMenu = () => nextStage = Stage.ArtMenu,
-            // "Yes" on a popup: Quit closes the game, New Game opens the save picker
-            OnConfirm = page == MenuPage.Quit ? Exit : OpenNewGameSaves
+            OnNewGame = GoToMainMenu,
+            OnBackToMainMenu = GoToMainMenu,
+            OnConfirm = ConfirmPopup
         };
         screenManager.ShowScreen(fileMenu);
     }
@@ -172,14 +171,52 @@ public class Game1 : Core
     private void ShowLoadingScreen()
     {
         IsMouseVisible = false;
-        loadingScreen.Show(GraphicsDevice, () => nextStage = Stage.Gameplay);
+        loadingScreen.Show(GraphicsDevice, GoToGameplay);
+    }
+
+    private ContentTypeReader CreateEntityDataReader()
+    {
+        return new EntityDataReader();
+    }
+
+    // the screens call these when they are done, Update then switches the stage
+    private void GoToMainMenu()
+    {
+        nextStage = Stage.ArtMenu;
+    }
+
+    private void GoToFileMenu()
+    {
+        nextStage = Stage.FileMenu;
+    }
+
+    private void GoToGameplay()
+    {
+        nextStage = Stage.Gameplay;
+    }
+
+    // the main menu only remembers which sign was clicked, here we decide what it does
+    private void OpenClickedSign()
+    {
+        string sign = artMenu.TakeClickedSign();
+
+        if (sign == SignNames.NewGame) OpenPopup(MenuPage.NewGame);
+        else if (sign == SignNames.LoadGame) LoadGame();
+        else if (sign == SignNames.Settings) OpenPopup(MenuPage.Options);
+        else if (sign == SignNames.Quit) OpenPopup(MenuPage.Quit);
+    }
+
+    // "Yes" on a popup: Quit closes the game, New Game opens the save picker
+    private void ConfirmPopup()
+    {
+        if (fileMenu.Page == MenuPage.Quit) Exit();
+        else OpenNewGameSaves();
     }
 
     // the signs of the main menu open popups. They are all made by the file menu screen
     private void OpenPopup(MenuPage page)
     {
         fileMenuPage = page;
-        popupOverMainMenu = true;
         nextStage = Stage.FileMenu;
     }
 
@@ -216,7 +253,7 @@ public class Game1 : Core
         screenManager.ShowScreen(new GameplayScreen(Instance)
         {
             worldSeed = seed,
-            OnSaveAndQuit = () => nextStage = Stage.ArtMenu   // pause menu: save is already written, back to the main menu
+            OnSaveAndQuit = GoToMainMenu   // pause menu: save is already written, back to the main menu
         });
     }
 
