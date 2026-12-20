@@ -13,11 +13,9 @@ namespace LightsOut.Scripts.Entities;
 
 public class Enemy : Entity
 {
-    private readonly PathfindingGrid pathfindingGrid;
+    private readonly EnemyPathAgent enemyPathAgent;
     private Vector2 inputMovement;
     private Vector2 prevMovement;
-    private List<Vector2> currentPath = new();
-    private float repathTimer;
 
     public Vector2 Position { get => entityPosition; set => entityPosition = value; }
     public Vector2 InputMovement { get => inputMovement; set => inputMovement = value; }
@@ -30,7 +28,7 @@ public class Enemy : Entity
     public Enemy(World world, PathfindingGrid pathfindingGrid, Entity target)
     {
         Target = target;
-        this.pathfindingGrid = pathfindingGrid;
+        enemyPathAgent = new EnemyPathAgent(pathfindingGrid);
         enemyPhysicsController = new EnemyPhysicsController(world, entityPosition, radius: 0.2f, colliderOffsetPixels: new Vector2(0f, -2f));
         entityPosition = enemyPhysicsController.PixelPosition;
 
@@ -70,44 +68,23 @@ public class Enemy : Entity
         spriteBatch.Draw(animatedSprite, entityPosition);
     }
 
-    public void SetDestination(Vector2 targetWorldPos)
+    public Vector2 FollowTarget(GameTime gameTime)
     {
-        currentPath = pathfindingGrid.FindPath(Position, targetWorldPos);
+        if (Target == null) return Vector2.Zero;
+
+        Vector2? nextWaypoint = enemyPathAgent.GetNextWaypoint(
+            entityPosition,
+            Target.entityPosition,
+            gameTime
+        );
+
+        if (!nextWaypoint.HasValue) return Vector2.Zero;
+
+        Vector2 toWaypoint = nextWaypoint.Value - entityPosition;
+        if (toWaypoint.LengthSquared() <= 0.0001f) return Vector2.Zero;
+
+        return Vector2.Normalize(toWaypoint);
     }
-
-    public Vector2 FollowTarget(GameTime gameTime, float repathInterval = 0.2f, float arrivalRadius = 4f)
-    {
-        if (Target == null)
-            return Vector2.Zero;
-
-        repathTimer -= (float)gameTime.ElapsedGameTime.TotalSeconds;
-        if (repathTimer <= 0f)
-        {
-            repathTimer = repathInterval;
-            currentPath = pathfindingGrid.FindPath(Position, Target.entityPosition);
-        }
-
-        if (currentPath.Count == 0)
-            return Vector2.Zero;
-
-        Vector2 toWaypoint = currentPath[0] - Position;
-
-        if (toWaypoint.LengthSquared() < arrivalRadius * arrivalRadius)
-        {
-            currentPath.RemoveAt(0);
-            if (currentPath.Count == 0)
-                return Vector2.Zero;
-
-            toWaypoint = currentPath[0] - Position;
-        }
-
-        return toWaypoint.LengthSquared() > 1f
-            ? Vector2.Normalize(toWaypoint)
-            : Vector2.Zero;
-    }
-
-    public void ResetRepathTimer() => repathTimer = 0f;
-    public void ClearPath() => currentPath.Clear();
 
     private void UpdateAnimation()
     {
@@ -173,7 +150,7 @@ public class IdleState : IEnemyState
 
 public class ChaseState : IEnemyState
 {
-    public void Enter(Enemy enemy) => enemy.ResetRepathTimer();
+    public void Enter(Enemy enemy) {}
 
     public void Update(Enemy enemy, GameTime gameTime)
     {
@@ -200,10 +177,7 @@ public class ChaseState : IEnemyState
         enemy.InputMovement = enemy.FollowTarget(gameTime);
     }
 
-    public void Exit(Enemy enemy)
-    {
-        enemy.ClearPath();
-    }
+    public void Exit(Enemy enemy) {}
 }
 
 public class AttackState : IEnemyState
@@ -373,8 +347,6 @@ public class JumpAttackState : IEnemyState
 
         Vector2 toTarget = enemy.Target.entityPosition - enemy.Position;
         jumpDirection = toTarget != Vector2.Zero ? Vector2.Normalize(toTarget) : Vector2.Zero;
-
-        System.Diagnostics.Debug.WriteLine(jumpDirection);
 
         activeController = enemy.AnimatedSprite.SetAnimation("attack");
         activeController.OnAnimationEvent += OnJumpAnimationEvent;

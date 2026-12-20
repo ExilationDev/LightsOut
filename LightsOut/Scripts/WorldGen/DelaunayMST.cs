@@ -5,6 +5,8 @@ using Microsoft.Xna.Framework;
 
 namespace LightsOut.Scripts.WorldGen;
 
+// took me a shit ton of patience just to understand what a delaunay graph is
+// mst is really easy if you already have a graph that you need to make it a tree in linearithmic time
 public readonly struct Edge : IComparable<Edge>
 {
     public int U { get; }

@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework;
 
 namespace LightsOut.Scripts.WorldGen;
 
+// spawn some entities lol
 public static class DungeonEntitySpawner
 {
     public static DungeonGrid GenerateMarkers(

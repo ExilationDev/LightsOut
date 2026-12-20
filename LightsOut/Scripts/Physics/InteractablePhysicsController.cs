@@ -3,7 +3,8 @@ using nkast.Aether.Physics2D.Dynamics;
 
 namespace LightsOut.Scripts.Physics;
 
-public class InteractablePhysicsController : PhysicsController
+// ahh yes, even the interactables have a physics controller of their own
+public sealed class InteractablePhysicsController : PhysicsController
 {
     public InteractablePhysicsController(World world, Vector2 spawnWorldPos, int tileSize = 16, float radius = 0.4f, Vector2? colliderOffsetPixels = null)
     {
