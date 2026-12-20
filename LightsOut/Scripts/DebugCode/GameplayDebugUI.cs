@@ -1,6 +1,8 @@
 ﻿using System;
+using System.Text;
 using Gum.Forms.Controls;
 using Gum.GueDeriving;
+using LightsOut.Scripts.DebugCode;
 using LightsOut.Scripts.Entities;
 using LightsOut.Scripts.Physics;
 using LightsOut.Scripts.Screens;
@@ -150,8 +152,19 @@ public class GameplayDebugUI : Panel
             ContactCount: {world.ContactCount}
             ProxyCount: {world.ProxyCount}
             """,
+            DebugNavigatorState.Entities => $"""
+            Performance FPS: {PerfStats.Fps}
+            Total Average MS: {PerfStats.TotalAvgMs}ms
+            AI (all): {string.Format("{0:0.00}", PerfStats.Ai.AvgMs)}ms (peak {string.Format("{0:0.00}", PerfStats.Ai.PeakMs)}ms)
+            A* AI: {string.Format("{0:0.00}", PerfStats.Pathfind.AvgMs)}ms (peak {string.Format("{0:0.00}", PerfStats.Pathfind.PeakMs)}ms)
+            Physics: {string.Format("{0:0.00}", PerfStats.Physics.AvgMs)}ms (peak {string.Format("{0:0.00}", PerfStats.Physics.PeakMs)}ms)
+            Draw: {string.Format("{0:0.00}", PerfStats.Draw.AvgMs)}ms (peak {string.Format("{0:0.00}", PerfStats.Draw.PeakMs)}ms)
+            Repath Updates: {string.Format("{0:0.0}", PerfStats.AvgRepathsPerUpdate)}ms (peak {PerfStats.PeakRepathsPerUpdate}ms)
+            GC: {PerfStats.GcGen0}/{PerfStats.GcGen1}/{PerfStats.GcGen2} | Alloc: {PerfStats.AllocatedMbPerSec:0.0} MB/s
+            Bodies: {PerfStats.Bodies} | Contacts: {PerfStats.Contacts}
+            """,
             DebugNavigatorState.Game => $"""
-            FPS: {FpsCounter.CurrentFps}
+            Game FPS: {FpsCounter.CurrentFps}
             GameResolution: {Core.GraphicsDevice.Viewport.Width} X {Core.GraphicsDevice.Viewport.Height}
             DisplayResolution: {GraphicsAdapter.DefaultAdapter.CurrentDisplayMode.Width} X {GraphicsAdapter.DefaultAdapter.CurrentDisplayMode.Height}
             ActiveGPU: {Core.GraphicsDevice.Adapter.Description}

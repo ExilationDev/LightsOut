@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using LightsOut.Scripts.DebugCode;
 using LightsOut.Scripts.WorldGen;
 using Microsoft.Xna.Framework;
 using Roy_T.AStar.Graphs;
@@ -9,12 +10,19 @@ using Roy_T.AStar.Primitives;
 
 namespace LightsOut.Scripts.Pathfinding;
 
+// idk what the fuck is causing this but A* pathfinding allocating on each enemy is making this shit go nuts
+// for clarification, look at the debug mode in game
 public class PathfindingGrid
 {
+    public int TileSize => tileSize;
+
     private readonly Grid grid;
-    private readonly int tileSize;
     private readonly int cols;
     private readonly int rows;
+    private readonly int tileSize;
+
+    // Cache Pathfinder
+    private readonly PathFinder pathFinder = new PathFinder();
 
     private bool[,] walkableMap;
 
@@ -22,7 +30,9 @@ public class PathfindingGrid
     {
         cols = logicalGrid.Width;
         rows = logicalGrid.Height;
+
         this.tileSize = tileSize;
+
         walkableMap = new bool[cols, rows];
 
         GridSize gridSize = new GridSize(cols, rows);
@@ -61,29 +71,38 @@ public class PathfindingGrid
         }
     }
 
-    public List<Vector2> FindPath(Vector2 startWorld, Vector2 endWorld)
+    public bool FindPath(Vector2 startWorld, Vector2 endWorld, List<Vector2> outWayPoints)
     {
+        outWayPoints.Clear();
+
+        GridPosition rawStart = WorldToGrid(startWorld);
         GridPosition? startGrid = GetNearestWalkableNode(WorldToGrid(startWorld));
         GridPosition? endGrid = GetNearestWalkableNode(WorldToGrid(endWorld));
 
-        if (startGrid == null || endGrid == null)
-            return new List<Vector2>();
+        if (startGrid == null || endGrid == null) return false;
 
-        PathFinder pathFinder = new PathFinder();
-        Path path = pathFinder.FindPath(startGrid.Value, endGrid.Value, grid);
-        List<Vector2> waypoints = new List<Vector2>(path.Edges.Count);
+        if (startGrid.Value != rawStart) outWayPoints.Add(GridToWorldCenter(startGrid.Value));
 
-        if (startGrid.Value != WorldToGrid(startWorld))
+        if (startGrid.Value == endGrid.Value) return outWayPoints.Count > 0;
+
+        PerfStats.RecordPathQuery();
+        PerfStats.Pathfind.Begin();
+        Path path;
+        try
         {
-            waypoints.Add(GridToWorldCenter(startGrid.Value));
+            path = pathFinder.FindPath(startGrid.Value, endGrid.Value, grid);
+        }
+        finally
+        {
+            PerfStats.Pathfind.End();
         }
 
         foreach (IEdge edge in path.Edges)
         {
-            waypoints.Add(GridToWorldCenter(ToGridPosition(edge.End.Position)));
+            outWayPoints.Add(GridToWorldCenter(ToGridPosition(edge.End.Position)));
         }
 
-        return waypoints;
+        return outWayPoints.Count > 0;
     }
 
     private GridPosition? GetNearestWalkableNode(GridPosition origin, int maxSearchRadius = 2)

@@ -1,10 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using LightsOut.Scripts.WorldGen;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using nkast.Aether.Physics2D.Dynamics;
-using nkast.Aether.Physics2D.Dynamics.Contacts;
 
 namespace LightsOut.Scripts.Physics;
 

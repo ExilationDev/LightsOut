@@ -14,6 +14,8 @@ using LightsOut.MenuSupport;
 namespace LightsOut;
 
 // main game class, switches between the menus, loading and gameplay
+// note to others: stop using MonoGameLibrary it is deprecated
+// but for some reason, their commits keep removing the [Obsolete] tags
 public class Game1 : Core
 {
     public static KeyboardStateExtended KeyboardStateExtended { get; private set; }
@@ -89,6 +91,8 @@ public class Game1 : Core
     {
         if (stage != Stage.Gameplay) GraphicsDevice.Clear(ClearColor);
 
+        // this shit used to fuck me up
+        // GumUI.Draw();
         base.Draw(gameTime);
         if (stage == Stage.ArtMenu) artMenu.Draw();
         else GumUI.Draw();

@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using Gum.Forms.Controls;
+using Gum.GueDeriving;
 using LightsOut.Scripts.Debug;
+using LightsOut.Scripts.DebugCode;
 using LightsOut.Scripts.DualGridSystem;
 using LightsOut.Scripts.Entities;
 using LightsOut.Scripts.Pathfinding;
@@ -20,6 +22,7 @@ using nkast.Aether.Physics2D.Dynamics;
 
 namespace LightsOut.Scripts.Screens;
 
+// this script alone is a pain in my ass
 public sealed class GameplayScreen : GameScreen
 {
     private const int fixedWidth = 480;
@@ -29,9 +32,10 @@ public sealed class GameplayScreen : GameScreen
 
     private EntityDataManager entityDataManager;
     private Player player;
-    private List<Entity> entities;
+    private List<Entity> entities; // for some reason this doesn't include the player but eh whatever
     private PathfindingGrid pathfindingGrid;
 
+    // camera go brr
     private OrthographicCamera camera;
 
     private BoxingViewportAdapter viewportAdapter;
@@ -48,12 +52,17 @@ public sealed class GameplayScreen : GameScreen
     private KeyboardState previousKeys;
 
     const int tileSize = 16;
+
+    // that's a shit ton of renderers
     WorldGeneration worldGeneration;
-    GridRenderer worldGenerationRenderer;
+    GridRenderer worldGenerationRenderer; // unused because there's already the dual grid system
     DualGridTilemap cavernsDualGridTilemap;
     DualGridTilemap dungeonsDualGridTilemap;
     GridRenderer dualGridTilemapRenderer;
     DungeonCollisionManager collisionManager;
+
+    /* UI */
+    GameplayUI gameplayUI;
 
     /* DEBUG */
     PhysicsDebugRenderer physicsDebugRenderer;
@@ -61,7 +70,6 @@ public sealed class GameplayScreen : GameScreen
 
     public GameplayScreen(Game game) : base(game) {}
 
-    // will generate new map whenever a user initiates a new game or proceeds to next level
     public override void Initialize()
     {
         worldGeneration = new WorldGeneration(worldSeed);
@@ -80,11 +88,14 @@ public sealed class GameplayScreen : GameScreen
         camera = new OrthographicCamera(new FixedViewportAdapter(GraphicsDevice, fixedWidth + 2, fixedHeight + 2));
     }
 
-    // loads data to entity data object
     public override void LoadContent()
     {
         entityDataManager = new EntityDataManager(Content);
         renderTarget = new RenderTarget2D(GraphicsDevice, fixedWidth + 2, fixedHeight + 2);
+
+        // TODO: work pls
+        gameplayUI = new GameplayUI();
+        gameplayUI.AddToRoot();
 
         gameplayDebugUI = new GameplayDebugUI();
         gameplayDebugUI.AddToRoot();
@@ -95,12 +106,15 @@ public sealed class GameplayScreen : GameScreen
         LoadWorldLevel(currentLevel);
     }
 
+    // what the heck does this even do
     public override void UnloadContent()
     {
         pauseMenu?.Close();
+        gameplayUI?.RemoveFromRoot();
         gameplayDebugUI?.RemoveFromRoot();
     }
 
+    // don't mind the PerfStats, they are just there to display in the debug ui of the gameplay screen
     public override void Update(GameTime gameTime)
     {
         float dt = (float)gameTime.ElapsedGameTime.TotalSeconds; // delta time
@@ -121,19 +135,30 @@ public sealed class GameplayScreen : GameScreen
             return;
         }
 
+        PerfStats.Ai.Begin();
+        // update entities lol
         player.Update(gameTime);
         foreach (Entity entity in entities)
         {
             entity.Update(gameTime);
         }
+        PerfStats.Ai.End();
 
         world.Step(dt);
 
+        PerfStats.Physics.Begin();
+        // now update their physics and stuff necessary after a frame update
         player.PostPhysicsUpdate(gameTime);
         foreach (Entity entity in entities)
         {
             entity.PostPhysicsUpdate(gameTime);
         }
+        PerfStats.Physics.End();
+
+        PerfStats.Bodies = world.BodyList.Count;
+        PerfStats.Contacts = world.ContactCount;
+
+        PerfStats.EndUpdate();
 
         float t = 1f - MathF.Exp(-10f * dt); // amount w/ delta time
 
@@ -150,6 +175,8 @@ public sealed class GameplayScreen : GameScreen
         // Debug.WriteLine(camera.Position);
         // Debug.WriteLine(player.PlayerPosition);
 
+        gameplayUI.Update();
+
         gameplayDebugUI.Update();
         gameplayDebugUI.UpdateInfo(this, player, camera, world, worldGeneration, physicsDebugRenderer, gameTime);
 
@@ -162,8 +189,11 @@ public sealed class GameplayScreen : GameScreen
 
     public override void Draw(GameTime gameTime)
     {
+        // draw shit in the screen
+        // mr obvious
+        PerfStats.Draw.Begin();
         GraphicsDevice.SetRenderTarget(renderTarget);
-        GraphicsDevice.Clear(Color.CornflowerBlue);
+        GraphicsDevice.Clear(Color.Black);
 
         Core.SpriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: camera.GetViewMatrix());
         {
@@ -213,6 +243,9 @@ public sealed class GameplayScreen : GameScreen
             physicsDebugRenderer.Draw(Core.SpriteBatch, world, 1f);
         }
         Core.SpriteBatch.End();
+        PerfStats.Draw.End();
+
+        PerfStats.EndDraw();
     }
 
     private void SpawnEntitiesFromMarkers()
@@ -340,4 +373,58 @@ public class FixedViewportAdapter : ViewportAdapter
     }
 
     public override Matrix GetScaleMatrix() => Matrix.Identity;
+}
+
+// WORK PLEASE I'M GOING TO CRY
+// BE LIKE YOUR BROTHER GameplayDebugUI
+public class GameplayUI : Panel
+{
+    StackPanel panel;
+    Label title;
+    Label navigator;
+    Label info;
+    TextRuntime textRuntime;
+
+    public GameplayUI()
+    {
+        Dock(Gum.Wireframe.Dock.Fill);
+
+        panel = new StackPanel();
+        panel.X = 32;
+        panel.Y = 32;
+        panel.Width = -48;
+        panel.Height = -48;
+
+        title = new Label
+        {
+            Text = "========== DEBUG MODE (press F5 to disable) ==========\n",
+        };
+        textRuntime = (TextRuntime)title.TextComponent;
+        textRuntime.UseCustomFont = true;
+        textRuntime.CustomFontFile = "fonts/jersey_10.fnt";
+        textRuntime.FontScale = 2f;
+        panel.AddChild(title);
+
+        navigator = new Label();
+        textRuntime = (TextRuntime)navigator.TextComponent;
+        textRuntime.UseCustomFont = true;
+        textRuntime.CustomFontFile = "fonts/jersey_10.fnt";
+        textRuntime.FontScale = 2f;
+        panel.AddChild(navigator);
+
+        info = new Label();
+        textRuntime = (TextRuntime)info.TextComponent;
+        textRuntime.UseCustomFont = true;
+        textRuntime.CustomFontFile = "fonts/jersey_10.fnt";
+        textRuntime.FontScale = 2f;
+        panel.AddChild(info);
+
+        AddChild(panel);
+        IsVisible = false;
+    }
+
+    public void Update()
+    {
+
+    }
 }
