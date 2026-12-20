@@ -5,7 +5,7 @@ using nkast.Aether.Physics2D.Dynamics.Contacts;
 
 namespace LightsOut.Scripts.Physics;
 
-public class EnemyPhysicsController : PhysicsController
+public sealed class EnemyPhysicsController : PhysicsController
 {
     public EnemyPhysicsController(World world, Vector2 spawnWorldPos, int tileSize = 16, float radius = 0.375f, Vector2? colliderOffsetPixels = null)
     {

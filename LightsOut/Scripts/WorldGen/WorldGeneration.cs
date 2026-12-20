@@ -8,6 +8,7 @@ using MonoGame.Extended.Tilemaps;
 
 namespace LightsOut.Scripts.WorldGen;
 
+// generate the world
 public class WorldGeneration : ITileSource
 {
     public readonly DungeonGrid grid;
@@ -45,7 +46,7 @@ public class WorldGeneration : ITileSource
             GetMainRoom(),
             GetExitRoom(),
             0.90,
-            50,
+            30,
             masterRng
         );
 

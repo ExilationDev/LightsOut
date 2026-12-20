@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using LightsOut.Scripts.Effects;
 using LightsOut.Scripts.Physics;
 using Microsoft.Xna.Framework;
@@ -22,7 +23,12 @@ public class Player : Entity
 
     public PlayerPhysicsController playerPhysicsController;
 
-    public float PlayerHealth { get => entityHealth; private set => entityHealth = value; }
+    public float PlayerHealth {
+        get => entityHealth;
+        set {
+            entityHealth = MathF.Min(value, 0);
+        }
+    }
     public float PlayerSpeed { get => entitySpeed; }
     public Vector2 PlayerPosition { get => entityPosition; }
     public Vector2 InputMovement { get => inputMovement; }
@@ -48,6 +54,8 @@ public class Player : Entity
 
     public override void Update(GameTime gameTime)
     {
+        if (entityHealth == 0) return; // dead state
+
         keyboardState = KeyboardExtended.GetState();
         CheckKeyboardInput();
 
@@ -146,7 +154,7 @@ public class Player : Entity
         playerPhysicsController.ApplyVelocity(NormalizeSafe(inputMovement), speed * 16);
     }
 
-    Vector2 NormalizeSafe(Vector2 pos)
+    static Vector2 NormalizeSafe(Vector2 pos)
     {
         // this is to prevent NaN values
         if (pos == Vector2.Zero) return Vector2.Zero;

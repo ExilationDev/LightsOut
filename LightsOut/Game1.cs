@@ -3,13 +3,14 @@ using LightsOut.Scripts.Entities;
 using LightsOut.Scripts.Screens;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
-using Microsoft.Xna.Framework.Input;
 using MonoGame.Extended.Input;
 using MonoGame.Extended.Screens;
 using MonoGameLibrary;
 
 namespace LightsOut;
 
+// note to others: stop using MonoGameLibrary it is deprecated
+// but for some reason, their commits keep removing the [Obsolete] tags
 public class Game1 : Core
 {
     public static KeyboardStateExtended KeyboardStateExtended { get; private set; }
@@ -52,6 +53,8 @@ public class Game1 : Core
 
     protected override void Draw(GameTime gameTime)
     {
+        // this shit used to fuck me up
+        // GumUI.Draw();
         base.Draw(gameTime);
         GumUI.Draw();
     }
