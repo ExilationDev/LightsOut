@@ -20,7 +20,6 @@ using MonoGame.Extended.Screens;
 using MonoGame.Extended.ViewportAdapters;
 using MonoGameLibrary;
 using nkast.Aether.Physics2D.Dynamics;
-using RenderingLibrary;
 
 namespace LightsOut.Scripts.Screens;
 
@@ -165,6 +164,10 @@ public sealed class GameplayScreen : GameScreen
         PerfStats.EndUpdate();
 
         float t = 1f - MathF.Exp(-10f * dt); // amount w/ delta time
+        if (player.IsDead)
+        {
+            camera.Zoom = MathHelper.Lerp(camera.Zoom, 2.5f, t * 0.65f);
+        }
         cameraShake.Update(dt);
         cameraPos = Vector2.Lerp(cameraPos, player.PlayerPosition, t);
 
@@ -326,7 +329,9 @@ public sealed class GameplayScreen : GameScreen
         if (player == null)
         {
             player = new Player(world, entities);
-            player.Damaged += () => cameraShake.AddTrauma(0.65f);
+            player.Damaged += () => {
+                if (!player.IsDead) cameraShake.AddTrauma(0.65f);
+            };
             player.LoadContent(Content, entityDataManager.CreateEntityVisuals("sprites/data/entities/jessiee", "idle_back"));
         }
         else

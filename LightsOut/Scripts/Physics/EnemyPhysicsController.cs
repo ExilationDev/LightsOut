@@ -1,4 +1,5 @@
-﻿using LightsOut.Scripts.WorldGen;
+﻿using LightsOut.Scripts.Entities;
+using LightsOut.Scripts.WorldGen;
 using Microsoft.Xna.Framework;
 using nkast.Aether.Physics2D.Dynamics;
 using nkast.Aether.Physics2D.Dynamics.Contacts;
@@ -23,6 +24,8 @@ public sealed class EnemyPhysicsController : PhysicsController
 
         fixture.OnCollision += OnCollision;
     }
+
+    public void SetEntityData(EntityData data) => Body.Tag = data;
 
     private bool OnCollision(Fixture sender, Fixture other, Contact contact)
     {

@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework;
 
 namespace LightsOut.Scripts.Logic;
 
+[Obsolete]
 public class HealthComponent
 {
     public int MaxHealth { get; }

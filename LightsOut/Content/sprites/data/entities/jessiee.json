@@ -189,6 +189,47 @@
                     "duration": 0.2
                 }
             ]
+        },
+        "death": {
+            "isLooping": false,
+            "frames": [
+                {
+                    "region": "jessiee_death_001",
+                    "duration": 0.2
+                },
+                {
+                    "region": "jessiee_death_002",
+                    "duration": 0.2
+                },
+                {
+                    "region": "jessiee_death_003",
+                    "duration": 0.2
+                },
+                {
+                    "region": "jessiee_death_004",
+                    "duration": 0.2
+                },
+                {
+                    "region": "jessiee_death_005",
+                    "duration": 0.2
+                },
+                {
+                    "region": "jessiee_death_006",
+                    "duration": 0.2
+                },
+                {
+                    "region": "jessiee_death_007",
+                    "duration": 0.4
+                },
+                {
+                    "region": "jessiee_death_008",
+                    "duration": 0.5
+                },
+                {
+                    "region": "jessiee_death_009",
+                    "duration": 1
+                }
+            ]
         }
     }
 }
