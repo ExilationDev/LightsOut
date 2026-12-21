@@ -5,6 +5,7 @@ using Gum.GueDeriving;
 using LightsOut.Scripts.Debug;
 using LightsOut.Scripts.DebugCode;
 using LightsOut.Scripts.DualGridSystem;
+using LightsOut.Scripts.Effects;
 using LightsOut.Scripts.Entities;
 using LightsOut.Scripts.Pathfinding;
 using LightsOut.Scripts.Physics;
@@ -19,6 +20,7 @@ using MonoGame.Extended.Screens;
 using MonoGame.Extended.ViewportAdapters;
 using MonoGameLibrary;
 using nkast.Aether.Physics2D.Dynamics;
+using RenderingLibrary;
 
 namespace LightsOut.Scripts.Screens;
 
@@ -37,6 +39,7 @@ public sealed class GameplayScreen : GameScreen
 
     // camera go brr
     private OrthographicCamera camera;
+    private CameraShake cameraShake;
 
     private BoxingViewportAdapter viewportAdapter;
     private RenderTarget2D renderTarget;
@@ -86,6 +89,7 @@ public sealed class GameplayScreen : GameScreen
 
         viewportAdapter = new BoxingViewportAdapter(Game.Window, GraphicsDevice, fixedWidth, fixedHeight);
         camera = new OrthographicCamera(new FixedViewportAdapter(GraphicsDevice, fixedWidth + 2, fixedHeight + 2));
+        cameraShake = new CameraShake();
     }
 
     public override void LoadContent()
@@ -161,7 +165,7 @@ public sealed class GameplayScreen : GameScreen
         PerfStats.EndUpdate();
 
         float t = 1f - MathF.Exp(-10f * dt); // amount w/ delta time
-
+        cameraShake.Update(dt);
         cameraPos = Vector2.Lerp(cameraPos, player.PlayerPosition, t);
 
         Vector2 roundedPos = new Vector2(
@@ -171,7 +175,7 @@ public sealed class GameplayScreen : GameScreen
 
         subpixelOffset = cameraPos - roundedPos;
 
-        camera.LookAt(roundedPos);
+        camera.LookAt(roundedPos + cameraShake.Offset);
         // Debug.WriteLine(camera.Position);
         // Debug.WriteLine(player.PlayerPosition);
 
@@ -195,7 +199,8 @@ public sealed class GameplayScreen : GameScreen
         GraphicsDevice.SetRenderTarget(renderTarget);
         GraphicsDevice.Clear(Color.Black);
 
-        Core.SpriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: camera.GetViewMatrix());
+        Matrix shakenView = Matrix.CreateTranslation(-cameraShake.Offset.X, -cameraShake.Offset.Y, 0f) * camera.GetViewMatrix();
+        Core.SpriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: shakenView);
         {
             // worldGenerationRenderer.Draw(Core.SpriteBatch, worldGeneration, camera);
             dualGridTilemapRenderer.Draw(Core.SpriteBatch, cavernsDualGridTilemap, camera);
@@ -321,6 +326,7 @@ public sealed class GameplayScreen : GameScreen
         if (player == null)
         {
             player = new Player(world, entities);
+            player.Damaged += () => cameraShake.AddTrauma(0.65f);
             player.LoadContent(Content, entityDataManager.CreateEntityVisuals("sprites/data/entities/jessiee", "idle_back"));
         }
         else
@@ -349,6 +355,7 @@ public sealed class GameplayScreen : GameScreen
     private Matrix GetSmoothEntityMatrix(float scale)
     {
         return
+            Matrix.CreateTranslation(-cameraShake.Offset.X, -cameraShake.Offset.Y, 0f) *
             Matrix.CreateTranslation(-cameraPos.X, -cameraPos.Y, 0f) *
             Matrix.CreateScale(camera.Zoom * scale, camera.Zoom * scale, 1f) *
             Matrix.CreateTranslation(

@@ -15,11 +15,19 @@ namespace LightsOut.Scripts.Entities;
 
 public class Player : Entity
 {
+    public event Action? Damaged;
+
     private readonly List<Entity> worldEntities;
 
     private KeyboardStateExtended keyboardState;
     private Vector2 inputMovement;
     private Vector2 prevMovement;
+
+    private float hitFlashTimer;
+    private float blinkTimer;
+
+    private const float HitFlashDuration = 0.1f;
+    private const float BlinkRateHz = 14f;
 
     public PlayerPhysicsController playerPhysicsController;
 
@@ -55,6 +63,16 @@ public class Player : Entity
     public override void Update(GameTime gameTime)
     {
         if (entityHealth == 0) return; // dead state
+        float dt = (float)gameTime.ElapsedGameTime.TotalSeconds;
+
+        // damaged indicator
+        if (hitFlashTimer > 0f)
+            hitFlashTimer = MathF.Max(0f, hitFlashTimer - dt);
+
+        if (playerPhysicsController.IsInvulnerable)
+            blinkTimer += dt;
+        else
+            blinkTimer = 0f;
 
         keyboardState = KeyboardExtended.GetState();
         CheckKeyboardInput();
@@ -91,6 +109,8 @@ public class Player : Entity
     public override void PostPhysicsUpdate(GameTime gameTime)
     {
         entityPosition = playerPhysicsController.PixelPosition;
+        playerPhysicsController.Update(gameTime);
+        playerPhysicsController.EnemyDamagedPlayer += OnDamaged;
 
         UpdateAnimation();
         animatedSprite.Update(gameTime);
@@ -100,6 +120,7 @@ public class Player : Entity
     {
         float entityFeetY = entityPosition.Y + animatedSprite.TextureRegion.Height;
         animatedSprite.Depth = DepthHelper.GetYSortDepth(entityFeetY);
+        animatedSprite.Color = GetDrawColor();
         spriteBatch.Draw(
             animatedSprite,
             entityPosition
@@ -152,6 +173,27 @@ public class Player : Entity
 
         // entityPosition += NormalizeSafe(inputMovement) * speed;
         playerPhysicsController.ApplyVelocity(NormalizeSafe(inputMovement), speed * 16);
+    }
+
+    private void OnDamaged(Fixture other)
+    {
+        // damage
+        hitFlashTimer = HitFlashDuration;
+        blinkTimer = 0f;
+        Damaged?.Invoke();
+    }
+
+    private Color GetDrawColor()
+    {
+        if (hitFlashTimer > 0f) return Color.OrangeRed;
+
+        if (playerPhysicsController.IsInvulnerable)
+        {
+            bool dim = ((int)MathF.Floor(blinkTimer * BlinkRateHz) % 2) == 0;
+            return dim ? Color.White * 0.4f : Color.White;
+        }
+
+        return Color.White;
     }
 
     static Vector2 NormalizeSafe(Vector2 pos)

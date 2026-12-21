@@ -55,6 +55,7 @@ public class Enemy : Entity
     public override void PostPhysicsUpdate(GameTime gameTime)
     {
         entityPosition = enemyPhysicsController.PixelPosition;
+        enemyPhysicsController.UpdatePush(gameTime);
 
         StateMachine.Update(gameTime);
         UpdateAnimation();
