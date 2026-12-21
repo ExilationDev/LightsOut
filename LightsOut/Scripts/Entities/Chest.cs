@@ -1,4 +1,5 @@
-﻿using LightsOut.Scripts.Effects;
+﻿using System;
+using LightsOut.Scripts.Effects;
 using LightsOut.Scripts.Physics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
@@ -10,6 +11,7 @@ namespace LightsOut.Scripts.Entities;
 
 public class Chest : Entity, IInteractable
 {
+    public event Action? IsInteracted;
     public bool IsOpen { get; private set; }
     public bool CanInteract => !IsOpen;
     public float InteractionRange => 32f;
@@ -51,5 +53,6 @@ public class Chest : Entity, IInteractable
         if (!CanInteract) return;
         IsOpen = true;
         animatedSprite.SetAnimation("chest_open");
+        IsInteracted?.Invoke();
     }
 }

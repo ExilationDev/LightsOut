@@ -1,4 +1,5 @@
-﻿using LightsOut.Scripts.Effects;
+﻿using System;
+using LightsOut.Scripts.Effects;
 using LightsOut.Scripts.Pathfinding;
 using LightsOut.Scripts.Physics;
 using Microsoft.Xna.Framework;
@@ -15,6 +16,10 @@ public class Enemy : Entity
     private readonly EnemyPathAgent enemyPathAgent;
     private Vector2 inputMovement;
     private Vector2 prevMovement;
+
+    public bool IsStunned => stunTimer > 0f;
+    private float stunTimer;
+    private float hitFlashTimer;
 
     public Vector2 Position { get => entityPosition; set => entityPosition = value; }
     public Vector2 InputMovement { get => inputMovement; set => inputMovement = value; }
@@ -50,6 +55,18 @@ public class Enemy : Entity
 
     public override void Update(GameTime gameTime)
     {
+        float dt = (float)gameTime.ElapsedGameTime.TotalSeconds;
+
+        if (hitFlashTimer > 0f)
+            hitFlashTimer = MathF.Max(0f, hitFlashTimer - dt);
+
+        if (stunTimer > 0f)
+        {
+            stunTimer = MathF.Max(0f, stunTimer - dt);
+            enemyPhysicsController.ApplyVelocity(Vector2.Zero, 0f);
+            return;
+        }
+
         enemyPhysicsController.ApplyVelocity(NormalizeSafe(inputMovement), entitySpeed * 16 * (StateMachine.CurrentState is JumpAttackState ? 2f : 1f));
         if (inputMovement.LengthSquared() > 0) prevMovement = inputMovement;
     }
@@ -68,6 +85,7 @@ public class Enemy : Entity
     {
         float entityFeetY = entityPosition.Y + animatedSprite.TextureRegion.Height;
         animatedSprite.Depth = DepthHelper.GetYSortDepth(entityFeetY);
+        animatedSprite.Color = hitFlashTimer > 0f ? Color.OrangeRed : Color.White;
         spriteBatch.Draw(animatedSprite, entityPosition);
     }
 
@@ -117,11 +135,21 @@ public class Enemy : Entity
 
     public IEnemyState CreateAttackState()
     {
+        if (IsStunned) return new IdleState();
         return entityData.AttackType switch
         {
             AttackType.Jump => new JumpAttackState(),
             _ => new AttackState()
         };
+    }
+
+    public void TakeDamage(float amount, float stunDuration = 0.5f)
+    {
+        entityHealth -= amount;
+        stunTimer = MathF.Max(stunTimer, stunDuration);
+        hitFlashTimer = 0.1f;
+
+        if (entityHealth == 0) { } // is dead
     }
 
     Vector2 NormalizeSafe(Vector2 pos)
