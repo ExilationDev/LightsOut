@@ -64,6 +64,7 @@ public class Player : Entity
 
     public override void LoadContent(ContentManager content, (EntityData entityData, AnimatedSprite animatedSprite) data)
     {
+        entityMaxHealth = data.entityData.Health;
         entityHealth = data.entityData.Health;
         entitySpeed = data.entityData.Speed;
         animatedSprite = data.animatedSprite;

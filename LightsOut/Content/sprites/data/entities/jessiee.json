@@ -1,7 +1,7 @@
 {
     "name": "jessiee",
     "spriteAtlas": "sprites/data/entities/jessiee_atlas",
-    "health": 250,
+    "health": 150,
     "speed": 5,
     "animations": {
         "idle_back": {

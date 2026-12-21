@@ -185,7 +185,7 @@ public sealed class GameplayScreen : GameScreen
         // Debug.WriteLine(camera.Position);
         // Debug.WriteLine(player.PlayerPosition);
 
-        // gameplayUI.Update();
+        gameplayUI.Update(gameTime);
         gameplayUI.SetHealth(player.PlayerHealth, player.MaxHealth);
 
         gameplayDebugUI.Update();
@@ -455,7 +455,14 @@ public class GameplayUI : Panel
         AddChild(_hudRow);
     }
 
-    public void SetHealth(float current, float max) => _hpBar.SetValue(current, max);
+    public void SetHealth(float current, float max, bool instant = false) => _hpBar.SetValue(current, max, instant);
 
-    public void SetXp(float current, float max) => _xpBar.SetValue(current, max);
+    public void SetXp(float current, float max, bool instant = false) => _xpBar.SetValue(current, max, instant);
+
+    public void Update(GameTime gameTime)
+    {
+        float dt = (float)gameTime.ElapsedGameTime.TotalSeconds;
+        _hpBar.Update(dt);
+        _xpBar.Update(dt);
+    }
 }
