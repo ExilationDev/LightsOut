@@ -1,12 +1,14 @@
 using System;
 using System.Collections.Generic;
+using Gum.Converters;
+using Gum.DataTypes;
 using Gum.Forms.Controls;
-using Gum.GueDeriving;
 using LightsOut.Scripts.Debug;
 using LightsOut.Scripts.DebugCode;
 using LightsOut.Scripts.DualGridSystem;
 using LightsOut.Scripts.Effects;
 using LightsOut.Scripts.Entities;
+using LightsOut.Scripts.Gameplay.UI;
 using LightsOut.Scripts.Pathfinding;
 using LightsOut.Scripts.Physics;
 using LightsOut.Scripts.Renderers;
@@ -20,6 +22,7 @@ using MonoGame.Extended.Screens;
 using MonoGame.Extended.ViewportAdapters;
 using MonoGameLibrary;
 using nkast.Aether.Physics2D.Dynamics;
+using RenderingLibrary.Graphics;
 
 namespace LightsOut.Scripts.Screens;
 
@@ -97,7 +100,7 @@ public sealed class GameplayScreen : GameScreen
         renderTarget = new RenderTarget2D(GraphicsDevice, fixedWidth + 2, fixedHeight + 2);
 
         // TODO: work pls
-        gameplayUI = new GameplayUI();
+        gameplayUI = new GameplayUI(fixedWidth, fixedHeight);
         gameplayUI.AddToRoot();
 
         gameplayDebugUI = new GameplayDebugUI();
@@ -182,7 +185,8 @@ public sealed class GameplayScreen : GameScreen
         // Debug.WriteLine(camera.Position);
         // Debug.WriteLine(player.PlayerPosition);
 
-        gameplayUI.Update();
+        // gameplayUI.Update();
+        gameplayUI.SetHealth(player.PlayerHealth, player.MaxHealth);
 
         gameplayDebugUI.Update();
         gameplayDebugUI.UpdateInfo(this, player, camera, world, worldGeneration, physicsDebugRenderer, gameTime);
@@ -389,54 +393,69 @@ public class FixedViewportAdapter : ViewportAdapter
 
 // WORK PLEASE I'M GOING TO CRY
 // BE LIKE YOUR BROTHER GameplayDebugUI
+// update: IsVisible was set to false i'm stupid
 public class GameplayUI : Panel
 {
-    StackPanel panel;
-    Label title;
-    Label navigator;
-    Label info;
-    TextRuntime textRuntime;
+    private readonly StackPanel _hudRow;
+    private readonly StatBar _hpBar;
+    private readonly StatBar _xpBar;
 
-    public GameplayUI()
+    public GameplayUI(
+        float maxHp = 100f,
+        float initialHp = 50f,
+        float maxXp = 100f,
+        float initialXp = 50f)
     {
-        Dock(Gum.Wireframe.Dock.Fill);
+        Visual.Width = 0f;
+        Visual.Height = 0f;
+        Visual.WidthUnits = DimensionUnitType.RelativeToParent;
+        Visual.HeightUnits = DimensionUnitType.RelativeToParent;
 
-        panel = new StackPanel();
-        panel.X = 32;
-        panel.Y = 32;
-        panel.Width = -48;
-        panel.Height = -48;
-
-        title = new Label
+        _hudRow = new StackPanel
         {
-            Text = "========== DEBUG MODE (press F5 to disable) ==========\n",
+            Orientation = Orientation.Horizontal,
+            Spacing = 32f
         };
-        textRuntime = (TextRuntime)title.TextComponent;
-        textRuntime.UseCustomFont = true;
-        textRuntime.CustomFontFile = "fonts/jersey_10.fnt";
-        textRuntime.FontScale = 2f;
-        panel.AddChild(title);
 
-        navigator = new Label();
-        textRuntime = (TextRuntime)navigator.TextComponent;
-        textRuntime.UseCustomFont = true;
-        textRuntime.CustomFontFile = "fonts/jersey_10.fnt";
-        textRuntime.FontScale = 2f;
-        panel.AddChild(navigator);
+        _hudRow.Visual.WidthUnits = DimensionUnitType.PercentageOfParent;
+        _hudRow.Visual.Width = 75f;
+        _hudRow.Visual.HeightUnits = DimensionUnitType.RelativeToChildren;
+        _hudRow.Visual.Height = 0f;
 
-        info = new Label();
-        textRuntime = (TextRuntime)info.TextComponent;
-        textRuntime.UseCustomFont = true;
-        textRuntime.CustomFontFile = "fonts/jersey_10.fnt";
-        textRuntime.FontScale = 2f;
-        panel.AddChild(info);
+        _hudRow.Visual.X = 0f;
+        _hudRow.Visual.Y = -8f;
+        _hudRow.Visual.XOrigin = HorizontalAlignment.Center;
+        _hudRow.Visual.YOrigin = VerticalAlignment.Bottom;
+        _hudRow.Visual.XUnits = GeneralUnitType.PixelsFromMiddle;
+        _hudRow.Visual.YUnits = GeneralUnitType.PixelsFromLarge;
 
-        AddChild(panel);
-        IsVisible = false;
+        _hpBar = new StatBar(
+            prefix: "HP",
+            fillColor: Color.Red,
+            labelAlignment: HorizontalAlignment.Right,
+            height: 18f,
+            maxValue: maxHp,
+            initialValue: initialHp);
+
+        _xpBar = new StatBar(
+            prefix: "XP",
+            fillColor: new Color(0, 150, 255),
+            labelAlignment: HorizontalAlignment.Left,
+            height: 18f,
+            maxValue: maxXp,
+            initialValue: initialXp);
+
+        _hpBar.Visual.WidthUnits = DimensionUnitType.Ratio;
+        _hpBar.Visual.Width = 1f;
+        _xpBar.Visual.WidthUnits = DimensionUnitType.Ratio;
+        _xpBar.Visual.Width = 1f;
+
+        _hudRow.AddChild(_hpBar);
+        _hudRow.AddChild(_xpBar);
+        AddChild(_hudRow);
     }
 
-    public void Update()
-    {
+    public void SetHealth(float current, float max) => _hpBar.SetValue(current, max);
 
-    }
+    public void SetXp(float current, float max) => _xpBar.SetValue(current, max);
 }

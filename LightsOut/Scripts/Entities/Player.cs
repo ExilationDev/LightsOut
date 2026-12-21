@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using LightsOut.Scripts.Effects;
 using LightsOut.Scripts.Physics;
+using LightsOut.Scripts.Screens;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
@@ -31,6 +32,14 @@ public class Player : Entity
 
     public PlayerPhysicsController playerPhysicsController;
 
+    public float MaxHealth
+    {
+        get => entityMaxHealth;
+        set
+        {
+            entityMaxHealth = MathF.Min(value, entityHealth);
+        }
+    }
     public float PlayerHealth {
         get => entityHealth;
         set {
