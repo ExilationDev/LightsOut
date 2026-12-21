@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<OutputType>WinExe</OutputType>
 		<TargetFramework>net9.0</TargetFramework>
@@ -38,7 +38,6 @@
 	</ItemGroup>
 	<ItemGroup>
 		<Folder Include="NewFolder\" />
-		<Folder Include="Scripts\Effects\" />
 	</ItemGroup>
 	<ItemGroup>
 	  <None Include="FileMenu\FileMenu_Data_Checking.cs" />
