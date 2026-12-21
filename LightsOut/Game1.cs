@@ -152,7 +152,6 @@ public class Game1 : Core
 
     private void ShowLoadingScreen()
     {
-        IsMouseVisible = false;
         loadingScreen.Show(GraphicsDevice, () => nextStage = Stage.Gameplay);
     }
 
@@ -177,6 +176,7 @@ public class Game1 : Core
     // uses the save's seed, or the config one if none
     private void StartGameplay()
     {
+        IsMouseVisible = true;
         int seed = GameSession.Seed != 0 ? GameSession.Seed : Config.Gameplay.WorldSeed;
         screenManager.ShowScreen(new GameplayScreen(Instance)
         {

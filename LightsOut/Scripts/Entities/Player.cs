@@ -34,9 +34,10 @@ public class Player : Entity
     public float PlayerHealth {
         get => entityHealth;
         set {
-            entityHealth = MathF.Min(value, 0);
+            entityHealth = MathF.Max(value, 0);
         }
     }
+    public bool IsDead => PlayerHealth <= 0;
     public float PlayerSpeed { get => entitySpeed; }
     public Vector2 PlayerPosition { get => entityPosition; }
     public Vector2 InputMovement { get => inputMovement; }
@@ -48,6 +49,7 @@ public class Player : Entity
         worldEntities = entities;
 
         playerPhysicsController = new PlayerPhysicsController(world, entityPosition, radius: 0.2f, colliderOffsetPixels: new Vector2(0f, -2f));
+        playerPhysicsController.EnemyDamagedPlayer += OnDamaged;
         entityPosition = playerPhysicsController.PixelPosition;
     }
 
@@ -62,7 +64,12 @@ public class Player : Entity
 
     public override void Update(GameTime gameTime)
     {
-        if (entityHealth == 0) return; // dead state
+        if (IsDead)
+        {
+            playerPhysicsController.Body.BodyType = BodyType.Static;
+            return; // dead state
+        }
+
         float dt = (float)gameTime.ElapsedGameTime.TotalSeconds;
 
         // damaged indicator
@@ -110,7 +117,6 @@ public class Player : Entity
     {
         entityPosition = playerPhysicsController.PixelPosition;
         playerPhysicsController.Update(gameTime);
-        playerPhysicsController.EnemyDamagedPlayer += OnDamaged;
 
         UpdateAnimation();
         animatedSprite.Update(gameTime);
@@ -138,6 +144,11 @@ public class Player : Entity
 
     private void UpdateAnimation()
     {
+        if (IsDead)
+        {
+            if (animatedSprite.CurrentAnimation != "death") animatedSprite.SetAnimation("death");
+            return;
+        }
         bool isMoving = inputMovement.LengthSquared() > 0;
         Vector2 dir = isMoving ? inputMovement : prevMovement;
 
@@ -178,13 +189,20 @@ public class Player : Entity
     private void OnDamaged(Fixture other)
     {
         // damage
-        hitFlashTimer = HitFlashDuration;
-        blinkTimer = 0f;
-        Damaged?.Invoke();
+        if (other.Body?.Tag is EntityData data)
+        {
+            PlayerHealth -= data.AttackDamage; // hard coded
+            System.Diagnostics.Debug.WriteLine(entityHealth);
+            hitFlashTimer = HitFlashDuration;
+            blinkTimer = 0f;
+            Damaged?.Invoke();
+        }
     }
 
     private Color GetDrawColor()
     {
+        if (IsDead) return Color.White;
+
         if (hitFlashTimer > 0f) return Color.OrangeRed;
 
         if (playerPhysicsController.IsInvulnerable)

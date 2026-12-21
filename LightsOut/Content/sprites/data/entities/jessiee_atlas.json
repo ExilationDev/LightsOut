@@ -158,6 +158,42 @@
                 "jessiee_walk_front_006": {
                     "frame": { "x": 192, "y": 64, "w": 16, "h": 32 },
                     "pivot": { "x": 0.5, "y": 1 }
+                },
+                "jessiee_death_001": {
+                    "frame": { "x": 112, "y": 128, "w": 16, "h": 32 },
+                    "pivot": { "x": 0.5, "y": 1 }
+                },
+                "jessiee_death_002": {
+                    "frame": { "x": 128, "y": 128, "w": 16, "h": 32 },
+                    "pivot": { "x": 0.5, "y": 1 }
+                },
+                "jessiee_death_003": {
+                    "frame": { "x": 144, "y": 128, "w": 16, "h": 32 },
+                    "pivot": { "x": 0.5, "y": 1 }
+                },
+                "jessiee_death_004": {
+                    "frame": { "x": 160, "y": 128, "w": 16, "h": 32 },
+                    "pivot": { "x": 0.5, "y": 1 }
+                },
+                "jessiee_death_005": {
+                    "frame": { "x": 176, "y": 128, "w": 16, "h": 32 },
+                    "pivot": { "x": 0.5, "y": 1 }
+                },
+                "jessiee_death_006": {
+                    "frame": { "x": 192, "y": 128, "w": 16, "h": 32 },
+                    "pivot": { "x": 0.5, "y": 1 }
+                },
+                "jessiee_death_007": {
+                    "frame": { "x": 208, "y": 128, "w": 16, "h": 32 },
+                    "pivot": { "x": 0.5, "y": 1 }
+                },
+                "jessiee_death_008": {
+                    "frame": { "x": 224, "y": 128, "w": 16, "h": 32 },
+                    "pivot": { "x": 0.5, "y": 1 }
+                },
+                "jessiee_death_009": {
+                    "frame": { "x": 224, "y": 80, "w": 16, "h": 32 },
+                    "pivot": { "x": 0.5, "y": 1 }
                 }
             }
         }

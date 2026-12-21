@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using LightsOut.Scripts.Effects;
+﻿using LightsOut.Scripts.Effects;
 using LightsOut.Scripts.Pathfinding;
 using LightsOut.Scripts.Physics;
 using Microsoft.Xna.Framework;
@@ -39,8 +38,11 @@ public class Enemy : Entity
     public override void LoadContent(ContentManager content, (EntityData entityData, AnimatedSprite animatedSprite) data)
     {
         entityData = data.entityData;
+        enemyPhysicsController.SetEntityData(entityData);
+
         entityHealth = data.entityData.Health;
         entitySpeed = data.entityData.Speed;
+        entityDamage = data.entityData.AttackDamage;
         animatedSprite = data.animatedSprite;
 
         prevMovement = new Vector2(0, 1);

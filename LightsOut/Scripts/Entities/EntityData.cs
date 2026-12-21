@@ -8,7 +8,6 @@ public record EntityData (
     string Name,
     string SpriteAtlas,
     int Health,
-    float Damage,
     float Speed,
     AttackType AttackType,
     float TelegraphDuration,

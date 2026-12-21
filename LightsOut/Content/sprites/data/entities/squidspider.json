@@ -2,13 +2,12 @@
     "name": "squidspider",
     "spriteAtlas": "sprites/data/entities/squidspider_atlas",
     "health": 250,
-    "damage": 35,
     "speed": 4,
     "attackType": 1,
     "telegraphDuration": 0.3,
     "attackCooldown": 0.5,
     "attackRange": 45,
-    "attackDamage": 1,
+    "attackDamage": 35,
     "animations": {
         "idle_back": {
             "isLooping": true,

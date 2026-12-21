@@ -1,7 +1,9 @@
-﻿using Microsoft.Xna.Framework;
+﻿using System;
+using Microsoft.Xna.Framework;
 
 namespace LightsOut.Scripts.Logic;
 
+[Obsolete]
 public readonly struct DamageInfo
 {
     public int Amount { get; }
