@@ -13,6 +13,7 @@ public abstract class Entity
 {
     public EntityData entityData;
 
+    public float entityMaxHealth;
     public float entityHealth;
     public float entitySpeed;
     public float entityDamage;

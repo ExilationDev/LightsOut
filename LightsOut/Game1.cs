@@ -1,3 +1,8 @@
+using System;
+using Gum;
+using Gum.DataTypes;
+using Gum.Wireframe;
+using LightsOut.MenuSupport;
 using LightsOut.Scripts;
 using LightsOut.Scripts.Entities;
 using LightsOut.Scripts.Screens;
@@ -8,8 +13,6 @@ using Microsoft.Xna.Framework.Content;
 using MonoGame.Extended.Input;
 using MonoGame.Extended.Screens;
 using MonoGameLibrary;
-using Gum;
-using LightsOut.MenuSupport;
 
 namespace LightsOut;
 
@@ -95,7 +98,11 @@ public class Game1 : Core
         // GumUI.Draw();
         base.Draw(gameTime);
         if (stage == Stage.ArtMenu) artMenu.Draw();
-        else GumUI.Draw();
+        else
+        {
+            EnsureGumMatchesViewport();
+            GumUI.Draw();
+        }
     }
 
     // switches the stage if a menu asked for one
@@ -189,5 +196,55 @@ public class Game1 : Core
     private void LeaveGameplay(Stage previous)
     {
         if (previous == Stage.Gameplay) screenManager.ClearScreens();
+    }
+
+    // ensures the gum viewport is fixed in 1280x720
+    private void EnsureGumMatchesViewport()
+    {
+        const float ReferenceWidth = 1280f;
+        const float ReferenceHeight = 720f;
+
+        int viewportWidth = GraphicsDevice.Viewport.Width;
+        int viewportHeight = GraphicsDevice.Viewport.Height;
+        if (viewportWidth <= 0 || viewportHeight <= 0)
+            return;
+
+        float zoom = Math.Min(viewportWidth / ReferenceWidth, viewportHeight / ReferenceHeight);
+        float virtualWidth = viewportWidth / zoom;
+        float virtualHeight = viewportHeight / zoom;
+
+        var camera = GumUI.Renderer.Camera;
+
+        bool needsUpdate =
+            MathF.Abs(GraphicalUiElement.CanvasWidth - virtualWidth) > 0.01f ||
+            MathF.Abs(GraphicalUiElement.CanvasHeight - virtualHeight) > 0.01f ||
+            MathF.Abs(GumUI.Root.Width - virtualWidth) > 0.01f ||
+            MathF.Abs(GumUI.Root.Height - virtualHeight) > 0.01f ||
+            camera.ClientWidth != viewportWidth ||
+            camera.ClientHeight != viewportHeight ||
+            MathF.Abs(camera.Zoom - zoom) > 0.001f ||
+            MathF.Abs(camera.X) > 0.01f ||
+            MathF.Abs(camera.Y) > 0.01f;
+
+        if (!needsUpdate)
+            return;
+
+        GraphicalUiElement.CanvasWidth = virtualWidth;
+        GraphicalUiElement.CanvasHeight = virtualHeight;
+
+        camera.ClientWidth = viewportWidth;
+        camera.ClientHeight = viewportHeight;
+        camera.Zoom = zoom;
+        camera.X = 0f;
+        camera.Y = 0f;
+
+        GumUI.Root.WidthUnits = DimensionUnitType.Absolute;
+        GumUI.Root.HeightUnits = DimensionUnitType.Absolute;
+        GumUI.Root.Width = virtualWidth;
+        GumUI.Root.Height = virtualHeight;
+        GumUI.Root.X = 0f;
+        GumUI.Root.Y = 0f;
+
+        GumUI.Root.UpdateLayout();
     }
 }
