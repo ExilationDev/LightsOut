@@ -1,6 +1,8 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using LightsOut.Scripts.Effects;
 using LightsOut.Scripts.Physics;
+using LightsOut.Scripts.Screens;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
@@ -14,15 +16,37 @@ namespace LightsOut.Scripts.Entities;
 
 public class Player : Entity
 {
+    public event Action? Damaged;
+
     private readonly List<Entity> worldEntities;
 
     private KeyboardStateExtended keyboardState;
     private Vector2 inputMovement;
     private Vector2 prevMovement;
 
+    private float hitFlashTimer;
+    private float blinkTimer;
+
+    private const float HitFlashDuration = 0.1f;
+    private const float BlinkRateHz = 14f;
+
     public PlayerPhysicsController playerPhysicsController;
 
-    public float PlayerHealth { get => entityHealth; private set => entityHealth = value; }
+    public float MaxHealth
+    {
+        get => entityMaxHealth;
+        set
+        {
+            entityMaxHealth = MathF.Min(value, entityHealth);
+        }
+    }
+    public float PlayerHealth {
+        get => entityHealth;
+        set {
+            entityHealth = MathF.Max(value, 0);
+        }
+    }
+    public bool IsDead => PlayerHealth <= 0;
     public float PlayerSpeed { get => entitySpeed; }
     public Vector2 PlayerPosition { get => entityPosition; }
     public Vector2 InputMovement { get => inputMovement; }
@@ -35,11 +59,13 @@ public class Player : Entity
         worldEntities = entities;
 
         playerPhysicsController = new PlayerPhysicsController(world, entityPosition, radius: 0.2f, colliderOffsetPixels: new Vector2(0f, -2f));
+        playerPhysicsController.EnemyDamagedPlayer += OnDamaged;
         entityPosition = playerPhysicsController.PixelPosition;
     }
 
     public override void LoadContent(ContentManager content, (EntityData entityData, AnimatedSprite animatedSprite) data)
     {
+        entityMaxHealth = data.entityData.Health;
         entityHealth = data.entityData.Health;
         entitySpeed = data.entityData.Speed;
         animatedSprite = data.animatedSprite;
@@ -49,6 +75,23 @@ public class Player : Entity
 
     public override void Update(GameTime gameTime)
     {
+        if (IsDead)
+        {
+            playerPhysicsController.Body.BodyType = BodyType.Static;
+            return; // dead state
+        }
+
+        float dt = (float)gameTime.ElapsedGameTime.TotalSeconds;
+
+        // damaged indicator
+        if (hitFlashTimer > 0f)
+            hitFlashTimer = MathF.Max(0f, hitFlashTimer - dt);
+
+        if (playerPhysicsController.IsInvulnerable)
+            blinkTimer += dt;
+        else
+            blinkTimer = 0f;
+
         keyboardState = KeyboardExtended.GetState();
         CheckKeyboardInput();
 
@@ -84,6 +127,7 @@ public class Player : Entity
     public override void PostPhysicsUpdate(GameTime gameTime)
     {
         entityPosition = playerPhysicsController.PixelPosition;
+        playerPhysicsController.Update(gameTime);
 
         UpdateAnimation();
         animatedSprite.Update(gameTime);
@@ -93,6 +137,7 @@ public class Player : Entity
     {
         float entityFeetY = entityPosition.Y + animatedSprite.TextureRegion.Height;
         animatedSprite.Depth = DepthHelper.GetYSortDepth(entityFeetY);
+        animatedSprite.Color = GetDrawColor();
         spriteBatch.Draw(
             animatedSprite,
             entityPosition
@@ -116,6 +161,11 @@ public class Player : Entity
 
     private void UpdateAnimation()
     {
+        if (IsDead)
+        {
+            if (animatedSprite.CurrentAnimation != "death") animatedSprite.SetAnimation("death");
+            return;
+        }
         bool isMoving = inputMovement.LengthSquared() > 0;
         Vector2 dir = isMoving ? inputMovement : prevMovement;
 
@@ -153,7 +203,35 @@ public class Player : Entity
         playerPhysicsController.ApplyVelocity(NormalizeSafe(inputMovement), speed * 16);
     }
 
-    Vector2 NormalizeSafe(Vector2 pos)
+    private void OnDamaged(Fixture other)
+    {
+        // damage
+        if (other.Body?.Tag is EntityData data)
+        {
+            PlayerHealth -= data.AttackDamage; // hard coded
+            System.Diagnostics.Debug.WriteLine(entityHealth);
+            hitFlashTimer = HitFlashDuration;
+            blinkTimer = 0f;
+            Damaged?.Invoke();
+        }
+    }
+
+    private Color GetDrawColor()
+    {
+        if (IsDead) return Color.White;
+
+        if (hitFlashTimer > 0f) return Color.OrangeRed;
+
+        if (playerPhysicsController.IsInvulnerable)
+        {
+            bool dim = ((int)MathF.Floor(blinkTimer * BlinkRateHz) % 2) == 0;
+            return dim ? Color.White * 0.4f : Color.White;
+        }
+
+        return Color.White;
+    }
+
+    static Vector2 NormalizeSafe(Vector2 pos)
     {
         // this is to prevent NaN values
         if (pos == Vector2.Zero) return Vector2.Zero;

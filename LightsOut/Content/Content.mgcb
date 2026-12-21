@@ -14,24 +14,16 @@
 
 #---------------------------------- Content ---------------------------------#
 
-#begin ui/starting_screen_sheet.png
-/importer:TextureImporter
-/processor:TextureProcessor
-/processorParam:ColorKeyColor=255,0,255,255
-/processorParam:ColorKeyEnabled=True
-/processorParam:GenerateMipmaps=False
-/processorParam:PremultiplyAlpha=True
-/processorParam:ResizeToPowerOfTwo=False
-/processorParam:MakeSquare=False
-/processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
-/build:ui/starting_screen_sheet.png;ui/starting_screen_sheet.png
-
 #begin fonts/jersey_10_0.png
-/copy:fonts/jersey_10_0.png
+/importer:
+/processor:
+/build:fonts/jersey_10_0.png
 
 #begin fonts/jersey_10.fnt
-/copy:fonts/jersey_10.fnt
+/importer:BitmapFontImporter
+/processor:BitmapFontProcessor
+/processorParam:Version=6.1.1.0
+/build:fonts/jersey_10.fnt
 
 #begin sprites/data/entities/chest_atlas.json
 /importer:TexturePackerJsonImporter
@@ -251,4 +243,17 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:ui/buttons_settings.png
+
+#begin ui/starting_screen_sheet.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:ui/starting_screen_sheet.png
 

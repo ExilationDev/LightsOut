@@ -13,8 +13,10 @@ public abstract class Entity
 {
     public EntityData entityData;
 
+    public float entityMaxHealth;
     public float entityHealth;
-    public float entitySpeed = 5;
+    public float entitySpeed;
+    public float entityDamage;
     public Vector2 entityPosition;
 
     protected const float PixelsPerTile = 16f;

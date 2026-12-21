@@ -1,7 +1,8 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Gum.Forms.Controls;
 using Gum.GueDeriving;
+using LightsOut.Scripts.DebugCode;
 using LightsOut.Scripts.Entities;
 using LightsOut.Scripts.Physics;
 using LightsOut.Scripts.Screens;
@@ -172,6 +173,19 @@ public class GameplayDebugUI : Panel
             DrawColliderGizmos: {physicsDebugRenderer.Enabled} (press F6 to enable/disable)
             ContactCount: {world.ContactCount}
             ProxyCount: {world.ProxyCount}
+            """;
+                break;
+            case DebugNavigatorState.Entities:
+                info.Text = $"""
+            Performance FPS: {PerfStats.Fps}
+            Total Average MS: {PerfStats.TotalAvgMs}ms
+            AI (all): {PerfStats.Ai.AvgMs:0.00}ms (peak {PerfStats.Ai.PeakMs:0.00}ms)
+            A* AI: {PerfStats.Pathfind.AvgMs:0.00}ms (peak {PerfStats.Pathfind.PeakMs:0.00}ms)
+            Physics: {PerfStats.Physics.AvgMs:0.00}ms (peak {PerfStats.Physics.PeakMs:0.00}ms)
+            Draw: {PerfStats.Draw.AvgMs:0.00}ms (peak {PerfStats.Draw.PeakMs:0.00}ms)
+            Repath Updates: {PerfStats.AvgRepathsPerUpdate:0.0} (peak {PerfStats.PeakRepathsPerUpdate})
+            GC: {PerfStats.GcGen0}/{PerfStats.GcGen1}/{PerfStats.GcGen2} | Alloc: {PerfStats.AllocatedMbPerSec:0.0} MB/s
+            Bodies: {PerfStats.Bodies} | Contacts: {PerfStats.Contacts}
             """;
                 break;
             case DebugNavigatorState.Game:
