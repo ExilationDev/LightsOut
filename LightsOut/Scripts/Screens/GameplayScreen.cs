@@ -90,7 +90,7 @@ public sealed class GameplayScreen : GameScreen
         gameplayDebugUI = new GameplayDebugUI();
         gameplayDebugUI.AddToRoot();
 
-        pauseMenu = new PauseMenu(Game, () => OnSaveAndQuit?.Invoke());
+        pauseMenu = new PauseMenu(Game, SaveAndQuit);
         previousKeys = Keyboard.GetState();
 
         // a loaded save continues where it stopped
@@ -125,6 +125,7 @@ public sealed class GameplayScreen : GameScreen
         if (pauseMenu.IsOpen)
         {
             pauseMenu.Update(dt);
+            UpdateDebugUI(gameTime);   // the debug menu stays open and keeps working while paused
             return;
         }
 
@@ -157,14 +158,20 @@ public sealed class GameplayScreen : GameScreen
         // Debug.WriteLine(camera.Position);
         // Debug.WriteLine(player.PlayerPosition);
 
-        gameplayDebugUI.Update();
-        gameplayDebugUI.UpdateInfo(this, player, camera, world, worldGeneration, physicsDebugRenderer, gameTime);
+        UpdateDebugUI(gameTime);
 
         if (pendingNextLevel)
         {
             pendingNextLevel = false;
             LoadWorldLevel(currentLevel + 1);
         }
+    }
+
+    // F1/F3 change the page, F5 shows or hides, F6 draws the colliders
+    private void UpdateDebugUI(GameTime gameTime)
+    {
+        gameplayDebugUI.Update(GetViewScale());   // reads the keys and changes the page
+        gameplayDebugUI.UpdateInfo(this, player, camera, world, worldGeneration, physicsDebugRenderer, gameTime);   // writes that page's info
     }
 
     public override void Draw(GameTime gameTime)
@@ -222,6 +229,30 @@ public sealed class GameplayScreen : GameScreen
         Core.SpriteBatch.End();
     }
 
+    // pause menu: Save and Quit
+    private void SaveAndQuit()
+    {
+        if (OnSaveAndQuit != null)
+        {
+            OnSaveAndQuit();
+        }
+    }
+
+    // the portal calls this, Update loads the next level
+    private void GoToNextLevel()
+    {
+        pendingNextLevel = true;
+    }
+
+    // how much the locked 480x270 view is scaled to fit the window (same scale the picture uses)
+    private float GetViewScale()
+    {
+        float scaleByWidth = GraphicsDevice.PresentationParameters.BackBufferWidth / (float)fixedWidth;
+        float scaleByHeight = GraphicsDevice.PresentationParameters.BackBufferHeight / (float)fixedHeight;
+
+        return Math.Min(scaleByWidth, scaleByHeight);
+    }
+
     private void SpawnEntitiesFromMarkers()
     {
         int width = worldGeneration.entityMarkers.Width;
@@ -250,7 +281,7 @@ public sealed class GameplayScreen : GameScreen
                     case DungeonTile.Portal:
                         Portal portal = new Portal(world);
                         portal.interactablePhysicsController.Teleport(worldPos);
-                        portal.OnPortalActivated += () => pendingNextLevel = true;
+                        portal.OnPortalActivated += GoToNextLevel;
                         entities.Add(portal);
                         break;
                 }
@@ -323,12 +354,24 @@ public sealed class GameplayScreen : GameScreen
     // ---------------- save / load progress
     private GameProgress TakeProgress()
     {
+        List<EntityProgress> enemies = new List<EntityProgress>();
+        foreach (Enemy enemy in entities.OfType<Enemy>())
+        {
+            enemies.Add(enemy.GetProgress());
+        }
+
+        List<EntityProgress> chests = new List<EntityProgress>();
+        foreach (Chest chest in entities.OfType<Chest>())
+        {
+            chests.Add(chest.GetProgress());
+        }
+
         return new GameProgress
         {
             Level = currentLevel,
             Player = player.GetProgress(),
-            Enemies = entities.OfType<Enemy>().Select(enemy => enemy.GetProgress()).ToList(),
-            Chests = entities.OfType<Chest>().Select(chest => chest.GetProgress()).ToList()
+            Enemies = enemies,
+            Chests = chests
         };
     }
 
@@ -348,9 +391,17 @@ public sealed class GameplayScreen : GameScreen
     // entities spawn in the same order every time, so the saved list matches by position
     private static void RestoreAll(IEnumerable<Entity> spawned, List<EntityProgress> saved)
     {
-        foreach (var (entity, progress) in spawned.Zip(saved))
+        int index = 0;
+
+        foreach (Entity entity in spawned)
         {
-            entity.SetProgress(progress);
+            if (index >= saved.Count)
+            {
+                break;
+            }
+
+            entity.SetProgress(saved[index]);
+            index++;
         }
     }
 
@@ -371,8 +422,15 @@ public class FixedViewportAdapter : ViewportAdapter
 {
     public override int VirtualWidth { get; }
     public override int VirtualHeight { get; }
-    public override int ViewportWidth => VirtualWidth;
-    public override int ViewportHeight => VirtualHeight;
+    public override int ViewportWidth
+    {
+        get { return VirtualWidth; }
+    }
+
+    public override int ViewportHeight
+    {
+        get { return VirtualHeight; }
+    }
 
     public FixedViewportAdapter(GraphicsDevice graphicsDevice, int width, int height) : base(graphicsDevice)
     {
@@ -380,5 +438,8 @@ public class FixedViewportAdapter : ViewportAdapter
         VirtualHeight = height;
     }
 
-    public override Matrix GetScaleMatrix() => Matrix.Identity;
+    public override Matrix GetScaleMatrix()
+    {
+        return Matrix.Identity;
+    }
 }
