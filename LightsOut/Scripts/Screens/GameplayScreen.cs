@@ -103,7 +103,8 @@ public sealed class GameplayScreen : GameScreen
             else pauseMenu.Open();
         }
 
-        gameplayUI.IsVisible = !pauseMenu.IsOpen;
+        // HP and XP bars are hidden while paused and when dead
+        gameplayUI.IsVisible = !pauseMenu.IsOpen && !player.IsDead;
 
         MouseState mouse = Mouse.GetState();
         bool attackPressed = mouse.LeftButton == ButtonState.Pressed
@@ -158,7 +159,7 @@ public sealed class GameplayScreen : GameScreen
 
         UpdateCamera(dt);
         SetUIZoom(GetViewScale());
-        UpdateHud(gameTime);
+        UpdateHud();
 
         UpdateDebugUI(gameTime);
 
@@ -176,7 +177,6 @@ public sealed class GameplayScreen : GameScreen
     {
         if (!player.DeathAnimationFinished) return; // still animating
 
-        gameplayUI.IsVisible = false;
         gameOverScreen.Update(dt);
 
         if (gameOverScreen.IsFinished && !isLeaving)
@@ -193,7 +193,7 @@ public sealed class GameplayScreen : GameScreen
         gameplayDebugUI.UpdateInfo(this, player, camera, world, worldGeneration, physicsDebugRenderer, gameTime);
     }
 
-    private void UpdateHud(GameTime gameTime)
+    private void UpdateHud()
     {
         float xpGoal = 100 + 50 * player.PlayerLevel;
         if (player.PlayerXP >= xpGoal)
@@ -207,7 +207,7 @@ public sealed class GameplayScreen : GameScreen
 
         gameplayUI.SetHealth(player.PlayerHealth, player.MaxHealth);
         gameplayUI.SetXp(player.PlayerXP, xpGoal);
-        gameplayUI.Update(gameTime);
+        gameplayUI.Update();
     }
 
     public override void Initialize()
@@ -242,7 +242,7 @@ public sealed class GameplayScreen : GameScreen
         gameplayUI = new GameplayUI();
         gameplayUI.AddToRoot();
 
-        SoundEffect failSound = Content.Load<SoundEffect>("sfx/Failure5");
+        SoundEffect failSound = Content.Load<SoundEffect>("sfx/GameOver");
         gameOverScreen = new GameOverScreen(failSound);
         gameOverScreen.AddToRoot();
 
@@ -702,14 +702,8 @@ public class GameplayUI : Panel
         row.Y = -8f;
         AddChild(row);
 
-        _hpBar = new StatBar(
-            prefix: "HP",
-            fillColor: Color.Red,
-            labelAlignment: HorizontalAlignment.Right);
-        _xpBar = new StatBar(
-            prefix: "XP",
-            fillColor: new Color(0, 150, 255),
-            labelAlignment: HorizontalAlignment.Left);
+        _hpBar = new StatBar("HP", Color.Red);
+        _xpBar = new StatBar("XP", new Color(0, 150, 255));
         row.AddChild(_hpBar);
         row.AddChild(_xpBar);
     }
@@ -724,11 +718,10 @@ public class GameplayUI : Panel
         _xpBar.SetValue(current, max);
     }
 
-    public void Update(GameTime gameTime)
+    public void Update()
     {
-        float deltaSeconds = (float)gameTime.ElapsedGameTime.TotalSeconds;
-        _hpBar.Update(deltaSeconds);
-        _xpBar.Update(deltaSeconds);
+        _hpBar.Update();
+        _xpBar.Update();
     }
 }
 
@@ -774,7 +767,7 @@ public class GameOverScreen : Panel
         IsVisible = false; // shown only after the death animation
     }
 
-    // the quiet gaps in Failure5.wav, in seconds from the start of the sound
+    // the quiet gaps in GameOver.wav, in seconds from the start of the sound
     private bool IsBetweenNotes(float soundTime)
     {
         if (soundTime >= 0.45f && soundTime < 0.65f) return true;

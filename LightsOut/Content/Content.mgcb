@@ -33,12 +33,12 @@
 /processorParam:Version=6.1.1.0
 /build:fonts/jersey_10.fnt
 
-#begin sfx/Failure5.wav
+#begin sfx/GameOver.wav
 /importer:WavImporter
 /processor:SoundEffectProcessor
 /processorParam:Quality=Best
 /processorParam:Version=3.8.5.1
-/build:sfx/Failure5.wav
+/build:sfx/GameOver.wav
 
 #begin sfx/GravelFootstep.wav
 /importer:WavImporter
