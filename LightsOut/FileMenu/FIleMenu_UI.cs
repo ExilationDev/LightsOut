@@ -27,6 +27,8 @@ public class MenuUI
 
     public const int DefaultWidth = 300, DefaultHeight = 132;
 
+    private const int FitWidth = 320, FitHeight = 270;   // the window size the panel is made to fit in
+
     public Vector2 MousePoint { get; private set; } // mouse position relative to the panel
     public bool MouseDown { get; private set; }
     public int Wheel { get; private set; }          // scroll: -1, 0 or 1
@@ -51,9 +53,12 @@ public class MenuUI
     {
         if (width == _width && height == _height) return;
 
-        (_width, _height) = (width, height);
-        _panel.Width = _background.Width = width;
-        _panel.Height = _background.Height = height;
+        _width = width;
+        _height = height;
+        _panel.Width = width;
+        _panel.Height = height;
+        _background.Width = width;
+        _background.Height = height;
         _border.Width = width + 2;
         _border.Height = height + 2;
         Update();
@@ -61,8 +66,12 @@ public class MenuUI
 
     public void Update()
     {
-        // whole-number zoom so the panel always fits the window
-        int scale = Math.Max(1, Math.Min(_device.Viewport.Width / 320, _device.Viewport.Height / 270));
+        // Zoom makes the panel fit the window.
+        // Big window: whole numbers (2, 3, 4...) keep the pixel art sharp.
+        // Small window: a zoom below 1 (like 0.5) shrinks the panel, so it is never cut off.
+        float scale = Math.Min(_device.Viewport.Width / (float)FitWidth, _device.Viewport.Height / (float)FitHeight);
+        if (scale >= 1f) scale = (int)scale;
+        scale = Math.Max(scale, 0.1f);   // a minimized window must not divide by zero
         SetZoom(scale);
 
         // keep it centered
@@ -70,7 +79,7 @@ public class MenuUI
         _panel.Y = (_device.Viewport.Height / scale - _height) / 2;
 
         MouseState mouse = Mouse.GetState();
-        MousePoint = new Vector2(mouse.X / (float)scale - _panel.X, mouse.Y / (float)scale - _panel.Y);
+        MousePoint = new Vector2(mouse.X / scale - _panel.X, mouse.Y / scale - _panel.Y);
         MouseDown = mouse.LeftButton == ButtonState.Pressed;
         Wheel = Math.Sign(_oldWheel - mouse.ScrollWheelValue);
         _oldWheel = mouse.ScrollWheelValue;

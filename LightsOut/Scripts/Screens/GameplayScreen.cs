@@ -14,6 +14,7 @@ using LightsOut.Scripts.Pathfinding;
 using LightsOut.Scripts.Physics;
 using LightsOut.Scripts.Renderers;
 using LightsOut.Scripts.Screens.File_menu;
+using LightsOut.Scripts.Sound;
 using LightsOut.Scripts.WorldGen;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -39,6 +40,7 @@ public sealed class GameplayScreen : GameScreen
     private Player player;
     private List<Entity> entities; // for some reason this doesn't include the player but eh whatever
     private PathfindingGrid pathfindingGrid;
+    private SoundManager soundManager;
 
     // camera go brr
     private OrthographicCamera camera;
@@ -121,6 +123,12 @@ public sealed class GameplayScreen : GameScreen
         LoadWorldLevel(saved?.Level ?? currentLevel);
         if (saved != null) RestoreProgress(saved);
         GameSession.Capture = TakeProgress;
+        soundManager = new SoundManager();
+        soundManager.Load(Content, SfxId.PlayerSwing, "sfx/SwordSwing");
+        soundManager.Load(Content, SfxId.PlayerHurt, "sfx/PlayerHurt");
+        soundManager.Load(Content, SfxId.EnemyHit, "sfx/PlayerHit");
+        soundManager.Load(Content, SfxId.LevelUp, "sfx/PowerUp");
+        soundManager.Load(Content, SfxId.PlayerDeath, "sfx/PlayerDeath");
     }
 
     // what the heck does this even do
@@ -136,6 +144,7 @@ public sealed class GameplayScreen : GameScreen
     public override void Update(GameTime gameTime)
     {
         Game.IsMouseVisible = true;
+        soundManager.MasterVolume = GameSession.SfxVolume;
         float dt = (float)gameTime.ElapsedGameTime.TotalSeconds; // delta time
 
         KeyboardState keys = Keyboard.GetState();
@@ -147,6 +156,8 @@ public sealed class GameplayScreen : GameScreen
             if (pauseMenu.IsOpen) pauseMenu.Close();
             else pauseMenu.Open();
         }
+
+        gameplayUI.IsVisible = !pauseMenu.IsOpen;
 
         MouseState mouse = Mouse.GetState();
         bool attackPressed = mouse.LeftButton == ButtonState.Pressed
@@ -168,9 +179,9 @@ public sealed class GameplayScreen : GameScreen
         {
             PerfStats.Ai.Begin();
             player.Update(gameTime);
-            if (attackPressed)
+            if (attackPressed && player.TryAttack(GetMouseWorldPosition(mouse)))
             {
-                player.TryAttack(GetMouseWorldPosition(mouse));
+                soundManager.Play(SfxId.PlayerSwing, volume: 0.6f, pitchVariance: 0.1f);
             }
             foreach (Entity entity in entities)
             {
@@ -219,6 +230,7 @@ public sealed class GameplayScreen : GameScreen
         float xpGoal = 100 + 50 * player.PlayerLevel;
         if (player.PlayerXP >= xpGoal)
         {
+            soundManager.Play(SfxId.LevelUp);
             player.PlayerLevel++;
             player.PlayerXP -= xpGoal;
             player.MaxHealth = player.MaxHealth + 15;
@@ -383,10 +395,17 @@ public sealed class GameplayScreen : GameScreen
         {
             player = new Player(world, entities);
             player.Damaged += () => {
-                if (!player.IsDead) cameraShake.AddTrauma(0.65f);
+                if (!player.IsDead)
+                {
+                    soundManager.Play(SfxId.PlayerHurt, volume: 0.75f, pitchVariance: 0.08f, minIntervalMs: 60);
+                    cameraShake.AddTrauma(0.65f);
+                    return;
+                }
+                soundManager.Play(SfxId.PlayerDeath);
             };
             player.Attacked += () =>
             {
+                soundManager.Play(SfxId.EnemyHit, volume: 0.7f, pitchVariance: 0.12f, minIntervalMs: 40);
                 TriggerHitstop(0.075f);
                 cameraShake.AddTrauma(0.65f);
             };
