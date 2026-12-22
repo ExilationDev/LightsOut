@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Text;
 using Gum.Forms.Controls;
 using Gum.GueDeriving;
 using LightsOut.Scripts.DebugCode;
