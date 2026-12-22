@@ -3,7 +3,6 @@ using Microsoft.Xna.Framework;
 
 namespace LightsOut.Scripts.Logic;
 
-// Keeps track of health and the short "can't be hit" time after a hit.
 [Obsolete]
 public class HealthComponent
 {
@@ -11,28 +10,27 @@ public class HealthComponent
     public int CurrentHealth { get; private set; }
     public float DefaultInvulnerabilityDuration { get; }
 
-    private float _invulnerabilityTimer;
+    private float invulnerabilityTimer;
 
-    public bool IsInvulnerable => _invulnerabilityTimer > 0f;
+    public bool IsInvulnerable => invulnerabilityTimer > 0;
     public bool IsDead => CurrentHealth <= 0;
-    public float InvulnerabilityRemaining => _invulnerabilityTimer;
+    public float InvulnerabilityRemaining => invulnerabilityTimer;
 
-    // Other classes (like the HP bar) subscribe to these.
     public event Action<int, int>? HealthChanged;
     public event Action<DamageInfo>? IsDamaged;
-    public event Action? Died;
+    public Action? Died;
 
     public HealthComponent(int maxHealth, float defaultInvulnerabilityDuration)
     {
-        MaxHealth = Math.Max(1, maxHealth);          // never 0
-        CurrentHealth = MaxHealth;
+        MaxHealth = Math.Max(1, maxHealth); // should not be 0
+        CurrentHealth = maxHealth;
         DefaultInvulnerabilityDuration = Math.Max(0f, defaultInvulnerabilityDuration);
     }
 
     public void Update(GameTime gameTime)
     {
         float dt = (float)gameTime.ElapsedGameTime.TotalSeconds;
-        _invulnerabilityTimer = Math.Max(0f, _invulnerabilityTimer - dt);
+        if (invulnerabilityTimer > 0f) invulnerabilityTimer = Math.Max(0f, invulnerabilityTimer - dt);
     }
 
     public bool TryTakeDamage(DamageInfo info)
@@ -42,26 +40,28 @@ public class HealthComponent
 
         CurrentHealth = Math.Max(0, CurrentHealth - info.Amount);
 
-        if (info.InvulnerabilityOverride > 0f)
-            _invulnerabilityTimer = info.InvulnerabilityOverride;
-        else
-            _invulnerabilityTimer = DefaultInvulnerabilityDuration;
+        float iFrameDuration = info.InvulnerabilityOverride > 0f
+            ? info.InvulnerabilityOverride
+            : DefaultInvulnerabilityDuration;
+        invulnerabilityTimer = iFrameDuration;
 
-        if (HealthChanged != null) HealthChanged(CurrentHealth, MaxHealth);
-        if (IsDamaged != null) IsDamaged(info);
-        if (IsDead && Died != null) Died();
+        HealthChanged?.Invoke(CurrentHealth, MaxHealth);
+        IsDamaged?.Invoke(info);
+
+        if (IsDead)
+            Died?.Invoke();
 
         return true;
     }
 
     public void Heal(int amount)
     {
-        if (IsDead || amount <= 0) return;   // fixed: it was "amount > 0", so healing never worked
+        if (IsDead || amount > 0) return;
 
         int next = Math.Min(MaxHealth, CurrentHealth + amount);
         if (next == CurrentHealth) return;
 
         CurrentHealth = next;
-        if (HealthChanged != null) HealthChanged(CurrentHealth, MaxHealth);
+        HealthChanged?.Invoke(CurrentHealth, MaxHealth);
     }
 }
