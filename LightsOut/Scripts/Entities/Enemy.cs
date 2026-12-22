@@ -23,6 +23,7 @@ public class Enemy : Entity
     private float stunTimer;
     private float hitFlashTimer;
     private bool destroyed;
+    private int worldLevel;
 
     public Vector2 Position { get => entityPosition; set => entityPosition = value; }
     public Vector2 InputMovement { get => inputMovement; set => inputMovement = value; }
@@ -32,7 +33,7 @@ public class Enemy : Entity
 
     public EnemyPhysicsController enemyPhysicsController;
 
-    public Enemy(World world, PathfindingGrid pathfindingGrid, Entity target)
+    public Enemy(World world, PathfindingGrid pathfindingGrid, Entity target, int worldLevel)
     {
         Target = target;
         enemyPathAgent = new EnemyPathAgent(pathfindingGrid);
@@ -41,6 +42,7 @@ public class Enemy : Entity
 
         StateMachine = new StateMachine(this);
         StateMachine.Initialize(new IdleState());
+        this.worldLevel = worldLevel;
     }
 
     public override void LoadContent(ContentManager content, (EntityData entityData, AnimatedSprite animatedSprite) data)
@@ -48,9 +50,9 @@ public class Enemy : Entity
         entityData = data.entityData;
         enemyPhysicsController.SetEntityData(entityData);
 
-        entityHealth = data.entityData.Health;
+        entityHealth = data.entityData.Health + (1 * worldLevel - 1);
         entitySpeed = data.entityData.Speed;
-        entityDamage = data.entityData.AttackDamage;
+        entityDamage = data.entityData.AttackDamage + (5 * worldLevel - 1);
         animatedSprite = data.animatedSprite;
 
         prevMovement = new Vector2(0, 1);

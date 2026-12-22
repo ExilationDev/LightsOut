@@ -15,8 +15,16 @@
 #---------------------------------- Content ---------------------------------#
 
 #begin fonts/jersey_10_0.png
-/importer:
-/processor:
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
 /build:fonts/jersey_10_0.png
 
 #begin fonts/jersey_10.fnt
@@ -24,6 +32,19 @@
 /processor:BitmapFontProcessor
 /processorParam:Version=6.1.1.0
 /build:fonts/jersey_10.fnt
+
+#begin sprites/data/effects/slash_atlas.json
+/importer:TexturePackerJsonImporter
+/processor:TexturePackerProcessor
+/processorParam:Version=6.1.1.0
+/build:sprites/data/effects/slash_atlas.json;sprites/data/effects/slash_atlas
+
+#begin sprites/data/effects/slash.json
+/importer:JsonContentImporter
+/processor:JsonContentProcessor
+/processorParam:ContentType=LightsOut.Scripts.Entities.EntityDataReader, LightsOut
+/processorParam:Version=6.1.1.0
+/build:sprites/data/effects/slash.json;sprites/data/effects/slash
 
 #begin sprites/data/entities/chest_atlas.json
 /importer:TexturePackerJsonImporter
@@ -191,6 +212,32 @@
 /processorParam:TextureFormat=Color
 /processorParam:Version=3.8.5.1
 /build:sprites/prototype/player_idle_spritesheet.png
+
+#begin sprites/weapons/slash.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:sprites/weapons/slash.png
+
+#begin sprites/weapons/tentacle_slap.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/processorParam:Version=3.8.5.1
+/build:sprites/weapons/tentacle_slap.png
 
 #begin ui/buttons_exit.png
 /importer:TextureImporter

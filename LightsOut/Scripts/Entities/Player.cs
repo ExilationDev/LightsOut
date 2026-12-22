@@ -7,8 +7,10 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using MonoGame.Extended.Animations;
 using MonoGame.Extended.Graphics;
 using MonoGame.Extended.Input;
+using MonoGame.Extended.Tilemaps;
 using nkast.Aether.Physics2D.Dynamics;
 
 
@@ -27,9 +29,14 @@ public class Player : Entity
 
     private float hitFlashTimer;
     private float blinkTimer;
-
     private const float HitFlashDuration = 0.1f;
     private const float BlinkRateHz = 14f;
+
+    private AnimatedSprite slashSprite;
+    private bool isSlashPlaying;
+    private float slashAngle;
+    private Vector2 slashDirection = Vector2.UnitX;
+    private const float SlashOffsetPixels = 16f;
 
     public PlayerPhysicsController playerPhysicsController;
     public PlayerAttackController playerAttackController;
@@ -137,6 +144,7 @@ public class Player : Entity
 
         UpdateAnimation();
         animatedSprite.Update(gameTime);
+        if (isSlashPlaying && slashSprite != null) slashSprite.Update(gameTime);
     }
 
     public override void Draw(SpriteBatch spriteBatch)
@@ -148,6 +156,8 @@ public class Player : Entity
             animatedSprite,
             entityPosition
         );
+
+        DrawSlash(spriteBatch, animatedSprite.Depth);
     }
     public void RebuildPhysics(World newWorld)
     {
@@ -171,6 +181,8 @@ public class Player : Entity
 
         hitFlashTimer = 0f;
         blinkTimer = 0f;
+
+        isSlashPlaying = false;
     }
 
     private void UpdateAnimation()
@@ -232,8 +244,23 @@ public class Player : Entity
 
     public bool TryAttack(Vector2 worldPixels)
     {
-        if (IsDead) return false;
-        return playerAttackController.TryAttack(playerPhysicsController.ColliderCenterPixels, worldPixels);
+        if (IsDead || !playerAttackController.TryAttack(playerPhysicsController.ColliderCenterPixels, worldPixels)) return false;
+
+        slashAngle = playerAttackController.AimAngle;
+        slashDirection = playerAttackController.AimDirection;
+
+        if (slashSprite != null)
+        {
+            slashSprite.Effect = slashDirection.X < 0f
+                ? SpriteEffects.FlipVertically
+                : SpriteEffects.None;
+
+            isSlashPlaying = true;
+        }
+
+        slashSprite.SetAnimation("slash");
+
+        return true;
     }
 
     public void OnAttack(Fixture other, Vector2 attackDirection)
@@ -275,6 +302,21 @@ public class Player : Entity
         }
 
         return Color.White;
+    }
+
+    public void LoadSlashContent(AnimatedSprite animatedSprite)
+    {
+        slashSprite = animatedSprite;
+    }
+
+    public void DrawSlash(SpriteBatch spriteBatch, float slashLayerDepth)
+    {
+        if (!isSlashPlaying || slashSprite is null)
+            return;
+
+        Vector2 slashPos = playerPhysicsController.ColliderCenterPixels + slashDirection * SlashOffsetPixels;
+        slashSprite.Depth = slashLayerDepth;
+        spriteBatch.Draw(slashSprite, slashPos, slashAngle, Vector2.One);
     }
 
     static Vector2 NormalizeSafe(Vector2 pos)
