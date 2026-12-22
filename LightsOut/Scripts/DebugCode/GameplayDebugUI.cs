@@ -35,7 +35,6 @@ public class GameplayDebugUI : Panel
         Entities,
         Game
     }
-
     private DebugNavigatorState debugNavigatorState;
     KeyboardStateExtended keyboardState;
 
@@ -45,7 +44,6 @@ public class GameplayDebugUI : Panel
     Label info;
 
     string navigatorString;
-
     public GameplayDebugUI()
     {
         Dock(Gum.Wireframe.Dock.Fill);
@@ -125,13 +123,8 @@ public class GameplayDebugUI : Panel
 
     public void UpdateInfo(GameplayScreen gameplayScreen, Player player, OrthographicCamera camera, World world, WorldGeneration worldGeneration, PhysicsDebugRenderer physicsDebugRenderer, GameTime gameTime)
     {
-        Vector2 roundedPos = new Vector2(
-            MathF.Round(camera.Position.X),
-            MathF.Round(camera.Position.Y)
-        );
-
+        Vector2 roundedPos = new Vector2(MathF.Round(camera.Position.X), MathF.Round(camera.Position.Y));
         Vector2 subpixelOffset = camera.Position - roundedPos;
-
         if (keyboardState.WasKeyPressed(Keys.F6)) physicsDebugRenderer.Enabled = !physicsDebugRenderer.Enabled;
 
         switch (debugNavigatorState)
