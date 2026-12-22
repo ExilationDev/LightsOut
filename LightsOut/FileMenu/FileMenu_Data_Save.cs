@@ -1,8 +1,10 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using LightsOut.Scripts.Entities;
 
 namespace LightsOut.Scripts.Screens.File_menu;
 
@@ -17,6 +19,8 @@ public static class GameSession
     public static int Seed { get; set; }
     public static Difficulty Difficulty { get; set; } = Difficulty.Normal;
     public static string SaveName { get; set; } = "";
+    public static GameProgress Progress { get; set; }       // null = fresh run
+    public static Func<GameProgress> Capture { get; set; }  // the running game sets this, so a save can ask it for the progress
     public static float MusicVolume { get; set; } = StartMusicVolume;
     public static float SfxVolume { get; set; } = StartSfxVolume;
 
@@ -25,18 +29,36 @@ public static class GameSession
     public static bool MusicEnabled { get; set; } = true;
     public static bool VfxEnabled { get; set; } = true;
 
-    // writes the current save file again (same name, seed and difficulty)
+    // writes the current save file again (same name, seed and difficulty + the progress of the run)
     public static void SaveNow()
     {
-        if (SaveName != "") SaveStorage.Save(SaveName, Seed, Difficulty);
+        if (SaveName == "") return;
+
+        Progress = Capture?.Invoke() ?? Progress;
+        SaveStorage.Save(SaveName, Seed, Difficulty, Progress);
     }
 }
 
-public record SaveData(string Name, int Seed, Difficulty Difficulty);
+public record SaveData(string Name, int Seed, Difficulty Difficulty, GameProgress Progress = null);
+
+// the SAVE STATE: what a run remembers. null in a save file = it has no state yet.
+// The dungeon is not saved, it is rebuilt from the seed and the level.
+// Enemies and chests are listed in the order the dungeon spawns them.
+public class GameProgress
+{
+    public int Level { get; set; } = 1;   // the portal moves you up a level, so this is the portal progress
+    public EntityProgress Player { get; set; }
+    public List<EntityProgress> Enemies { get; set; } = new();
+    public List<EntityProgress> Chests { get; set; } = new();
+}
 
 // what the save picker shows under the list
-public record SaveInfo(int Seed, Difficulty Difficulty, DateTime Saved);
+public record SaveInfo(int Seed, Difficulty Difficulty, DateTime Saved, int? Level); // Level null = no save state
 
+// Two different things:
+//   SAVE FILE  = the named .json file (name, seed, difficulty)
+//   SAVE STATE = the progress inside that file (GameProgress): level, player, enemies, chests
+// New Game makes or replaces the save state of a file, Load Game reads it (no state = nothing to load)
 // saves are json files in %AppData%\LightsOut\Saves\<name>.json
 public static class SaveStorage
 {
@@ -46,7 +68,9 @@ public static class SaveStorage
     private const string SavesFolder = "Saves";
     private const string FileExtension = ".json";
     private const string SearchPattern = "*" + FileExtension;
-    private const int FirstDuplicateNumber = 2; // taken names become Name2, Name3...
+    private const int FirstDuplicateNumber = 2; // taken names become Name(2), Name(3)...
+
+    public const int MaxNameLength = 12;
 
     private static readonly string Root = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), GameFolder, SavesFolder);
@@ -62,6 +86,7 @@ public static class SaveStorage
     {
         public int Seed { get; set; }
         public Difficulty Difficulty { get; set; } = Difficulty.Normal;
+        public GameProgress Progress { get; set; }
     }
 
     // ------------------------------------------------------------ public
@@ -77,41 +102,76 @@ public static class SaveStorage
             .ToArray();
     }
 
-    // makes a new save, adds a number if the name is taken
+    // makes a new save file with a fresh save state, adds a number if the name is taken
     public static SaveData Create(string name, int seed, Difficulty difficulty)
     {
         string freeName = FreeName(name);
-        WriteFile(freeName, seed, difficulty);
-        return new SaveData(freeName, seed, difficulty);
+        GameProgress freshState = new GameProgress();
+        WriteFile(freeName, seed, difficulty, freshState);
+        return new SaveData(freeName, seed, difficulty, freshState);
+    }
+
+    // New Game on an existing save file: same file, a fresh save state (the old progress is replaced)
+    public static SaveData StartOver(string name)
+    {
+        SaveData file = Load(name);
+        GameProgress freshState = new GameProgress();
+        WriteFile(name, file.Seed, file.Difficulty, freshState);
+        return file with { Progress = freshState };
     }
 
     // reads a save, defaults if the file is bad
     public static SaveData Load(string name)
     {
         SaveFile file = ReadFile(name);
-        return new SaveData(name, file.Seed, file.Difficulty);
+        return new SaveData(name, file.Seed, file.Difficulty, file.Progress);
     }
 
     // details for the save picker: seed, difficulty and when the file was saved
     public static SaveInfo GetInfo(string name)
     {
         SaveData data = Load(name);
-        return new SaveInfo(data.Seed, data.Difficulty, File.GetLastWriteTime(FilePath(name)));
+        return new SaveInfo(data.Seed, data.Difficulty, File.GetLastWriteTime(FilePath(name)), data.Progress?.Level);
+    }
+
+    // renames a save file. A taken name becomes Name(2). Returns the name that was used
+    public static string Rename(string oldName, string newName)
+    {
+        string finalName = FreeName(newName);
+        Quietly(() => File.Move(FilePath(oldName), FilePath(finalName)));
+        return finalName;
+    }
+
+    // the name box rule: letters and numbers only, space becomes _, backspace erases
+    public static string TypeInto(string name, char letter)
+    {
+        if (letter == '\b') return name[..Math.Max(0, name.Length - 1)];
+        if (name.Length >= MaxNameLength || letter >= 128) return name;
+
+        if (char.IsLetterOrDigit(letter)) return name + letter;
+        return letter == ' ' ? name + '_' : name;
     }
 
     // writes a save again (same name), used by Save in the pause menu. Updates the "Saved" time
-    public static void Save(string name, int seed, Difficulty difficulty)
+    // no progress given = keep the one already in the file
+    public static void Save(string name, int seed, Difficulty difficulty, GameProgress progress = null)
     {
-        WriteFile(name, seed, difficulty);
+        WriteFile(name, seed, difficulty, progress ?? ReadFile(name).Progress);
     }
 
     public static void Delete(string name)
     {
-        try { File.Delete(FilePath(name)); }
-        catch (Exception) { } // file errors are ignored, no crash
+        Quietly(() => File.Delete(FilePath(name)));
     }
 
     // ------------------------------------------------------------ private
+    // file errors are ignored, no crash
+    private static void Quietly(Action action)
+    {
+        try { action(); }
+        catch (Exception) { }
+    }
+
     private static string FilePath(string name)
     {
         return Path.Combine(Root, name + FileExtension);
@@ -119,17 +179,15 @@ public static class SaveStorage
 
     private static void CreateFolder()
     {
-        try { Directory.CreateDirectory(Root); }
-        catch (Exception) { }
+        Quietly(() => Directory.CreateDirectory(Root));
     }
 
-    private static void WriteFile(string name, int seed, Difficulty difficulty)
+    private static void WriteFile(string name, int seed, Difficulty difficulty, GameProgress progress)
     {
         CreateFolder();
-        SaveFile file = new SaveFile { Seed = seed, Difficulty = difficulty };
+        SaveFile file = new SaveFile { Seed = seed, Difficulty = difficulty, Progress = progress };
 
-        try { File.WriteAllText(FilePath(name), JsonSerializer.Serialize(file, Json)); }
-        catch (Exception) { }
+        Quietly(() => File.WriteAllText(FilePath(name), JsonSerializer.Serialize(file, Json)));
     }
 
     private static SaveFile ReadFile(string name)
@@ -150,8 +208,8 @@ public static class SaveStorage
         return File.Exists(FilePath(name));
     }
 
-    // empty name becomes "Save", taken names become Name2, Name3...
-    private static string FreeName(string name)
+    // empty name becomes "Save", taken names become Name(2), Name(3)...
+    public static string FreeName(string name)
     {
         string trimmed = name.Trim();
         string baseName = trimmed == "" ? DefaultName : trimmed;
@@ -159,7 +217,7 @@ public static class SaveStorage
 
         for (int number = FirstDuplicateNumber; NameIsTaken(freeName); number++)
         {
-            freeName = baseName + number;
+            freeName = baseName + "(" + number + ")";
         }
         return freeName;
     }

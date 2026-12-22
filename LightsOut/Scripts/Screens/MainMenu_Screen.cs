@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.IO;
 using Gum;
 using Gum.Wireframe;
@@ -13,21 +12,16 @@ using BlendState = Microsoft.Xna.Framework.Graphics.BlendState;
 
 namespace LightsOut.Scripts.Screens;
 
-// the art main menu (Gum/MainMenu.gumx), loads the pages and shows one at a time
+// the art main menu (Gum/MainMenu.gumx): the home page with its 4 signs. Game1 opens the popup of the clicked sign
 // draws into a render target with whole-number zoom, then stretches it over the window
 public class MainMenu_Screen
 {
     private readonly Game _game;
     private readonly GameConfig _config;
-    private readonly Action _onNewGame;
-    private readonly Action _onLoadGame;
-    private readonly Action _onQuit;
     private readonly MenuPointer _pointer = new MenuPointer();
-    private readonly Dictionary<string, MainMenu_Pages> _pages = new Dictionary<string, MainMenu_Pages>();
 
     private MainMenu_HomePage _home;
     private BackgroundAnimation _background;
-    private MainMenu_Pages _current;
 
     private RenderTarget2D _picture;
     private int _designWidth;   // art size from gum
@@ -35,22 +29,20 @@ public class MainMenu_Screen
     private int _scale;
     private SpriteBatch _batch;
     private bool _shown;
+    private string _clickedSign;   // name of the sign that was clicked, null = none
 
     private GumService GumUI
     {
         get { return GumService.Default; }
     }
 
-    public MainMenu_Screen(Game game, GameConfig config, Action onNewGame, Action onLoadGame, Action onQuit)
+    public MainMenu_Screen(Game game, GameConfig config)
     {
         _game = game;
         _config = config;
-        _onNewGame = onNewGame;
-        _onLoadGame = onLoadGame;
-        _onQuit = onQuit;
     }
 
-    // loads the gum project and builds the pages
+    // loads the gum project and builds the home page
     public void Initialize()
     {
         var project = LoadGumProject();
@@ -59,14 +51,23 @@ public class MainMenu_Screen
         _designHeight = project.DefaultCanvasHeight;
         _batch = new SpriteBatch(_game.GraphicsDevice);
 
-        Dictionary<string, GraphicalUiElement> screens = new Dictionary<string, GraphicalUiElement>();
+        // only the Home screen is Gum art. New Game, Load Game, Settings and Quit are popups (see FileMenu_Screen)
+        GraphicalUiElement home = FindScreen(project, SignNames.Home).ToGraphicalUiElement();
+        CreateHome(home);
+    }
 
-        foreach (var screen in project.Screens)
+    // the screen made in the Gum editor with this name
+    private Gum.DataTypes.ScreenSave FindScreen(Gum.DataTypes.GumProjectSave project, string name)
+    {
+        foreach (Gum.DataTypes.ScreenSave screen in project.Screens)
         {
-            screens[screen.Name] = screen.ToGraphicalUiElement();
+            if (screen.Name == name)
+            {
+                return screen;
+            }
         }
 
-        CreatePages(screens);
+        return null;
     }
 
     private Gum.DataTypes.GumProjectSave LoadGumProject()
@@ -84,11 +85,10 @@ public class MainMenu_Screen
         return project;
     }
 
-    // one page per gum screen
-    private void CreatePages(Dictionary<string, GraphicalUiElement> screens)
+    // the home page + its animated background
+    private void CreateHome(GraphicalUiElement element)
     {
-        _home = new MainMenu_HomePage(this, screens[SignNames.Home]);
-        _pages[SignNames.Home] = _home;
+        _home = new MainMenu_HomePage(this, element);
 
         // animated background: frames are in starting_screen_sheet.png (put it next to the .gumx)
         // it draws itself behind the Gum elements, see DrawMenuIntoPicture
@@ -98,11 +98,6 @@ public class MainMenu_Screen
             Path.Combine(AppContext.BaseDirectory, "Content", "ui", sheetName),
             Path.Combine(AppContext.BaseDirectory, "Content", sheetName),
             Path.Combine(AppContext.BaseDirectory, sheetName));
-
-        _pages[SignNames.NewGame] = new NewGamePage(this, screens[SignNames.NewGame]);
-        _pages[SignNames.LoadGame] = new LoadGamePage(this, screens[SignNames.LoadGame]);
-        _pages[SignNames.Settings] = new SettingsPage(this, screens[SignNames.Settings]);
-        _pages[SignNames.Quit] = new QuitPage(this, screens[SignNames.Quit]);
     }
 
     public void Show()
@@ -121,20 +116,14 @@ public class MainMenu_Screen
 
         _pointer.IgnoreClicksUntilReleased();
         _game.IsMouseVisible = true;
-        GoTo(SignNames.Home);
+        _home.Show();
     }
 
     public void Hide()
     {
-        if (_current != null)
-        {
-            _current.Hide();
-        }
-
-        _current = null;
-
         if (_shown)
         {
+            _home.Hide();
             _home.Element.RemoveFromRoot();
         }
 
@@ -144,18 +133,21 @@ public class MainMenu_Screen
 
     public void Update(GameTime gameTime)
     {
-        if (_current == null)
+        UpdateBackdrop(gameTime);
+
+        if (!_shown)
         {
             return;
         }
 
         _pointer.Update(GetPictureArea(), _designWidth, _designHeight);
-        _current.Update(_pointer);
+        _home.Update(_pointer);
+    }
 
-        if (_background != null)
-        {
-            _background.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
-        }
+    // the popups call this too, so the cave keeps moving behind them
+    public void UpdateBackdrop(GameTime gameTime)
+    {
+        _background?.Update((float)gameTime.ElapsedGameTime.TotalSeconds);
     }
 
     // used instead of GumService.Draw()
@@ -165,6 +157,19 @@ public class MainMenu_Screen
         MakePictureTheRightSize(device.Viewport);
 
         DrawMenuIntoPicture(device);
+        DrawPictureOverWindow(device);
+    }
+
+    // popups call this FIRST, then draw their own Gum on top (no signs, only the cave)
+    public void DrawBackdrop()
+    {
+        GraphicsDevice device = _game.GraphicsDevice;
+        MakePictureTheRightSize(device.Viewport);
+
+        device.SetRenderTarget(_picture);
+        device.Clear(Color.Black);
+        _background?.DrawFull(_batch, new Rectangle(0, 0, _picture.Width, _picture.Height));
+
         DrawPictureOverWindow(device);
     }
 
@@ -197,21 +202,14 @@ public class MainMenu_Screen
     }
 
     // where the picture goes in the window, same scale on X and Y (no stretching)
-    // FillWindow true = fills the window, edges get cropped
-    // FillWindow false = shows everything, may have black bars
+    // the whole picture always fits (nothing is cropped), the window may show black bars
     private Rectangle GetPictureArea()
     {
         PresentationParameters window = _game.GraphicsDevice.PresentationParameters;
 
         float scaleByWidth = window.BackBufferWidth / (float)_designWidth;
         float scaleByHeight = window.BackBufferHeight / (float)_designHeight;
-
         float scale = Math.Min(scaleByWidth, scaleByHeight);
-
-        if (_config.Menu.FillWindow)
-        {
-            scale = Math.Max(scaleByWidth, scaleByHeight);
-        }
 
         int width = (int)MathF.Round(_designWidth * scale);
         int height = (int)MathF.Round(_designHeight * scale);
@@ -233,53 +231,23 @@ public class MainMenu_Screen
             return;
         }
 
-        if (_picture != null)
-        {
-            _picture.Dispose();
-        }
+        _picture?.Dispose();
 
         _scale = scale;
         _picture = new RenderTarget2D(_game.GraphicsDevice, _designWidth * scale, _designHeight * scale);
     }
 
-    // used by the pages
-    public void GoTo(string pageName)
+    // the home page calls this when a sign is clicked
+    public void ChooseSign(string signName)
     {
-        if (_current != null)
-        {
-            _current.Hide();
-        }
-
-        _current = _pages[pageName];
-        _current.Show();
+        _clickedSign = signName;
     }
 
-    public void GoHome()
+    // Game1 asks every frame: gives the clicked sign once, then forgets it (null = nothing clicked)
+    public string TakeClickedSign()
     {
-        GoTo(SignNames.Home);
-    }
-
-    public void StartNewGame()
-    {
-        if (_onNewGame != null)
-        {
-            _onNewGame();
-        }
-    }
-
-    public void LoadGame()
-    {
-        if (_onLoadGame != null)
-        {
-            _onLoadGame();
-        }
-    }
-
-    public void QuitGame()
-    {
-        if (_onQuit != null)
-        {
-            _onQuit();
-        }
+        string signName = _clickedSign;
+        _clickedSign = null;
+        return signName;
     }
 }

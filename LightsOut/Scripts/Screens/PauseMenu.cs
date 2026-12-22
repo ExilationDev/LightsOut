@@ -3,9 +3,9 @@ using Microsoft.Xna.Framework;
 
 namespace LightsOut.Scripts.Screens.File_menu;
 
-// the pause menu inside the game, same look as the file menu
-// Resume / Options (volume sliders) / Save and Quit (writes the save file, then leaves the game)
-// GameplayScreen opens it with Esc and stops the game while IsOpen
+// The pause menu inside the game, same look as the file menu.
+// Resume / Options (volume sliders) / Save and Quit.
+// GameplayScreen opens it with Esc and stops the game while IsOpen.
 public class PauseMenu
 {
     public bool IsOpen => _current != null;
@@ -24,19 +24,19 @@ public class PauseMenu
         _quit = quit;
     }
 
-    // built fresh every time so the zoom it saves is the one the game has right now
+    // Built fresh every time, so it matches the game's current zoom.
     public void Open()
     {
         if (IsOpen) return;
-        Console.WriteLine("[PauseMenu] opening");
 
-        try { Build(); }
+        try
+        {
+            Build();
+        }
         catch (Exception error)
         {
             Console.WriteLine("[PauseMenu] could not open: " + error);
-            _current = null;
-            _game.Window.TextInput -= OnTyped;
-            _ui?.Close();   // don't leave an empty black panel on screen
+            Close();
         }
     }
 
@@ -45,27 +45,32 @@ public class PauseMenu
         _ui = new MenuUI(_game.GraphicsDevice);
         _ui.Update();
 
-        _main = new PauseDialog(_ui)
-        {
-            Resume = Close,
-            Options = () => ShowDialog(_options),
-            SaveAndQuit = SaveThenQuit
-        };
-        _options = new OptionsDialog(_ui) { Back = () => ShowDialog(_main) };
+        // each button gets a normal method (no lambdas)
+        _main = new PauseDialog(_ui);
+        _main.Resume = Close;
+        _main.Options = ShowOptions;
+        _main.SaveAndQuit = SaveThenQuit;
+
+        _options = new OptionsDialog(_ui);
+        _options.Back = ShowMain;
 
         _game.Window.TextInput += OnTyped;
         _game.IsMouseVisible = true;
         ShowDialog(_main);
     }
 
-    // removes the panel and puts the zoom and the mouse back
+    // Removes the panel and puts the mouse back.
     public void Close()
     {
-        if (_current == null) return;
-
         _current = null;
         _game.Window.TextInput -= OnTyped;
-        _ui.Close();
+        _game.IsMouseVisible = false;
+
+        if (_ui != null)
+        {
+            _ui.Close();
+            _ui = null;
+        }
     }
 
     public void Update(float seconds)
@@ -76,30 +81,49 @@ public class PauseMenu
         _current.Update(seconds);
     }
 
-    // Save and Quit: only replaces the current save file (no new file), closes the menu, then the game leaves gameplay
+    // Save and Quit: replaces the current save file, closes the menu, leaves gameplay.
     private void SaveThenQuit()
     {
         GameSession.SaveNow();
-
         Close();
-        _quit?.Invoke();
+
+        if (_quit != null) _quit();
+    }
+
+    private void ShowMain()
+    {
+        ShowDialog(_main);
+    }
+
+    private void ShowOptions()
+    {
+        ShowDialog(_options);
     }
 
     private void ShowDialog(Dialog dialog)
     {
-        _current?.Hide();
+        if (_current != null) _current.Hide();
+
         _current = dialog;
         dialog.Open();
     }
 
-    private void OnTyped(object sender, TextInputEventArgs e) =>
-        _current?.Typed(e.Character < ' ' ? '\0' : e.Character);
+    private void OnTyped(object sender, TextInputEventArgs e)
+    {
+        if (_current == null) return;
+
+        char typed = e.Character;
+        if (typed < ' ') typed = '\0';   // ignore control keys
+        _current.Typed(typed);
+    }
 }
 
-// the buttons of the pause menu
+// The buttons of the pause menu.
 public class PauseDialog : Dialog
 {
-    public Action Resume, Options, SaveAndQuit;
+    public Action Resume;
+    public Action Options;
+    public Action SaveAndQuit;
 
     public override Point PanelSize => new Point(200, 104);
 
@@ -108,8 +132,12 @@ public class PauseDialog : Dialog
         Message = "Paused";
 
         // order = keyboard order
-        AddBar("Resume", 20, 30, 160, () => Resume?.Invoke());
-        AddBar("Options", 20, 52, 160, () => Options?.Invoke());
-        AddBar("Save and Quit", 20, 74, 160, () => SaveAndQuit?.Invoke());
+        AddBar("Resume", 20, 30, 160, OnResume);
+        AddBar("Options", 20, 52, 160, OnOptions);
+        AddBar("Save and Quit", 20, 74, 160, OnSaveAndQuit);
     }
+
+    private void OnResume() { if (Resume != null) Resume(); }
+    private void OnOptions() { if (Options != null) Options(); }
+    private void OnSaveAndQuit() { if (SaveAndQuit != null) SaveAndQuit(); }
 }

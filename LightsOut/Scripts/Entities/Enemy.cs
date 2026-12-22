@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using LightsOut.Scripts.Effects;
 using LightsOut.Scripts.Pathfinding;
 using LightsOut.Scripts.Physics;
@@ -96,6 +96,12 @@ public class Enemy : Entity
         animatedSprite.Depth = DepthHelper.GetYSortDepth(entityFeetY);
         animatedSprite.Color = hitFlashTimer > 0f ? Color.OrangeRed : Color.White;
         spriteBatch.Draw(animatedSprite, entityPosition);
+    }
+
+    public override void SetProgress(EntityProgress progress)
+    {
+        base.SetProgress(progress);
+        enemyPhysicsController.Teleport(entityPosition / PixelsPerTile);
     }
 
     public Vector2 FollowTarget(GameTime gameTime)

@@ -5,27 +5,27 @@ using MonoGameGum.GueDeriving;
 
 namespace LightsOut.Scripts.Screens.File_menu;
 
-// save picker: new save on the left, existing saves on the right, details below
+// save picker: new save on the left, existing saves on the right (E = rename, X = delete), details below
 public class PickerDialog : Dialog
 {
     public Func<string[]> Items;
     public Func<string, SaveInfo> Details;
-    public Action<string> Create, Pick, Delete;
+    public Action<string> Create, Pick, Edit, Delete;
     public Action Back;
     public bool ShowBack = true;
     public string EmptyText = "No save files yet";
 
     public override Point PanelSize
     {
-        get { return new Point(250, ShowBack ? 144 : 124); }
+        get { return new Point(270, ShowBack ? 144 : 124); }
     }
 
-    // button indexes: 0 = name box, 1 = Create, 2-4 = saves, 5-7 = X, 8 = Back
-    private const int NameBox = 0, FirstSave = 2, FirstDelete = 5, Rows = 3;
-    private const int MaxNameLength = 12;
+    // button indexes: 0 = name box, 1 = Create, 2-4 = saves, 5-7 = E (rename), 8-10 = X (delete), 11 = Back
+    private const int NameBox = 0, FirstSave = 2, FirstEdit = 5, FirstDelete = 8, Rows = 3;
 
     private readonly TextRuntime _name, _existing, _listArrow, _info, _detailTop, _detailBottom;
     private readonly MenuButton[] _saveButtons = new MenuButton[Rows];
+    private readonly MenuButton[] _editButtons = new MenuButton[Rows];
     private readonly MenuButton[] _deleteButtons = new MenuButton[Rows];
     private readonly MenuButton _backButton;
     private readonly string _defaultName;
@@ -35,14 +35,25 @@ public class PickerDialog : Dialog
     private string _detailsOf; // save whose details are shown
     private int _scroll;
 
-    private bool OnSave
+    // the list has 3 columns: the save, its E button and its X button
+    private bool OnList
     {
-        get { return Field >= FirstSave && Field < FirstSave + Rows; }
+        get { return Field >= FirstSave && Field < FirstDelete + Rows; }
     }
 
-    private bool OnDelete
+    private bool OnSave
     {
-        get { return Field >= FirstDelete && Field < FirstDelete + Rows; }
+        get { return OnList && Field < FirstEdit; }
+    }
+
+    private bool OnSideButton // E or X
+    {
+        get { return OnList && !OnSave; }
+    }
+
+    private int Row // which row of the list the selected button is on
+    {
+        get { return (Field - FirstSave) % Rows; }
     }
 
     public PickerDialog(MenuUI ui, string heading, string defaultName) : base(ui)
@@ -54,18 +65,15 @@ public class PickerDialog : Dialog
         Add(new MenuButton(Layer, new Rectangle(10, 10, 104, 40), heading, false, SelectNameBox));
         AddBar("Create", 14, 56, 96, CreateTyped);
 
-        for (int i = 0; i < Rows; i++)
-        {
-            SaveRow row = new SaveRow(this, i);
-            _saveButtons[i] = AddBar("", 124, 26 + i * 18, 96, row.Pick);
-        }
-        for (int i = 0; i < Rows; i++)
-        {
-            SaveRow row = new SaveRow(this, i);
-            _deleteButtons[i] = AddBar("X", 224, 26 + i * 18, 16, row.Remove);
-        }
+        SaveRow[] rows = new SaveRow[Rows];
+        for (int i = 0; i < Rows; i++) rows[i] = new SaveRow(this, i);
 
-        _backButton = AddBar("Back to Main Menu", 14, 122, 222, GoBack);
+        // saves first, then the E buttons, then the X buttons (keyboard order)
+        for (int i = 0; i < Rows; i++) _saveButtons[i] = AddBar("", 124, 26 + i * 18, 96, rows[i].Pick);
+        for (int i = 0; i < Rows; i++) _editButtons[i] = AddBar("E", 224, 26 + i * 18, 16, rows[i].Rename);
+        for (int i = 0; i < Rows; i++) _deleteButtons[i] = AddBar("X", 244, 26 + i * 18, 16, rows[i].Remove);
+
+        _backButton = AddBar("Back to Main Menu", 14, 122, 242, GoBack);
 
         _name = MenuUI.AddText(Layer, "", 16, 32);
         _existing = MenuUI.AddText(Layer, "Existing :", 124, 10);
@@ -107,6 +115,11 @@ public class PickerDialog : Dialog
             _picker.Pick(_picker._items[_picker._scroll + _row]);
         }
 
+        public void Rename()
+        {
+            _picker.Edit?.Invoke(_picker._items[_picker._scroll + _row]);
+        }
+
         public void Remove()
         {
             _picker.Delete?.Invoke(_picker._items[_picker._scroll + _row]);
@@ -127,11 +140,7 @@ public class PickerDialog : Dialog
     // letters, numbers, space (becomes _)
     public override void Typed(char letter)
     {
-        if (Field != NameBox) return;
-
-        if (letter == '\b') _typed = _typed[..Math.Max(0, _typed.Length - 1)];
-        else if (_typed.Length < MaxNameLength && letter < 128 && (char.IsLetterOrDigit(letter) || letter == ' '))
-            _typed += letter == ' ' ? '_' : letter;
+        if (Field == NameBox) _typed = SaveStorage.TypeInto(_typed, letter);
     }
 
     protected override void Enter()
@@ -140,25 +149,25 @@ public class PickerDialog : Dialog
         else base.Enter();
     }
 
-    // up/down skip the X buttons and scroll at the list edges
+    // up/down skip the E and X buttons and scroll at the list edges
     protected override void Move(int step)
     {
-        if (OnDelete) Field -= Rows;
+        if (OnSideButton) Field = FirstSave + Row;
 
         if (step > 0 && Field == FirstSave + Rows - 1 && _scroll + Rows < _items.Length) _scroll++;
         else if (step < 0 && Field == FirstSave && _scroll > 0) _scroll--;
         else
         {
             do base.Move(step);
-            while (OnDelete);
+            while (OnSideButton);
         }
     }
 
-    // right = go to X, left = back to the save
+    // right = save -> E -> X, left = the other way
     protected override bool Side(int direction)
     {
-        if (direction > 0 && OnSave && Buttons[Field + Rows].Visible) Field += Rows;
-        else if (direction < 0 && OnDelete) Field -= Rows;
+        if (direction > 0 && OnList && Field < FirstDelete && Buttons[Field + Rows].Visible) Field += Rows;
+        else if (direction < 0 && OnSideButton) Field -= Rows;
         else return false;
 
         return true;
@@ -177,17 +186,23 @@ public class PickerDialog : Dialog
         for (int row = 0; row < Rows; row++)
         {
             bool used = _scroll + row < _items.Length;
-            _saveButtons[row].Visible = _deleteButtons[row].Visible = used;
+            _saveButtons[row].Visible = _editButtons[row].Visible = _deleteButtons[row].Visible = used;
             if (used) _saveButtons[row].Text = _items[_scroll + row];
         }
 
         ShowDetails();
     }
 
+    // does this save file have a save state?
+    private static string StateText(SaveInfo info)
+    {
+        return info.Level == null ? "No state" : "Level " + info.Level;
+    }
+
     // reads the file only when the selected save changes
     private void ShowDetails()
     {
-        int row = OnSave ? Field - FirstSave : OnDelete ? Field - FirstDelete : -1;
+        int row = OnList ? Row : -1;
         string save = row >= 0 && _scroll + row < _items.Length ? _items[_scroll + row] : null;
         if (save == _detailsOf) return;
 
@@ -195,6 +210,6 @@ public class PickerDialog : Dialog
         SaveInfo info = save != null ? Details?.Invoke(save) : null;
 
         _detailTop.Text = info == null ? "" : info.Difficulty + " - Seed : " + info.Seed;
-        _detailBottom.Text = info == null ? "" : "Saved : " + info.Saved.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture);
+        _detailBottom.Text = info == null ? "" : StateText(info) + " - Saved : " + info.Saved.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture);
     }
 }

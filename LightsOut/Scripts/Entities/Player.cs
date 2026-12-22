@@ -64,7 +64,8 @@ public class Player : Entity
     public Vector2 PlayerVelocity { get => playerPhysicsController.PixelVelocity; }
     public string AnimationState { get => animatedSprite.CurrentAnimation; }
 
-    public Player(World world, List<Entity> entities) {
+    public Player(World world, List<Entity> entities)
+    {
         worldEntities = entities;
 
         RebuildPhysics(world);
@@ -157,6 +158,12 @@ public class Player : Entity
 
         DrawSlash(spriteBatch, animatedSprite.Depth);
     }
+    public override void SetProgress(EntityProgress progress)
+    {
+        base.SetProgress(progress);
+        playerPhysicsController.Teleport(entityPosition / PixelsPerTile);
+    }
+
     public void RebuildPhysics(World newWorld)
     {
         if (playerPhysicsController != null)

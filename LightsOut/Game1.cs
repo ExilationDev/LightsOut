@@ -1,8 +1,3 @@
-using System;
-using Gum;
-using Gum.DataTypes;
-using Gum.Wireframe;
-using LightsOut.MenuSupport;
 using LightsOut.Scripts;
 using LightsOut.Scripts.Entities;
 using LightsOut.Scripts.Screens;
@@ -10,15 +5,16 @@ using LightsOut.Scripts.Screens.Art_menu;
 using LightsOut.Scripts.Screens.File_menu;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
+using Microsoft.Xna.Framework.Input;
 using MonoGame.Extended.Input;
 using MonoGame.Extended.Screens;
 using MonoGameLibrary;
+using Gum;
+using LightsOut.MenuSupport;
 
 namespace LightsOut;
 
 // main game class, switches between the menus, loading and gameplay
-// note to others: stop using MonoGameLibrary it is deprecated
-// but for some reason, their commits keep removing the [Obsolete] tags
 public class Game1 : Core
 {
     public static KeyboardStateExtended KeyboardStateExtended { get; private set; }
@@ -33,13 +29,23 @@ public class Game1 : Core
     private readonly MainMenu_Screen artMenu;
     private readonly LoadingScreen loadingScreen = new LoadingScreen();
     private readonly EntranceScreen entranceScreen = new EntranceScreen();
-    private GumService GumUI => GumService.Default;
+    private GumService GumUI
+    {
+        get { return GumService.Default; }
+    }
 
     private Stage stage = Stage.Entrance;   // Entrance muna, then File Menu, then Main Menu
     private Stage? nextStage;           // menus set this, Update switches to it
     private bool fileMenuHasBack;       // false = first file menu at start, true = opened from New Game
+    private MenuPage fileMenuPage = MenuPage.Saves; // the popup the file menu opens on (the main menu asks for the others)
     private string fileMenuFolder;      // remember the gum folder for the file menu
     private FileMenu_Screen fileMenu;
+
+    // the cave shows behind every file menu page
+    private bool ShowCaveBehindPopup
+    {
+        get { return stage == Stage.FileMenu; }
+    }
 
     public Game1() : base(Config.Window.Title, Config.Window.Width, Config.Window.Height, Config.Window.FullScreen)
     {
@@ -50,17 +56,12 @@ public class Game1 : Core
         windowController = new WindowController(this, Graphics);
         windowController.Start(Config.Window.Width, Config.Window.Height);
 
-        artMenu = new MainMenu_Screen(this, Config,
-            onNewGame: () => { fileMenuHasBack = true; nextStage = Stage.FileMenu; },
-            onLoadGame: LoadGame,
-            onQuit: Exit);
+        artMenu = new MainMenu_Screen(this, Config);
     }
 
     protected override void Initialize()
     {
-        ContentTypeReaderManager.AddTypeCreator(
-            typeof(EntityDataReader).FullName,
-            () => new EntityDataReader());
+        ContentTypeReaderManager.AddTypeCreator(typeof(EntityDataReader).FullName, CreateEntityDataReader);
 
         base.Initialize();
 
@@ -79,7 +80,13 @@ public class Game1 : Core
         KeyboardExtended.Update();
         KeyboardStateExtended = KeyboardExtended.GetState();
         GumUI.Update(gameTime);
-        if (stage == Stage.ArtMenu) artMenu.Update(gameTime);
+        if (stage == Stage.ArtMenu)
+        {
+            artMenu.Update(gameTime);
+            OpenClickedSign();
+            if (KeyboardStateExtended.WasKeyPressed(Keys.Escape)) OpenPopup(MenuPage.Quit); // Esc = the Quit popup
+        }
+        if (ShowCaveBehindPopup) artMenu.UpdateBackdrop(gameTime);
         if (stage == Stage.Loading) loadingScreen.Update(gameTime);
         if (stage == Stage.Entrance) entranceScreen.Update(gameTime);
 
@@ -94,15 +101,15 @@ public class Game1 : Core
     {
         if (stage != Stage.Gameplay) GraphicsDevice.Clear(ClearColor);
 
-        // this shit used to fuck me up
-        // GumUI.Draw();
         base.Draw(gameTime);
-        if (stage == Stage.ArtMenu) artMenu.Draw();
-        else
+        if (stage == Stage.ArtMenu)
         {
-            EnsureGumMatchesViewport();
-            GumUI.Draw();
+            artMenu.Draw();
+            return;
         }
+
+        if (ShowCaveBehindPopup) artMenu.DrawBackdrop();   // cave first
+        GumUI.Draw();                                      // then the popup on top
     }
 
     // switches the stage if a menu asked for one
@@ -131,7 +138,7 @@ public class Game1 : Core
     {
         IsMouseVisible = false;
         ToolsUtilities.FileManager.RelativeDirectory = fileMenuFolder; // art menu changed it
-        entranceScreen.Show(GraphicsDevice, () => nextStage = Stage.FileMenu);
+        entranceScreen.Show(GraphicsDevice, GoToFileMenu);
     }
 
     // builds a fresh file menu screen
@@ -139,13 +146,17 @@ public class Game1 : Core
     {
         IsMouseVisible = true;
         ToolsUtilities.FileManager.RelativeDirectory = fileMenuFolder;
-        bool hasBack = fileMenuHasBack;
+        MenuPage page = fileMenuPage;
+        fileMenuPage = MenuPage.Saves;
+
         fileMenu = new FileMenu_Screen(Instance)
         {
-            ShowBackButton = hasBack,
-            // at start: save picked, go to the main menu. From New Game: start the game
-            OnNewGame = () => nextStage = hasBack ? Stage.Loading : Stage.ArtMenu,
-            OnBackToMainMenu = () => nextStage = Stage.ArtMenu
+            ShowBackButton = fileMenuHasBack,
+            Page = page,
+            // a save was picked or created: back to the main menu (Load Game starts it)
+            OnNewGame = GoToMainMenu,
+            OnBackToMainMenu = GoToMainMenu,
+            OnConfirm = ConfirmPopup
         };
         screenManager.ShowScreen(fileMenu);
     }
@@ -159,36 +170,90 @@ public class Game1 : Core
 
     private void ShowLoadingScreen()
     {
-        loadingScreen.Show(GraphicsDevice, () => nextStage = Stage.Gameplay);
+        IsMouseVisible = false;
+        loadingScreen.Show(GraphicsDevice, GoToGameplay);
     }
 
-    // Load Game button on the main menu
-    //   a save is loaded (made or picked in the file menu) -> go to the game
-    //   none loaded but save files exist (after End Run)    -> pick one in the file menu
-    //   no save files at all                                 -> "No save data found" page
+    private ContentTypeReader CreateEntityDataReader()
+    {
+        return new EntityDataReader();
+    }
+
+    // the screens call these when they are done, Update then switches the stage
+    private void GoToMainMenu()
+    {
+        nextStage = Stage.ArtMenu;
+    }
+
+    private void GoToFileMenu()
+    {
+        nextStage = Stage.FileMenu;
+    }
+
+    private void GoToGameplay()
+    {
+        nextStage = Stage.Gameplay;
+    }
+
+    // the main menu only remembers which sign was clicked, here we decide what it does
+    private void OpenClickedSign()
+    {
+        string sign = artMenu.TakeClickedSign();
+
+        if (sign == SignNames.NewGame) OpenPopup(MenuPage.NewGame);
+        else if (sign == SignNames.LoadGame) LoadGame();
+        else if (sign == SignNames.Settings) OpenPopup(MenuPage.Options);
+        else if (sign == SignNames.Quit) OpenPopup(MenuPage.Quit);
+    }
+
+    // "Yes" on a popup: Quit closes the game, New Game opens the save picker
+    private void ConfirmPopup()
+    {
+        if (fileMenu.Page == MenuPage.Quit) Exit();
+        else OpenNewGameSaves();
+    }
+
+    // the signs of the main menu open popups. They are all made by the file menu screen
+    private void OpenPopup(MenuPage page)
+    {
+        fileMenuPage = page;
+        nextStage = Stage.FileMenu;
+    }
+
+    // the save picker with a Back button (the first one at game start has none)
+    private void OpenSavePicker(MenuPage page)
+    {
+        fileMenuHasBack = true;
+        OpenPopup(page);
+    }
+
+    // "Yes" on New Game: pick or create a save file, its save state is replaced
+    private void OpenNewGameSaves()
+    {
+        OpenSavePicker(MenuPage.NewGameSaves);
+    }
+
+    // Load Game button on the main menu: loads the SAVE STATE of the current save file
+    //   the loaded save file has a state -> go to the game
+    //   no save file is loaded yet       -> pick one in the file menu
+    //   no state / no save files         -> "No save data found" popup
     private void LoadGame()
     {
         bool saveIsLoaded = System.Array.IndexOf(SaveStorage.ListSaves(), GameSession.SaveName) >= 0;
-        System.Console.WriteLine($"[Game1] Load Game: loaded='{GameSession.SaveName}', saves on disk={SaveStorage.ListSaves().Length}");
 
-        if (saveIsLoaded) nextStage = Stage.Loading;
-        else if (SaveStorage.ListSaves().Length > 0)
-        {
-            fileMenuHasBack = true;
-            nextStage = Stage.FileMenu;
-        }
-        else artMenu.GoTo(SignNames.LoadGame);
+        if (saveIsLoaded && GameSession.Progress != null) nextStage = Stage.Loading;
+        else if (!saveIsLoaded && SaveStorage.ListSaves().Length > 0) OpenSavePicker(MenuPage.Saves);
+        else OpenPopup(MenuPage.NoSaves);
     }
 
     // uses the save's seed, or the config one if none
     private void StartGameplay()
     {
-        IsMouseVisible = true;
         int seed = GameSession.Seed != 0 ? GameSession.Seed : Config.Gameplay.WorldSeed;
         screenManager.ShowScreen(new GameplayScreen(Instance)
         {
             worldSeed = seed,
-            OnSaveAndQuit = () => nextStage = Stage.ArtMenu   // pause menu: save is already written, back to the main menu
+            OnSaveAndQuit = GoToMainMenu   // pause menu: save is already written, back to the main menu
         });
     }
 
@@ -196,55 +261,5 @@ public class Game1 : Core
     private void LeaveGameplay(Stage previous)
     {
         if (previous == Stage.Gameplay) screenManager.ClearScreens();
-    }
-
-    // ensures the gum viewport is fixed in 1280x720
-    private void EnsureGumMatchesViewport()
-    {
-        const float ReferenceWidth = 1280f;
-        const float ReferenceHeight = 720f;
-
-        int viewportWidth = GraphicsDevice.Viewport.Width;
-        int viewportHeight = GraphicsDevice.Viewport.Height;
-        if (viewportWidth <= 0 || viewportHeight <= 0)
-            return;
-
-        float zoom = Math.Min(viewportWidth / ReferenceWidth, viewportHeight / ReferenceHeight);
-        float virtualWidth = viewportWidth / zoom;
-        float virtualHeight = viewportHeight / zoom;
-
-        var camera = GumUI.Renderer.Camera;
-
-        bool needsUpdate =
-            MathF.Abs(GraphicalUiElement.CanvasWidth - virtualWidth) > 0.01f ||
-            MathF.Abs(GraphicalUiElement.CanvasHeight - virtualHeight) > 0.01f ||
-            MathF.Abs(GumUI.Root.Width - virtualWidth) > 0.01f ||
-            MathF.Abs(GumUI.Root.Height - virtualHeight) > 0.01f ||
-            camera.ClientWidth != viewportWidth ||
-            camera.ClientHeight != viewportHeight ||
-            MathF.Abs(camera.Zoom - zoom) > 0.001f ||
-            MathF.Abs(camera.X) > 0.01f ||
-            MathF.Abs(camera.Y) > 0.01f;
-
-        if (!needsUpdate)
-            return;
-
-        GraphicalUiElement.CanvasWidth = virtualWidth;
-        GraphicalUiElement.CanvasHeight = virtualHeight;
-
-        camera.ClientWidth = viewportWidth;
-        camera.ClientHeight = viewportHeight;
-        camera.Zoom = zoom;
-        camera.X = 0f;
-        camera.Y = 0f;
-
-        GumUI.Root.WidthUnits = DimensionUnitType.Absolute;
-        GumUI.Root.HeightUnits = DimensionUnitType.Absolute;
-        GumUI.Root.Width = virtualWidth;
-        GumUI.Root.Height = virtualHeight;
-        GumUI.Root.X = 0f;
-        GumUI.Root.Y = 0f;
-
-        GumUI.Root.UpdateLayout();
     }
 }

@@ -1,10 +1,12 @@
-﻿using System;
+using System;
+using System.Collections.Generic;
 using Gum.Forms.Controls;
 using Gum.GueDeriving;
 using LightsOut.Scripts.DebugCode;
 using LightsOut.Scripts.Entities;
 using LightsOut.Scripts.Physics;
 using LightsOut.Scripts.Screens;
+using LightsOut.Scripts.Screens.File_menu;
 using LightsOut.Scripts.WorldGen;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -13,11 +15,17 @@ using MonoGame.Extended;
 using MonoGame.Extended.Input;
 using MonoGameLibrary;
 using nkast.Aether.Physics2D.Dynamics;
+using RenderingLibrary;
 
 namespace LightsOut.Scripts.Debug;
 
 public class GameplayDebugUI : Panel
 {
+    // sizes are in game pixels (the game view is 480x270). The window scale is applied on top,
+    // so the debug text shrinks and grows together with the game and the pause menu
+    private const float TextSize = 0.5f;
+    private const int Margin = 8;
+
     public enum DebugNavigatorState
     {
         Player,
@@ -32,10 +40,9 @@ public class GameplayDebugUI : Panel
     KeyboardStateExtended keyboardState;
 
     StackPanel panel;
-    Label title;
+    private readonly List<Label> labels = new List<Label>();
     Label navigator;
     Label info;
-    TextRuntime textRuntime;
 
     string navigatorString;
 
@@ -44,42 +51,51 @@ public class GameplayDebugUI : Panel
         Dock(Gum.Wireframe.Dock.Fill);
 
         panel = new StackPanel();
-        panel.X = 32;
-        panel.Y = 32;
-        panel.Width = -48;
-        panel.Height = -48;
 
-        title = new Label
-        {
-            Text = "========== DEBUG MODE (press F5 to disable) ==========\n",
-        };
-        textRuntime = (TextRuntime)title.TextComponent;
-        textRuntime.UseCustomFont = true;
-        textRuntime.CustomFontFile = "fonts/jersey_10.fnt";
-        textRuntime.FontScale = 2f;
-        panel.AddChild(title);
-
-        navigator = new Label();
-        textRuntime = (TextRuntime)navigator.TextComponent;
-        textRuntime.UseCustomFont = true;
-        textRuntime.CustomFontFile = "fonts/jersey_10.fnt";
-        textRuntime.FontScale = 2f;
-        panel.AddChild(navigator);
+        AddLabel("========== DEBUG MODE (press F5 to disable) ==========\n");
+        navigator = AddLabel();
+        info = AddLabel();
         UpdateNavigator();
-
-        info = new Label();
-        textRuntime = (TextRuntime)info.TextComponent;
-        textRuntime.UseCustomFont = true;
-        textRuntime.CustomFontFile = "fonts/jersey_10.fnt";
-        textRuntime.FontScale = 2f;
-        panel.AddChild(info);
 
         AddChild(panel);
         IsVisible = false;
     }
 
-    public void Update()
+    // a label in the Jersey font, same as the menus
+    private Label AddLabel(string text = "")
     {
+        Label label = new Label { Text = text };
+        TextRuntime font = (TextRuntime)label.TextComponent;
+        font.UseCustomFont = true;
+        font.CustomFontFile = MenuUI.FontPath;
+        font.FontScale = TextSize;
+        labels.Add(label);
+        panel.AddChild(label);
+        return label;
+    }
+
+    // viewScale = how much the game view is scaled to fit the window
+    // Gum's zoom (set by the menus) is divided out, so the debug text only follows the window scale
+    private void FitToWindow(float viewScale)
+    {
+        float zoom = SystemManagers.Default.Renderer.Camera.Zoom;
+        float margin = Margin * viewScale / zoom;
+
+        panel.X = margin;
+        panel.Y = margin;
+        panel.Width = -margin * 2;
+        panel.Height = -margin * 2;
+
+        foreach (Label label in labels)
+        {
+            TextRuntime font = (TextRuntime)label.TextComponent;
+            font.FontScale = TextSize * viewScale / zoom;
+        }
+    }
+
+    public void Update(float viewScale)
+    {
+        FitToWindow(viewScale);
         keyboardState = Game1.KeyboardStateExtended;
 
         if (keyboardState.WasKeyPressed(Keys.F1))
@@ -118,17 +134,20 @@ public class GameplayDebugUI : Panel
 
         if (keyboardState.WasKeyPressed(Keys.F6)) physicsDebugRenderer.Enabled = !physicsDebugRenderer.Enabled;
 
-        info.Text = debugNavigatorState switch
+        switch (debugNavigatorState)
         {
-            DebugNavigatorState.Player => $"""
+            case DebugNavigatorState.Player:
+                info.Text = $"""
             PlayerSpeed: {player.PlayerSpeed}
             PlayerPosition: {player.PlayerPosition}
             PlayerVelocity: {player.PlayerVelocity}
             InputMovement: {player.InputMovement}
             PreviousMovement: {player.PreviousMovement}
             AnimationState: {player.AnimationState}
-            """,
-            DebugNavigatorState.Camera => $"""
+            """;
+                break;
+            case DebugNavigatorState.Camera:
+                info.Text = $"""
             CameraPosition: {camera.Position}
             CameraZoom: {camera.Zoom}
             CameraBoundView: {camera.BoundingRectangle}
@@ -136,8 +155,10 @@ public class GameplayDebugUI : Panel
                 -(1f + subpixelOffset.X * camera.Zoom) * Core.GraphicsDevice.Viewport.Width / camera.BoundingRectangle.Width - 2,
                 -(1f + subpixelOffset.Y * camera.Zoom) * Core.GraphicsDevice.Viewport.Width / camera.BoundingRectangle.Width - 2
             )}
-            """,
-            DebugNavigatorState.World => $"""
+            """;
+                break;
+            case DebugNavigatorState.World:
+                info.Text = $"""
             TileSize: {worldGeneration.TileSize}
             CurrentLevel: {gameplayScreen.currentLevel}
             WorldSeed: {gameplayScreen.worldSeed}
@@ -145,30 +166,39 @@ public class GameplayDebugUI : Panel
             RoomCount: {worldGeneration.RoomCount}
             CandidateRoomCount: {worldGeneration.CandidateRoomCount}
             MainRoom: {new Vector2(worldGeneration.GetMainRoom().CenterX * worldGeneration.TileSize, worldGeneration.GetMainRoom().CenterY * worldGeneration.TileSize)}
-            """,
-            DebugNavigatorState.Colliders => $"""
+            """;
+                break;
+            case DebugNavigatorState.Colliders:
+                info.Text = $"""
             DrawColliderGizmos: {physicsDebugRenderer.Enabled} (press F6 to enable/disable)
             ContactCount: {world.ContactCount}
             ProxyCount: {world.ProxyCount}
-            """,
-            DebugNavigatorState.Entities => $"""
+            """;
+                break;
+            case DebugNavigatorState.Entities:
+                info.Text = $"""
             Performance FPS: {PerfStats.Fps}
             Total Average MS: {PerfStats.TotalAvgMs}ms
-            AI (all): {string.Format("{0:0.00}", PerfStats.Ai.AvgMs)}ms (peak {string.Format("{0:0.00}", PerfStats.Ai.PeakMs)}ms)
-            A* AI: {string.Format("{0:0.00}", PerfStats.Pathfind.AvgMs)}ms (peak {string.Format("{0:0.00}", PerfStats.Pathfind.PeakMs)}ms)
-            Physics: {string.Format("{0:0.00}", PerfStats.Physics.AvgMs)}ms (peak {string.Format("{0:0.00}", PerfStats.Physics.PeakMs)}ms)
-            Draw: {string.Format("{0:0.00}", PerfStats.Draw.AvgMs)}ms (peak {string.Format("{0:0.00}", PerfStats.Draw.PeakMs)}ms)
-            Repath Updates: {string.Format("{0:0.0}", PerfStats.AvgRepathsPerUpdate)}ms (peak {PerfStats.PeakRepathsPerUpdate}ms)
+            AI (all): {PerfStats.Ai.AvgMs:0.00}ms (peak {PerfStats.Ai.PeakMs:0.00}ms)
+            A* AI: {PerfStats.Pathfind.AvgMs:0.00}ms (peak {PerfStats.Pathfind.PeakMs:0.00}ms)
+            Physics: {PerfStats.Physics.AvgMs:0.00}ms (peak {PerfStats.Physics.PeakMs:0.00}ms)
+            Draw: {PerfStats.Draw.AvgMs:0.00}ms (peak {PerfStats.Draw.PeakMs:0.00}ms)
+            Repath Updates: {PerfStats.AvgRepathsPerUpdate:0.0} (peak {PerfStats.PeakRepathsPerUpdate})
             GC: {PerfStats.GcGen0}/{PerfStats.GcGen1}/{PerfStats.GcGen2} | Alloc: {PerfStats.AllocatedMbPerSec:0.0} MB/s
             Bodies: {PerfStats.Bodies} | Contacts: {PerfStats.Contacts}
-            """,
-            DebugNavigatorState.Game => $"""
-            Game FPS: {FpsCounter.CurrentFps}
+            """;
+                break;
+            case DebugNavigatorState.Game:
+                info.Text = $"""
+            FPS: {FpsCounter.CurrentFps}
             GameResolution: {Core.GraphicsDevice.Viewport.Width} X {Core.GraphicsDevice.Viewport.Height}
             DisplayResolution: {GraphicsAdapter.DefaultAdapter.CurrentDisplayMode.Width} X {GraphicsAdapter.DefaultAdapter.CurrentDisplayMode.Height}
             ActiveGPU: {Core.GraphicsDevice.Adapter.Description}
-            """,
-            _ => "Nothing to see here, unfortunately"
-        };
+            """;
+                break;
+            default:
+                info.Text = "Nothing to see here, unfortunately";
+                break;
+        }
     }
 }

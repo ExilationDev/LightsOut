@@ -45,12 +45,22 @@ public class BackgroundAnimation
     // call before drawing Gum so the signs and buttons are on top
     public void Draw(SpriteBatch batch, int scale, Rectangle wholePicture)
     {
+        DrawFrame(batch, GetTargetArea(scale, wholePicture));
+    }
+
+    // for the popups: always fills the whole picture, no need for the gum layout
+    public void DrawFull(SpriteBatch batch, Rectangle wholePicture)
+    {
+        DrawFrame(batch, wholePicture);
+    }
+
+    private void DrawFrame(SpriteBatch batch, Rectangle target)
+    {
         if (_sheet == null)
         {
             return;
         }
 
-        Rectangle target = GetTargetArea(scale, wholePicture);
         Rectangle source = new Rectangle(_frame * _frameWidth, 0, _frameWidth, _sheet.Height);
 
         batch.Begin(blendState: BlendState.NonPremultiplied, samplerState: SamplerState.PointClamp);

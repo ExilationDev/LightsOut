@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Gum.Converters;
 using Gum.DataTypes;
 using Gum.Forms.Controls;
@@ -109,16 +110,19 @@ public sealed class GameplayScreen : GameScreen
         LoadWorldLevel(currentLevel);
 
         // TODO: work pls
-        // yay it works
-        gameplayUI = new GameplayUI(150, 150, 100 + 50 * player.PlayerLevel, 0);
+        gameplayUI = new GameplayUI();
         gameplayUI.AddToRoot();
 
         gameplayDebugUI = new GameplayDebugUI();
         gameplayDebugUI.AddToRoot();
 
-        pauseMenu = new PauseMenu(Game, () => OnSaveAndQuit?.Invoke());
+        pauseMenu = new PauseMenu(Game, SaveAndQuit);
         previousKeys = Keyboard.GetState();
 
+        GameProgress saved = GameSession.Progress;
+        LoadWorldLevel(saved?.Level ?? currentLevel);
+        if (saved != null) RestoreProgress(saved);
+        GameSession.Capture = TakeProgress;
         soundManager = new SoundManager();
         soundManager.Load(Content, SfxId.PlayerSwing, "sfx/SwordSwing");
         soundManager.Load(Content, SfxId.PlayerHurt, "sfx/PlayerHurt");
@@ -130,6 +134,7 @@ public sealed class GameplayScreen : GameScreen
     // what the heck does this even do
     public override void UnloadContent()
     {
+        GameSession.Capture = null;
         pauseMenu?.Close();
         gameplayUI?.RemoveFromRoot();
         gameplayDebugUI?.RemoveFromRoot();
@@ -138,6 +143,7 @@ public sealed class GameplayScreen : GameScreen
     // don't mind the PerfStats, they are just there to display in the debug ui of the gameplay screen
     public override void Update(GameTime gameTime)
     {
+        Game.IsMouseVisible = true;
         soundManager.MasterVolume = GameSession.SfxVolume;
         float dt = (float)gameTime.ElapsedGameTime.TotalSeconds; // delta time
 
@@ -151,6 +157,8 @@ public sealed class GameplayScreen : GameScreen
             else pauseMenu.Open();
         }
 
+        gameplayUI.IsVisible = !pauseMenu.IsOpen;
+
         MouseState mouse = Mouse.GetState();
         bool attackPressed = mouse.LeftButton == ButtonState.Pressed
                              && previousMouse.LeftButton == ButtonState.Released;
@@ -159,6 +167,7 @@ public sealed class GameplayScreen : GameScreen
         if (pauseMenu.IsOpen)
         {
             pauseMenu.Update(dt);
+            UpdateDebugUI(gameTime);
             return;
         }
 
@@ -232,14 +241,20 @@ public sealed class GameplayScreen : GameScreen
         gameplayUI.SetHealth(player.PlayerHealth, player.MaxHealth);
         gameplayUI.SetXp(player.PlayerXP, xpGoal);
 
-        gameplayDebugUI.Update();
-        gameplayDebugUI.UpdateInfo(this, player, camera, world, worldGeneration, physicsDebugRenderer, gameTime);
+        UpdateDebugUI(gameTime);
 
         if (pendingNextLevel)
         {
             pendingNextLevel = false;
             LoadWorldLevel(currentLevel + 1);
         }
+    }
+
+    // Keep the debug HUD scaled to the game view while paused or running.
+    private void UpdateDebugUI(GameTime gameTime)
+    {
+        gameplayDebugUI.Update(GetViewScale());
+        gameplayDebugUI.UpdateInfo(this, player, camera, world, worldGeneration, physicsDebugRenderer, gameTime);
     }
 
     public override void Draw(GameTime gameTime)
@@ -417,6 +432,64 @@ public sealed class GameplayScreen : GameScreen
                 chest.LoadContent(Content, entityDataManager.CreateEntityVisuals("sprites/data/entities/chest", "chest_close"));
             else if (entity is Portal portal)
                 portal.LoadContent(Content, entityDataManager.CreateEntityVisuals("sprites/data/entities/portal", "door_idle"));
+        }
+    }
+
+    private void SaveAndQuit()
+    {
+        OnSaveAndQuit?.Invoke();
+    }
+
+    private float GetViewScale()
+    {
+        float scaleByWidth = GraphicsDevice.PresentationParameters.BackBufferWidth / (float)fixedWidth;
+        float scaleByHeight = GraphicsDevice.PresentationParameters.BackBufferHeight / (float)fixedHeight;
+        return Math.Min(scaleByWidth, scaleByHeight);
+    }
+
+    private GameProgress TakeProgress()
+    {
+        List<EntityProgress> enemies = new List<EntityProgress>();
+        foreach (Enemy enemy in entities.OfType<Enemy>())
+        {
+            enemies.Add(enemy.GetProgress());
+        }
+
+        List<EntityProgress> chests = new List<EntityProgress>();
+        foreach (Chest chest in entities.OfType<Chest>())
+        {
+            chests.Add(chest.GetProgress());
+        }
+
+        return new GameProgress
+        {
+            Level = currentLevel,
+            Player = player.GetProgress(),
+            Enemies = enemies,
+            Chests = chests
+        };
+    }
+
+    private void RestoreProgress(GameProgress saved)
+    {
+        if (saved.Player != null)
+        {
+            player.SetProgress(saved.Player);
+            cameraPos = player.PlayerPosition;
+        }
+
+        RestoreAll(entities.OfType<Enemy>(), saved.Enemies);
+        RestoreAll(entities.OfType<Chest>(), saved.Chests);
+    }
+
+    private static void RestoreAll(IEnumerable<Entity> spawned, List<EntityProgress> saved)
+    {
+        int index = 0;
+        foreach (Entity entity in spawned)
+        {
+            if (index >= saved.Count) break;
+            entity.SetProgress(saved[index]);
+            index++;
         }
     }
 

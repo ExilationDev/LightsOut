@@ -20,6 +20,30 @@ public sealed partial class FileMenu_Screen
         dialog.Open();
     }
 
+    // the main menu opens one of these popups, the start of the game opens the save picker
+    private void ShowFirstDialog()
+    {
+        switch (Page)
+        {
+            case MenuPage.Options:
+                ShowOptions();
+                break;
+            case MenuPage.NewGame:
+                AskPopup("Start a new game?", "Begin a new run");
+                break;
+            case MenuPage.Quit:
+                AskPopup("Are you sure you want to quit?", "");
+                break;
+            case MenuPage.NoSaves:
+                _message.Set("Load Game", "No save data found");
+                ShowDialog(_message);
+                break;
+            default:
+                ShowSavePicker();
+                break;
+        }
+    }
+
     private void ShowSavePicker()
     {
         ShowDialog(_saves);
@@ -30,23 +54,47 @@ public sealed partial class FileMenu_Screen
         ShowDialog(_options);
     }
 
-    private void ReturnToNewSave()
-    {
-        _newSave.Keep = true; // keep what was typed
-        ShowDialog(_newSave);
-    }
-
     private void AskNewSaveSettings(string name)
     {
         _newName = name;
         ShowDialog(_newSave);
     }
 
+    // ---------------- main menu popups (New Game / Quit): No = back to the main menu, Yes = Game1 decides
+    private void AskPopup(string message, string detail)
+    {
+        _confirm.Set(message, detail, "Yes", ConfirmPopup, LeaveToMainMenu);
+        ShowDialog(_confirm);
+    }
+
+    private void ConfirmPopup()
+    {
+        CloseMenu();
+        OnConfirm?.Invoke();
+    }
+
     // ---------------- load / create
+    // Load: the save file and its save state are read.
+    // New Game: the file is kept but its save state is replaced (asks first if there is progress to lose)
     private void LoadSave(string name)
     {
         _chosenSave = SaveStorage.Load(name);
-        ShowLoading("Loading save file");
+
+        if (Page != MenuPage.NewGameSaves) ShowLoading("Loading save file");
+        else if (_chosenSave.Progress == null) StartOver();
+        else AskStartOver();
+    }
+
+    private void AskStartOver()
+    {
+        _confirm.Set("Start over on " + _chosenSave.Name + "?", "Its saved progress is replaced.", "Yes, start over", StartOver, ShowSavePicker);
+        ShowDialog(_confirm);
+    }
+
+    private void StartOver()
+    {
+        _chosenSave = SaveStorage.StartOver(_chosenSave.Name);
+        ShowLoading("Creating save state");
     }
 
     private void CreateSave(int seed, Difficulty difficulty)
@@ -66,11 +114,39 @@ public sealed partial class FileMenu_Screen
         Start(_chosenSave);
     }
 
+    // ---------------- rename: type the new name -> "are you sure?" -> rename
+    private void AskRename(string name)
+    {
+        _nameToEdit = name;
+        _rename.Set(name);
+        ShowDialog(_rename);
+    }
+
+    private void AskRenameConfirm(string newName)
+    {
+        _renameTo = newName;
+        string finalName = SaveStorage.FreeName(newName); // a taken name becomes Name(2)
+        _confirm.Set("Rename " + _nameToEdit + "?", "New name : " + finalName, "Yes, rename", RenameSave, ShowRename);
+        ShowDialog(_confirm);
+    }
+
+    private void ShowRename()
+    {
+        ShowDialog(_rename); // what was typed stays
+    }
+
+    private void RenameSave()
+    {
+        string finalName = SaveStorage.Rename(_nameToEdit, _renameTo);
+        if (GameSession.SaveName == _nameToEdit) GameSession.SaveName = finalName; // the loaded save keeps working
+        ShowSavePicker();
+    }
+
     // ---------------- delete
     private void AskDelete(string name)
     {
         _nameToDelete = name;
-        _confirm.Set("Delete " + name + "?", DeleteSave, ShowSavePicker);
+        _confirm.Set("Delete " + name + "?", "This cannot be undone.", "Yes, delete", DeleteSave, ShowSavePicker);
         ShowDialog(_confirm);
     }
 
@@ -86,6 +162,7 @@ public sealed partial class FileMenu_Screen
         GameSession.SaveName = save.Name;
         GameSession.Seed = save.Seed;
         GameSession.Difficulty = save.Difficulty;
+        GameSession.Progress = save.Progress;
         CloseMenu();
         OnNewGame?.Invoke();
     }

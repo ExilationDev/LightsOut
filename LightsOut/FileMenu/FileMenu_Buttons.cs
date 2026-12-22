@@ -1,4 +1,5 @@
 ﻿using System;
+using Gum.Forms.Controls;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Audio;
 using MonoGameGum.GueDeriving;
@@ -9,6 +10,9 @@ namespace LightsOut.Scripts.Screens.File_menu;
 // a button in the file menu
 //   bar = flat button, centered text, white when selected
 //   row = line of text, shows ">" when selected
+// A custom-styled button built from Gum runtimes (the "customizing Gum UI" idea of the MonoGame tutorial):
+// _root (ContainerRuntime) holds a ColoredRectangleRuntime for the background and a TextRuntime for the label.
+// Gum sends the mouse click (_root.Click), the hover is checked with the mouse point so keyboard and mouse look the same.
 public class MenuButton
 {
     private const float HoverSpeed = 10;   // how fast the hover effect fades in and out
