@@ -12,9 +12,9 @@ public class HealthComponent
 
     private float invulnerabilityTimer;
 
-    public bool IsInvulnerable { get { return invulnerabilityTimer > 0; } }
-    public bool IsDead { get { return CurrentHealth <= 0; } }
-    public float InvulnerabilityRemaining { get { return invulnerabilityTimer; } }
+    public bool IsInvulnerable => invulnerabilityTimer > 0;
+    public bool IsDead => CurrentHealth <= 0;
+    public float InvulnerabilityRemaining => invulnerabilityTimer;
 
     public event Action<int, int>? HealthChanged;
     public event Action<DamageInfo>? IsDamaged;
@@ -45,23 +45,23 @@ public class HealthComponent
             : DefaultInvulnerabilityDuration;
         invulnerabilityTimer = iFrameDuration;
 
-        if (HealthChanged != null) HealthChanged(CurrentHealth, MaxHealth);
-        if (IsDamaged != null) IsDamaged(info);
+        HealthChanged?.Invoke(CurrentHealth, MaxHealth);
+        IsDamaged?.Invoke(info);
 
         if (IsDead)
-            if (Died != null) Died();
+            Died?.Invoke();
 
         return true;
     }
 
     public void Heal(int amount)
     {
-        if (IsDead || amount <= 0) return;
+        if (IsDead || amount > 0) return;
 
         int next = Math.Min(MaxHealth, CurrentHealth + amount);
         if (next == CurrentHealth) return;
 
         CurrentHealth = next;
-        if (HealthChanged != null) HealthChanged(CurrentHealth, MaxHealth);
+        HealthChanged?.Invoke(CurrentHealth, MaxHealth);
     }
 }

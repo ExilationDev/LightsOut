@@ -158,7 +158,7 @@ public sealed class GameplayScreen : GameScreen
 
         UpdateCamera(dt);
         SetUIZoom(GetViewScale());
-        UpdateHud();
+        UpdateHud(gameTime);
 
         UpdateDebugUI(gameTime);
 
@@ -193,7 +193,7 @@ public sealed class GameplayScreen : GameScreen
         gameplayDebugUI.UpdateInfo(this, player, camera, world, worldGeneration, physicsDebugRenderer, gameTime);
     }
 
-    private void UpdateHud()
+    private void UpdateHud(GameTime gameTime)
     {
         float xpGoal = 100 + 50 * player.PlayerLevel;
         if (player.PlayerXP >= xpGoal)
@@ -207,7 +207,7 @@ public sealed class GameplayScreen : GameScreen
 
         gameplayUI.SetHealth(player.PlayerHealth, player.MaxHealth);
         gameplayUI.SetXp(player.PlayerXP, xpGoal);
-        gameplayUI.Update();
+        gameplayUI.Update(gameTime);
     }
 
     public override void Initialize()
@@ -702,8 +702,14 @@ public class GameplayUI : Panel
         row.Y = -8f;
         AddChild(row);
 
-        _hpBar = new StatBar("HP", Color.Red);
-        _xpBar = new StatBar("XP", new Color(0, 150, 255));
+        _hpBar = new StatBar(
+            prefix: "HP",
+            fillColor: Color.Red,
+            labelAlignment: HorizontalAlignment.Right);
+        _xpBar = new StatBar(
+            prefix: "XP",
+            fillColor: new Color(0, 150, 255),
+            labelAlignment: HorizontalAlignment.Left);
         row.AddChild(_hpBar);
         row.AddChild(_xpBar);
     }
@@ -718,10 +724,11 @@ public class GameplayUI : Panel
         _xpBar.SetValue(current, max);
     }
 
-    public void Update()
+    public void Update(GameTime gameTime)
     {
-        _hpBar.Update();
-        _xpBar.Update();
+        float deltaSeconds = (float)gameTime.ElapsedGameTime.TotalSeconds;
+        _hpBar.Update(deltaSeconds);
+        _xpBar.Update(deltaSeconds);
     }
 }
 
