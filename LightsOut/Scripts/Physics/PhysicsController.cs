@@ -1,7 +1,6 @@
 ﻿using System;
 using Microsoft.Xna.Framework;
 using nkast.Aether.Physics2D.Dynamics;
-using static Mysqlx.Crud.Order.Types;
 
 namespace LightsOut.Scripts.Physics;
 
