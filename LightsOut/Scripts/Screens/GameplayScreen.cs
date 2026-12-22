@@ -135,6 +135,7 @@ public sealed class GameplayScreen : GameScreen
     // don't mind the PerfStats, they are just there to display in the debug ui of the gameplay screen
     public override void Update(GameTime gameTime)
     {
+        Game.IsMouseVisible = true;
         float dt = (float)gameTime.ElapsedGameTime.TotalSeconds; // delta time
 
         KeyboardState keys = Keyboard.GetState();
