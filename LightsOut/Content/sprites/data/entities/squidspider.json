@@ -1,7 +1,7 @@
 {
     "name": "squidspider",
     "spriteAtlas": "sprites/data/entities/squidspider_atlas",
-    "health": 250,
+    "health": 5,
     "speed": 4,
     "attackType": 1,
     "telegraphDuration": 0.3,

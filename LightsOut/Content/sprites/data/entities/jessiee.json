@@ -3,6 +3,7 @@
     "spriteAtlas": "sprites/data/entities/jessiee_atlas",
     "health": 150,
     "speed": 5,
+    "attackDamage": 1,
     "animations": {
         "idle_back": {
             "isLooping": true,
