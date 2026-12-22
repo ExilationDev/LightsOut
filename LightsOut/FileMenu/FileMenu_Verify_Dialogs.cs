@@ -42,7 +42,7 @@ public class NewSaveDialog : Dialog
 
     private void GoBack()
     {
-        Back?.Invoke();
+        if (Back != null) Back();
     }
 
     private void NextDifficulty()
@@ -53,16 +53,17 @@ public class NewSaveDialog : Dialog
 
     public override void Open()
     {
-        (_seed, _difficulty) = ("", Difficulty.Normal);
+        _seed = "";
+        _difficulty = Difficulty.Normal;
         base.Open();
     }
 
     // digits only; backspace on an empty seed goes back
     public override void Typed(char letter)
     {
-        if (letter == '\b' && _seed == "") Back?.Invoke();
+        if (letter == '\b' && _seed == "") if (Back != null) Back();
         else if (Field != 0) return;
-        else if (letter == '\b') _seed = _seed[..^1];
+        else if (letter == '\b') _seed = _seed.Substring(0, _seed.Length - 1);
         else if (char.IsAsciiDigit(letter) && _seed.Length < MaxSeedLength) _seed += letter;
     }
 
@@ -165,12 +166,12 @@ public class ConfirmDialog : Dialog
 
     private void SayYes()
     {
-        _yes?.Invoke();
+        if (_yes != null) _yes();
     }
 
     private void SayNo()
     {
-        _no?.Invoke();
+        if (_no != null) _no();
     }
 
     public override void Typed(char letter)
@@ -206,7 +207,7 @@ public class MessageDialog : Dialog
 
     private void GoBack()
     {
-        Back?.Invoke();
+        if (Back != null) Back();
     }
 
     public override void Typed(char letter)
@@ -260,7 +261,7 @@ public class RenameDialog : Dialog
 
     private void GoBack()
     {
-        Back?.Invoke();
+        if (Back != null) Back();
     }
 
     public override void Typed(char letter)
@@ -289,6 +290,6 @@ public class RenameDialog : Dialog
 
         if (name == "") _invalid.Text = "Invalid : type a name";
         else if (string.Equals(name, _oldName, StringComparison.OrdinalIgnoreCase)) _invalid.Text = "Invalid : the name is the same";
-        else Rename?.Invoke(name);
+        else if (Rename != null) Rename(name);
     }
 }

@@ -34,7 +34,7 @@ public static class GameSession
     {
         if (SaveName == "") return;
 
-        Progress = Capture?.Invoke() ?? Progress;
+        if (Capture != null) Progress = Capture();
         SaveStorage.Save(SaveName, Seed, Difficulty, Progress);
     }
 }
@@ -48,6 +48,9 @@ public class GameProgress
 {
     public int Level { get; set; } = 1;   // the portal moves you up a level, so this is the portal progress
     public EntityProgress Player { get; set; }
+    public int PlayerLevel { get; set; }          // player's level, XP and max HP
+    public float PlayerXP { get; set; }
+    public float PlayerMaxHealth { get; set; }    // 0 = old save without it
     public List<EntityProgress> Enemies { get; set; } = new();
     public List<EntityProgress> Chests { get; set; } = new();
 }
@@ -138,14 +141,17 @@ public static class SaveStorage
     public static string Rename(string oldName, string newName)
     {
         string finalName = FreeName(newName);
-        Quietly(() => File.Move(FilePath(oldName), FilePath(finalName)));
+        // file errors are ignored, no crash
+        try { File.Move(FilePath(oldName), FilePath(finalName)); }
+        catch (Exception) { }
+
         return finalName;
     }
 
     // the name box rule: letters and numbers only, space becomes _, backspace erases
     public static string TypeInto(string name, char letter)
     {
-        if (letter == '\b') return name[..Math.Max(0, name.Length - 1)];
+        if (letter == '\b') return name.Substring(0, Math.Max(0, name.Length - 1));
         if (name.Length >= MaxNameLength || letter >= 128) return name;
 
         if (char.IsLetterOrDigit(letter)) return name + letter;
@@ -161,17 +167,11 @@ public static class SaveStorage
 
     public static void Delete(string name)
     {
-        Quietly(() => File.Delete(FilePath(name)));
-    }
-
-    // ------------------------------------------------------------ private
-    // file errors are ignored, no crash
-    private static void Quietly(Action action)
-    {
-        try { action(); }
+        try { File.Delete(FilePath(name)); }
         catch (Exception) { }
     }
 
+    // ------------------------------------------------------------ private
     private static string FilePath(string name)
     {
         return Path.Combine(Root, name + FileExtension);
@@ -179,7 +179,8 @@ public static class SaveStorage
 
     private static void CreateFolder()
     {
-        Quietly(() => Directory.CreateDirectory(Root));
+        try { Directory.CreateDirectory(Root); }
+        catch (Exception) { }
     }
 
     private static void WriteFile(string name, int seed, Difficulty difficulty, GameProgress progress)
@@ -187,7 +188,8 @@ public static class SaveStorage
         CreateFolder();
         SaveFile file = new SaveFile { Seed = seed, Difficulty = difficulty, Progress = progress };
 
-        Quietly(() => File.WriteAllText(FilePath(name), JsonSerializer.Serialize(file, Json)));
+        try { File.WriteAllText(FilePath(name), JsonSerializer.Serialize(file, Json)); }
+        catch (Exception) { }
     }
 
     private static SaveFile ReadFile(string name)

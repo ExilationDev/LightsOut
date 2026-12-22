@@ -70,7 +70,7 @@ public sealed partial class FileMenu_Screen
     private void ConfirmPopup()
     {
         CloseMenu();
-        OnConfirm?.Invoke();
+        if (OnConfirm != null) OnConfirm();
     }
 
     // ---------------- load / create
@@ -164,13 +164,13 @@ public sealed partial class FileMenu_Screen
         GameSession.Difficulty = save.Difficulty;
         GameSession.Progress = save.Progress;
         CloseMenu();
-        OnNewGame?.Invoke();
+        if (OnNewGame != null) OnNewGame();
     }
 
     private void LeaveToMainMenu()
     {
         CloseMenu();
-        OnBackToMainMenu?.Invoke();
+        if (OnBackToMainMenu != null) OnBackToMainMenu();
     }
 
     private void CloseMenu()

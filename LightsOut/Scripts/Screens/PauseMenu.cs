@@ -8,7 +8,7 @@ namespace LightsOut.Scripts.Screens.File_menu;
 // GameplayScreen opens it with Esc and stops the game while IsOpen.
 public class PauseMenu
 {
-    public bool IsOpen => _current != null;
+    public bool IsOpen { get { return _current != null; } }
 
     private readonly Game _game;
     private readonly Action _quit;
@@ -125,7 +125,7 @@ public class PauseDialog : Dialog
     public Action Options;
     public Action SaveAndQuit;
 
-    public override Point PanelSize => new Point(200, 104);
+    public override Point PanelSize { get { return new Point(200, 104); } }
 
     public PauseDialog(MenuUI ui) : base(ui)
     {

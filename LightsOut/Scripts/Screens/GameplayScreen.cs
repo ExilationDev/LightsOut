@@ -1,15 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Gum.Converters;
-using Gum.DataTypes;
-using Gum.Forms.Controls;
 using LightsOut.Scripts.Debug;
 using LightsOut.Scripts.DebugCode;
 using LightsOut.Scripts.DualGridSystem;
 using LightsOut.Scripts.Effects;
 using LightsOut.Scripts.Entities;
-using LightsOut.Scripts.Gameplay.UI;
 using LightsOut.Scripts.Pathfinding;
 using LightsOut.Scripts.Physics;
 using LightsOut.Scripts.Renderers;
@@ -24,7 +20,10 @@ using MonoGame.Extended.Screens;
 using MonoGame.Extended.ViewportAdapters;
 using MonoGameLibrary;
 using nkast.Aether.Physics2D.Dynamics;
-using RenderingLibrary.Graphics;
+using RenderingLibrary;
+using Gum;
+using Gum.Forms.Controls;
+using LightsOut.Scripts.Gameplay.UI;
 
 namespace LightsOut.Scripts.Screens;
 
@@ -58,6 +57,7 @@ public sealed class GameplayScreen : GameScreen
     bool pendingNextLevel = false;
 
     private PauseMenu pauseMenu;
+    private float oldZoom;
     public Action OnSaveAndQuit;
     private KeyboardState previousKeys;
 
@@ -78,67 +78,7 @@ public sealed class GameplayScreen : GameScreen
     PhysicsDebugRenderer physicsDebugRenderer;
     GameplayDebugUI gameplayDebugUI;
 
-    public GameplayScreen(Game game) : base(game) {}
-
-    public override void Initialize()
-    {
-        worldGeneration = new WorldGeneration(worldSeed);
-        dualGridTilemapRenderer = new GridRenderer(tileSize, new Vector2(-tileSize * 0.5f, -tileSize * 0.5f));
-
-        world = new World();
-
-        pathfindingGrid = new PathfindingGrid(worldGeneration.grid, tileSize);
-
-        entities = new List<Entity>();
-
-        physicsDebugRenderer = new PhysicsDebugRenderer(Core.GraphicsDevice);
-        physicsDebugRenderer.Enabled = false;
-
-        viewportAdapter = new BoxingViewportAdapter(Game.Window, GraphicsDevice, fixedWidth, fixedHeight);
-        camera = new OrthographicCamera(new FixedViewportAdapter(GraphicsDevice, fixedWidth + 2, fixedHeight + 2));
-        cameraShake = new CameraShake();
-    }
-
-    public override void LoadContent()
-    {
-        previousMouse = Mouse.GetState();
-        viewportAdapter.Reset();
-
-        entityDataManager = new EntityDataManager(Content);
-        renderTarget = new RenderTarget2D(GraphicsDevice, fixedWidth + 2, fixedHeight + 2);
-
-        LoadWorldLevel(currentLevel);
-
-        // TODO: work pls
-        gameplayUI = new GameplayUI();
-        gameplayUI.AddToRoot();
-
-        gameplayDebugUI = new GameplayDebugUI();
-        gameplayDebugUI.AddToRoot();
-
-        pauseMenu = new PauseMenu(Game, SaveAndQuit);
-        previousKeys = Keyboard.GetState();
-
-        GameProgress saved = GameSession.Progress;
-        LoadWorldLevel(saved?.Level ?? currentLevel);
-        if (saved != null) RestoreProgress(saved);
-        GameSession.Capture = TakeProgress;
-        soundManager = new SoundManager();
-        soundManager.Load(Content, SfxId.PlayerSwing, "sfx/SwordSwing");
-        soundManager.Load(Content, SfxId.PlayerHurt, "sfx/PlayerHurt");
-        soundManager.Load(Content, SfxId.EnemyHit, "sfx/PlayerHit");
-        soundManager.Load(Content, SfxId.LevelUp, "sfx/PowerUp");
-        soundManager.Load(Content, SfxId.PlayerDeath, "sfx/PlayerDeath");
-    }
-
-    // what the heck does this even do
-    public override void UnloadContent()
-    {
-        GameSession.Capture = null;
-        pauseMenu?.Close();
-        gameplayUI?.RemoveFromRoot();
-        gameplayDebugUI?.RemoveFromRoot();
-    }
+    public GameplayScreen(Game game) : base(game) { }
 
     // don't mind the PerfStats, they are just there to display in the debug ui of the gameplay screen
     public override void Update(GameTime gameTime)
@@ -203,43 +143,16 @@ public sealed class GameplayScreen : GameScreen
             PerfStats.Contacts = world.ContactCount;
         }
 
-        if (hitstopTimer <= 0f) {
+        if (hitstopTimer <= 0f)
+        {
             RemoveDestroyedEntities();
         }
 
         PerfStats.EndUpdate();
 
-        float t = 1f - MathF.Exp(-10f * dt); // amount w/ delta time
-        if (player.IsDead)
-        {
-            camera.Zoom = MathHelper.Lerp(camera.Zoom, 2.5f, t * 0.65f);
-        }
-        cameraShake.Update(dt);
-        cameraPos = Vector2.Lerp(cameraPos, player.PlayerPosition, t);
-
-        Vector2 roundedPos = new Vector2(
-            MathF.Round(cameraPos.X),
-            MathF.Round(cameraPos.Y)
-        );
-
-        subpixelOffset = cameraPos - roundedPos;
-
-        camera.LookAt(roundedPos + cameraShake.Offset);
-        // Debug.WriteLine(camera.Position);
-        // Debug.WriteLine(player.PlayerPosition);
-        float xpGoal = 100 + 50 * player.PlayerLevel;
-        if (player.PlayerXP >= xpGoal)
-        {
-            soundManager.Play(SfxId.LevelUp);
-            player.PlayerLevel++;
-            player.PlayerXP -= xpGoal;
-            player.MaxHealth = player.MaxHealth + 15;
-            player.PlayerHealth = player.MaxHealth;
-        }
-
-        gameplayUI.Update(gameTime);
-        gameplayUI.SetHealth(player.PlayerHealth, player.MaxHealth);
-        gameplayUI.SetXp(player.PlayerXP, xpGoal);
+        UpdateCamera(dt);
+        SetUIZoom(GetViewScale());
+        UpdateHud();
 
         UpdateDebugUI(gameTime);
 
@@ -255,6 +168,83 @@ public sealed class GameplayScreen : GameScreen
     {
         gameplayDebugUI.Update(GetViewScale());
         gameplayDebugUI.UpdateInfo(this, player, camera, world, worldGeneration, physicsDebugRenderer, gameTime);
+    }
+
+    private void UpdateHud()
+    {
+        float xpGoal = 100 + 50 * player.PlayerLevel;
+        if (player.PlayerXP >= xpGoal)
+        {
+            soundManager.Play(SfxId.LevelUp);
+            player.PlayerLevel++;
+            player.PlayerXP -= xpGoal;
+            player.MaxHealth = player.MaxHealth + 15;
+            player.PlayerHealth = player.MaxHealth;
+        }
+
+        gameplayUI.SetHealth(player.PlayerHealth, player.MaxHealth);
+        gameplayUI.SetXp(player.PlayerXP, xpGoal);
+        gameplayUI.Update();
+    }
+
+    public override void Initialize()
+    {
+        worldGeneration = new WorldGeneration(worldSeed);
+        dualGridTilemapRenderer = new GridRenderer(tileSize, new Vector2(-tileSize * 0.5f, -tileSize * 0.5f));
+
+        world = new World();
+
+        pathfindingGrid = new PathfindingGrid(worldGeneration.grid, tileSize);
+
+        entities = new List<Entity>();
+
+        physicsDebugRenderer = new PhysicsDebugRenderer(Core.GraphicsDevice);
+        physicsDebugRenderer.Enabled = false;
+
+        viewportAdapter = new BoxingViewportAdapter(Game.Window, GraphicsDevice, fixedWidth, fixedHeight);
+        camera = new OrthographicCamera(new FixedViewportAdapter(GraphicsDevice, fixedWidth + 2, fixedHeight + 2));
+        cameraShake = new CameraShake();
+    }
+
+    public override void LoadContent()
+    {
+        previousMouse = Mouse.GetState();
+        viewportAdapter.Reset();
+        oldZoom = SystemManagers.Default.Renderer.Camera.Zoom;
+
+        entityDataManager = new EntityDataManager(Content);
+        renderTarget = new RenderTarget2D(GraphicsDevice, fixedWidth + 2, fixedHeight + 2);
+
+        // TODO: work pls
+        gameplayUI = new GameplayUI();
+        gameplayUI.AddToRoot();
+
+        gameplayDebugUI = new GameplayDebugUI();
+        gameplayDebugUI.AddToRoot();
+
+        pauseMenu = new PauseMenu(Game, SaveAndQuit);
+        previousKeys = Keyboard.GetState();
+
+        GameProgress saved = GameSession.Progress;
+        LoadWorldLevel(saved?.Level ?? currentLevel);
+        if (saved != null) RestoreProgress(saved);
+        GameSession.Capture = TakeProgress;
+        soundManager = new SoundManager();
+        soundManager.Load(Content, SfxId.PlayerSwing, "sfx/SwordSwing");
+        soundManager.Load(Content, SfxId.PlayerHurt, "sfx/PlayerHurt");
+        soundManager.Load(Content, SfxId.EnemyHit, "sfx/PlayerHit");
+        soundManager.Load(Content, SfxId.LevelUp, "sfx/PowerUp");
+        soundManager.Load(Content, SfxId.PlayerDeath, "sfx/PlayerDeath");
+    }
+
+    // what the heck does this even do
+    public override void UnloadContent()
+    {
+        GameSession.Capture = null;
+        pauseMenu?.Close();
+        SetUIZoom(oldZoom);
+        gameplayUI?.RemoveFromRoot();
+        gameplayDebugUI?.RemoveFromRoot();
     }
 
     public override void Draw(GameTime gameTime)
@@ -319,178 +309,11 @@ public sealed class GameplayScreen : GameScreen
         PerfStats.EndDraw();
     }
 
-    private void SpawnEntitiesFromMarkers()
-    {
-        int width = worldGeneration.entityMarkers.Width;
-        int height = worldGeneration.entityMarkers.Height;
-
-        for (int x = 0; x < width; x++)
-        {
-            for (int y = 0; y < height; y++)
-            {
-                Vector2 worldPos = new Vector2(x, y);
-
-                switch (worldGeneration.entityMarkers.GetTile(x, y))
-                {
-                    case DungeonTile.Chest:
-                        Chest chest = new Chest(world);
-                        chest.interactablePhysicsController.Teleport(worldPos);
-                        chest.IsInteracted += () => player.PlayerXP += 50;
-                        entities.Add(chest);
-                        break;
-
-                    case DungeonTile.Enemy:
-                        Enemy enemy = new Enemy(world, pathfindingGrid, player, currentLevel);
-                        enemy.enemyPhysicsController.Teleport(worldPos);
-                        enemy.IsKilled += () => player.PlayerXP += 20;
-                        entities.Add(enemy);
-                        break;
-
-                    case DungeonTile.Portal:
-                        Portal portal = new Portal(world);
-                        portal.interactablePhysicsController.Teleport(worldPos);
-                        portal.OnPortalActivated += () => pendingNextLevel = true;
-                        entities.Add(portal);
-                        break;
-                }
-            }
-        }
-    }
-
-    private int GetLevelSeed(int masterSeed, int level)
-    {
-        unchecked
-        {
-            int hash = 17;
-            hash = hash * 31 + masterSeed;
-            hash = hash * 31 + level;
-            hash ^= hash >> 16;
-            hash *= unchecked((int)0x85ebca6b);
-            hash ^= hash >> 13;
-            return hash;
-        }
-    }
-
-    private void LoadWorldLevel(int level)
-    {
-        currentLevel = level;
-        int levelSeed = GetLevelSeed(worldSeed, currentLevel);
-
-        worldGeneration = new WorldGeneration(levelSeed);
-        worldGeneration.LoadContent(Content);
-
-        cavernsDualGridTilemap = new DualGridTilemap(worldGeneration.grid, DungeonTile.Path, DungeonTile.Room);
-        cavernsDualGridTilemap.LoadContent(Content, "sprites/data/tilesets/caverns_tileset");
-
-        dungeonsDualGridTilemap = new DualGridTilemap(worldGeneration.grid, DungeonTile.Room);
-        dungeonsDualGridTilemap.LoadContent(Content, "sprites/data/tilesets/dungeonV2_tileset");
-
-        world = new World();
-        collisionManager = new DungeonCollisionManager(world, worldGeneration.grid, tileSize);
-        collisionManager.BuildAllChunks();
-
-        pathfindingGrid = new PathfindingGrid(worldGeneration.grid, tileSize);
-
-        if (player == null)
-        {
-            player = new Player(world, entities);
-            player.Damaged += () => {
-                if (!player.IsDead)
-                {
-                    soundManager.Play(SfxId.PlayerHurt, volume: 0.75f, pitchVariance: 0.08f, minIntervalMs: 60);
-                    cameraShake.AddTrauma(0.65f);
-                    return;
-                }
-                soundManager.Play(SfxId.PlayerDeath);
-            };
-            player.Attacked += () =>
-            {
-                soundManager.Play(SfxId.EnemyHit, volume: 0.7f, pitchVariance: 0.12f, minIntervalMs: 40);
-                TriggerHitstop(0.075f);
-                cameraShake.AddTrauma(0.65f);
-            };
-            player.LoadContent(Content, entityDataManager.CreateEntityVisuals("sprites/data/entities/jessiee", "idle_back"));
-            player.LoadSlashContent(entityDataManager.CreateEntityVisuals("sprites/data/effects/slash", "slash").Sprite);
-        }
-        else
-        {
-            player.RebuildPhysics(world);
-        }
-
-        Vector2 spawnPos = new Vector2(worldGeneration.GetMainRoom().CenterX, worldGeneration.GetMainRoom().CenterY);
-        player.playerPhysicsController.Teleport(spawnPos);
-        cameraPos = spawnPos;
-
-        entities.Clear();
-        SpawnEntitiesFromMarkers();
-
-        foreach (Entity entity in entities)
-        {
-            if (entity is Enemy enemy)
-                enemy.LoadContent(Content, entityDataManager.CreateEntityVisuals("sprites/data/entities/squidspider", "idle_back"));
-            else if (entity is Chest chest)
-                chest.LoadContent(Content, entityDataManager.CreateEntityVisuals("sprites/data/entities/chest", "chest_close"));
-            else if (entity is Portal portal)
-                portal.LoadContent(Content, entityDataManager.CreateEntityVisuals("sprites/data/entities/portal", "door_idle"));
-        }
-    }
-
-    private void SaveAndQuit()
-    {
-        OnSaveAndQuit?.Invoke();
-    }
-
     private float GetViewScale()
     {
         float scaleByWidth = GraphicsDevice.PresentationParameters.BackBufferWidth / (float)fixedWidth;
         float scaleByHeight = GraphicsDevice.PresentationParameters.BackBufferHeight / (float)fixedHeight;
         return Math.Min(scaleByWidth, scaleByHeight);
-    }
-
-    private GameProgress TakeProgress()
-    {
-        List<EntityProgress> enemies = new List<EntityProgress>();
-        foreach (Enemy enemy in entities.OfType<Enemy>())
-        {
-            enemies.Add(enemy.GetProgress());
-        }
-
-        List<EntityProgress> chests = new List<EntityProgress>();
-        foreach (Chest chest in entities.OfType<Chest>())
-        {
-            chests.Add(chest.GetProgress());
-        }
-
-        return new GameProgress
-        {
-            Level = currentLevel,
-            Player = player.GetProgress(),
-            Enemies = enemies,
-            Chests = chests
-        };
-    }
-
-    private void RestoreProgress(GameProgress saved)
-    {
-        if (saved.Player != null)
-        {
-            player.SetProgress(saved.Player);
-            cameraPos = player.PlayerPosition;
-        }
-
-        RestoreAll(entities.OfType<Enemy>(), saved.Enemies);
-        RestoreAll(entities.OfType<Chest>(), saved.Chests);
-    }
-
-    private static void RestoreAll(IEnumerable<Entity> spawned, List<EntityProgress> saved)
-    {
-        int index = 0;
-        foreach (Entity entity in spawned)
-        {
-            if (index >= saved.Count) break;
-            entity.SetProgress(saved[index]);
-            index++;
-        }
     }
 
     private Matrix GetSmoothEntityMatrix(float scale)
@@ -519,21 +342,273 @@ public sealed class GameplayScreen : GameScreen
         return (mouseVirtual - new Vector2(fixedWidth * 0.5f, fixedHeight * 0.5f)) / camera.Zoom + cameraPos;
     }
 
-    private void TriggerHitstop(float duration)
+    // Like the MonoGame Gum tutorial: zoom the UI so it grows and shrinks with the game.
+    private void SetUIZoom(float zoom)
     {
-        hitstopTimer = MathF.Max(hitstopTimer, duration);
+        zoom = Math.Max(zoom, 0.1f);
+        SystemManagers.Default.Renderer.Camera.Zoom = zoom;
+        GumService.Default.CanvasWidth = GraphicsDevice.Viewport.Width / zoom;
+        GumService.Default.CanvasHeight = GraphicsDevice.Viewport.Height / zoom;
+        GumService.Default.Root.UpdateLayout();
+    }
+
+    private void UpdateCamera(float dt)
+    {
+        float t = 1f - MathF.Exp(-10f * dt); // amount w/ delta time
+        if (player.IsDead)
+        {
+            camera.Zoom = MathHelper.Lerp(camera.Zoom, 2.5f, t * 0.65f);
+        }
+        cameraShake.Update(dt);
+        cameraPos = Vector2.Lerp(cameraPos, player.PlayerPosition, t);
+
+        Vector2 roundedPos = new Vector2(
+            MathF.Round(cameraPos.X),
+            MathF.Round(cameraPos.Y)
+        );
+
+        subpixelOffset = cameraPos - roundedPos;
+
+        camera.LookAt(roundedPos + cameraShake.Offset);
+        // Debug.WriteLine(camera.Position);
+        // Debug.WriteLine(player.PlayerPosition);
+    }
+
+    private void LoadWorldLevel(int level)
+    {
+        currentLevel = level;
+        int levelSeed = GetLevelSeed(worldSeed, currentLevel);
+
+        worldGeneration = new WorldGeneration(levelSeed);
+        worldGeneration.LoadContent(Content);
+
+        cavernsDualGridTilemap = new DualGridTilemap(worldGeneration.grid, DungeonTile.Path, DungeonTile.Room);
+        cavernsDualGridTilemap.LoadContent(Content, "sprites/data/tilesets/caverns_tileset");
+
+        dungeonsDualGridTilemap = new DualGridTilemap(worldGeneration.grid, DungeonTile.Room);
+        dungeonsDualGridTilemap.LoadContent(Content, "sprites/data/tilesets/dungeonV2_tileset");
+
+        world = new World();
+        collisionManager = new DungeonCollisionManager(world, worldGeneration.grid, tileSize);
+        collisionManager.BuildAllChunks();
+
+        pathfindingGrid = new PathfindingGrid(worldGeneration.grid, tileSize);
+
+        if (player == null)
+        {
+            player = new Player(world, entities);
+            player.Damaged += OnPlayerDamaged;
+            player.Attacked += OnPlayerAttacked;
+            player.LoadContent(Content, entityDataManager.CreateEntityVisuals("sprites/data/entities/jessiee", "idle_back"));
+            player.LoadSlashContent(entityDataManager.CreateEntityVisuals("sprites/data/effects/slash", "slash").Sprite);
+        }
+        else
+        {
+            player.RebuildPhysics(world);
+        }
+
+        Vector2 spawnPos = new Vector2(worldGeneration.GetMainRoom().CenterX, worldGeneration.GetMainRoom().CenterY);
+        player.playerPhysicsController.Teleport(spawnPos);
+        cameraPos = spawnPos;
+
+        entities.Clear();
+        SpawnEntitiesFromMarkers();
+
+        foreach (Entity entity in entities)
+        {
+            if (entity is Enemy enemy)
+                enemy.LoadContent(Content, entityDataManager.CreateEntityVisuals("sprites/data/entities/squidspider", "idle_back"));
+            else if (entity is Chest chest)
+                chest.LoadContent(Content, entityDataManager.CreateEntityVisuals("sprites/data/entities/chest", "chest_close"));
+            else if (entity is Portal portal)
+                portal.LoadContent(Content, entityDataManager.CreateEntityVisuals("sprites/data/entities/portal", "door_idle"));
+        }
+    }
+
+    private void SpawnEntitiesFromMarkers()
+    {
+        int width = worldGeneration.entityMarkers.Width;
+        int height = worldGeneration.entityMarkers.Height;
+
+        for (int x = 0; x < width; x++)
+        {
+            for (int y = 0; y < height; y++)
+            {
+                Vector2 worldPos = new Vector2(x, y);
+
+                switch (worldGeneration.entityMarkers.GetTile(x, y))
+                {
+                    case DungeonTile.Chest:
+                        Chest chest = new Chest(world);
+                        chest.interactablePhysicsController.Teleport(worldPos);
+                        chest.IsInteracted += OnChestOpened;
+                        entities.Add(chest);
+                        break;
+
+                    case DungeonTile.Enemy:
+                        Enemy enemy = new Enemy(world, pathfindingGrid, player, currentLevel);
+                        enemy.enemyPhysicsController.Teleport(worldPos);
+                        enemy.IsKilled += OnEnemyKilled;
+                        entities.Add(enemy);
+                        break;
+
+                    case DungeonTile.Portal:
+                        Portal portal = new Portal(world);
+                        portal.interactablePhysicsController.Teleport(worldPos);
+                        portal.OnPortalActivated += OnPortalActivated;
+                        entities.Add(portal);
+                        break;
+                }
+            }
+        }
+    }
+
+    private int GetLevelSeed(int masterSeed, int level)
+    {
+        unchecked
+        {
+            int hash = 17;
+            hash = hash * 31 + masterSeed;
+            hash = hash * 31 + level;
+            hash ^= hash >> 16;
+            hash *= unchecked((int)0x85ebca6b);
+            hash ^= hash >> 13;
+            return hash;
+        }
     }
 
     private void RemoveDestroyedEntities()
     {
         for (int i = entities.Count - 1; i >= 0; i--)
         {
-            if (entities[i] is Enemy { IsDead: true } enemy)
+            if (entities[i] is Enemy enemy && enemy.IsDead)
             {
                 enemy.Destroy(world);
                 entities.RemoveAt(i);
             }
         }
+    }
+
+    private void OnPlayerDamaged()
+    {
+        if (player.IsDead)
+        {
+            soundManager.Play(SfxId.PlayerDeath);
+            return;
+        }
+
+        soundManager.Play(SfxId.PlayerHurt, volume: 0.75f, pitchVariance: 0.08f, minIntervalMs: 60);
+        cameraShake.AddTrauma(0.65f);
+    }
+
+    private void OnPlayerAttacked()
+    {
+        soundManager.Play(SfxId.EnemyHit, volume: 0.7f, pitchVariance: 0.12f, minIntervalMs: 40);
+        TriggerHitstop(0.075f);
+        cameraShake.AddTrauma(0.65f);
+    }
+
+    private void OnChestOpened()
+    {
+        RewardPlayer(50, 0);
+    }
+
+    private void OnEnemyKilled()
+    {
+        RewardPlayer(20, 10);
+    }
+
+    // gives XP and HP to the player, HP never goes above the max
+    private void RewardPlayer(float xp, float health)
+    {
+        if (player.IsDead) return;
+
+        player.PlayerXP += xp;
+        player.PlayerHealth = MathF.Min(player.MaxHealth, player.PlayerHealth + health);
+    }
+
+    private void OnPortalActivated()
+    {
+        pendingNextLevel = true;
+    }
+
+    private GameProgress TakeProgress()
+    {
+        List<EntityProgress> enemies = new List<EntityProgress>();
+        foreach (Enemy enemy in entities.OfType<Enemy>())
+        {
+            if (!enemy.IsDead) enemies.Add(enemy.GetProgress());
+        }
+
+        List<EntityProgress> chests = new List<EntityProgress>();
+        foreach (Chest chest in entities.OfType<Chest>())
+        {
+            chests.Add(chest.GetProgress());
+        }
+
+        return new GameProgress
+        {
+            Level = currentLevel,
+            Player = player.GetProgress(),
+            PlayerLevel = player.PlayerLevel,
+            PlayerXP = player.PlayerXP,
+            PlayerMaxHealth = player.MaxHealth,
+            Enemies = enemies,
+            Chests = chests
+        };
+    }
+
+    private void RestoreProgress(GameProgress saved)
+    {
+        if (saved.Player != null)
+        {
+            player.SetProgress(saved.Player);
+            player.PlayerLevel = saved.PlayerLevel;
+            player.PlayerXP = saved.PlayerXP;
+            if (saved.PlayerMaxHealth > 0) player.MaxHealth = saved.PlayerMaxHealth;
+            player.PlayerHealth = MathF.Min(player.PlayerHealth, player.MaxHealth);
+            cameraPos = player.PlayerPosition;
+        }
+
+        RestoreChests(saved.Chests);
+        if (saved.Player != null) RestoreEnemies(saved.Enemies);
+    }
+
+    private void RestoreChests(List<EntityProgress> saved)
+    {
+        List<Chest> chests = entities.OfType<Chest>().ToList();
+        for (int i = 0; i < chests.Count && i < saved.Count; i++)
+        {
+            chests[i].SetProgress(saved[i]);
+        }
+    }
+
+    // enemies that were already killed are not in the save, so remove the extra ones
+    private void RestoreEnemies(List<EntityProgress> saved)
+    {
+        List<Enemy> enemies = entities.OfType<Enemy>().ToList();
+        for (int i = 0; i < enemies.Count; i++)
+        {
+            if (i < saved.Count)
+            {
+                enemies[i].SetProgress(saved[i]);
+            }
+            else
+            {
+                enemies[i].Destroy(world);
+                entities.Remove(enemies[i]);
+            }
+        }
+    }
+
+    private void SaveAndQuit()
+    {
+        if (OnSaveAndQuit != null) OnSaveAndQuit();
+    }
+
+    private void TriggerHitstop(float duration)
+    {
+        hitstopTimer = MathF.Max(hitstopTimer, duration);
     }
 }
 
@@ -541,8 +616,8 @@ public class FixedViewportAdapter : ViewportAdapter
 {
     public override int VirtualWidth { get; }
     public override int VirtualHeight { get; }
-    public override int ViewportWidth => VirtualWidth;
-    public override int ViewportHeight => VirtualHeight;
+    public override int ViewportWidth { get { return VirtualWidth; } }
+    public override int ViewportHeight { get { return VirtualHeight; } }
 
     public FixedViewportAdapter(GraphicsDevice graphicsDevice, int width, int height) : base(graphicsDevice)
     {
@@ -550,81 +625,48 @@ public class FixedViewportAdapter : ViewportAdapter
         VirtualHeight = height;
     }
 
-    public override Matrix GetScaleMatrix() => Matrix.Identity;
+    public override Matrix GetScaleMatrix()
+    {
+        return Matrix.Identity;
+    }
 }
 
-// WORK PLEASE I'M GOING TO CRY
-// BE LIKE YOUR BROTHER GameplayDebugUI
-// update: IsVisible was set to false i'm stupid
+// The in-game HUD: HP bar and XP bar at the bottom of the screen.
 public class GameplayUI : Panel
 {
-    private readonly StackPanel _hudRow;
     private readonly StatBar _hpBar;
     private readonly StatBar _xpBar;
 
-    public GameplayUI(
-        float maxHp = 100f,
-        float initialHp = 50f,
-        float maxXp = 100f,
-        float initialXp = 50f)
+    public GameplayUI()
     {
-        Visual.Width = 0f;
-        Visual.Height = 0f;
-        Visual.WidthUnits = DimensionUnitType.RelativeToParent;
-        Visual.HeightUnits = DimensionUnitType.RelativeToParent;
+        Dock(Gum.Wireframe.Dock.Fill);
 
-        _hudRow = new StackPanel
-        {
-            Orientation = Orientation.Horizontal,
-            Spacing = 32f
-        };
+        StackPanel row = new StackPanel();
+        row.Orientation = Orientation.Horizontal;
+        row.Spacing = 32f;
+        row.Anchor(Gum.Wireframe.Anchor.Bottom);
+        row.Y = -8f;
+        AddChild(row);
 
-        _hudRow.Visual.WidthUnits = DimensionUnitType.PercentageOfParent;
-        _hudRow.Visual.Width = 75f;
-        _hudRow.Visual.HeightUnits = DimensionUnitType.RelativeToChildren;
-        _hudRow.Visual.Height = 0f;
-
-        _hudRow.Visual.X = 0f;
-        _hudRow.Visual.Y = -8f;
-        _hudRow.Visual.XOrigin = HorizontalAlignment.Center;
-        _hudRow.Visual.YOrigin = VerticalAlignment.Bottom;
-        _hudRow.Visual.XUnits = GeneralUnitType.PixelsFromMiddle;
-        _hudRow.Visual.YUnits = GeneralUnitType.PixelsFromLarge;
-
-        _hpBar = new StatBar(
-            prefix: "HP",
-            fillColor: Color.Red,
-            labelAlignment: HorizontalAlignment.Right,
-            height: 6f,
-            maxValue: maxHp,
-            initialValue: initialHp);
-
-        _xpBar = new StatBar(
-            prefix: "XP",
-            fillColor: new Color(0, 150, 255),
-            labelAlignment: HorizontalAlignment.Left,
-            height: 6f,
-            maxValue: maxXp,
-            initialValue: initialXp);
-
-        _hpBar.Visual.WidthUnits = DimensionUnitType.Ratio;
-        _hpBar.Visual.Width = 1f;
-        _xpBar.Visual.WidthUnits = DimensionUnitType.Ratio;
-        _xpBar.Visual.Width = 1f;
-
-        _hudRow.AddChild(_hpBar);
-        _hudRow.AddChild(_xpBar);
-        AddChild(_hudRow);
+        _hpBar = new StatBar("HP", Color.Red);
+        _xpBar = new StatBar("XP", new Color(0, 150, 255));
+        row.AddChild(_hpBar);
+        row.AddChild(_xpBar);
     }
 
-    public void SetHealth(float current, float max, bool instant = false) => _hpBar.SetValue(current, max, instant);
-
-    public void SetXp(float current, float max, bool instant = false) => _xpBar.SetValue(current, max, instant);
-
-    public void Update(GameTime gameTime)
+    public void SetHealth(float current, float max)
     {
-        float dt = (float)gameTime.ElapsedGameTime.TotalSeconds;
-        _hpBar.Update(dt);
-        _xpBar.Update(dt);
+        _hpBar.SetValue(current, max);
+    }
+
+    public void SetXp(float current, float max)
+    {
+        _xpBar.SetValue(current, max);
+    }
+
+    public void Update()
+    {
+        _hpBar.Update();
+        _xpBar.Update();
     }
 }

@@ -95,7 +95,7 @@ public class PickerDialog : Dialog
 
     private void GoBack()
     {
-        Back?.Invoke();
+        if (Back != null) Back();
     }
 
     // one visible row of the save list
@@ -110,19 +110,25 @@ public class PickerDialog : Dialog
             _row = row;
         }
 
+        // the save name shown on this row
+        private string Name()
+        {
+            return _picker._items[_picker._scroll + _row];
+        }
+
         public void Pick()
         {
-            _picker.Pick(_picker._items[_picker._scroll + _row]);
+            _picker.Pick(Name());
         }
 
         public void Rename()
         {
-            _picker.Edit?.Invoke(_picker._items[_picker._scroll + _row]);
+            if (_picker.Edit != null) _picker.Edit(Name());
         }
 
         public void Remove()
         {
-            _picker.Delete?.Invoke(_picker._items[_picker._scroll + _row]);
+            if (_picker.Delete != null) _picker.Delete(Name());
         }
     }
 
@@ -207,7 +213,8 @@ public class PickerDialog : Dialog
         if (save == _detailsOf) return;
 
         _detailsOf = save;
-        SaveInfo info = save != null ? Details?.Invoke(save) : null;
+        SaveInfo info = null;
+        if (save != null && Details != null) info = Details(save);
 
         _detailTop.Text = info == null ? "" : info.Difficulty + " - Seed : " + info.Seed;
         _detailBottom.Text = info == null ? "" : StateText(info) + " - Saved : " + info.Saved.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture);

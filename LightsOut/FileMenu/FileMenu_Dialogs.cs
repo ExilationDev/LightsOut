@@ -107,25 +107,22 @@ public class Dialog
     {
         if (JustPressed(Keys.Tab, before))
         {
-            Active = true;
-            Move(_keys.IsKeyDown(Keys.LeftShift) ? Backward : Forward);
+            if (_keys.IsKeyDown(Keys.LeftShift)) SelectNext(Backward);
+            else SelectNext(Forward);
         }
 
-        if (JustPressed(Keys.Down, before))
-        {
-            Active = true;
-            Move(Columns);
-        }
-
-        if (JustPressed(Keys.Up, before))
-        {
-            Active = true;
-            Move(-Columns);
-        }
+        if (JustPressed(Keys.Down, before)) SelectNext(Columns);
+        if (JustPressed(Keys.Up, before)) SelectNext(-Columns);
 
         bool rightWorked = JustPressed(Keys.Right, before) && Side(Forward);
         bool leftWorked = JustPressed(Keys.Left, before) && Side(Backward);
         if (rightWorked || leftWorked) Active = true;
+    }
+
+    private void SelectNext(int step)
+    {
+        Active = true;
+        Move(step);
     }
 
     // update texts then animate all buttons

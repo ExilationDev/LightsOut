@@ -1,123 +1,59 @@
-﻿using System;
-using Gum.DataTypes;
+﻿using Gum.DataTypes;
 using Gum.Forms.Controls;
 using Gum.GueDeriving;
+using LightsOut.Scripts.Screens.File_menu;
 using Microsoft.Xna.Framework;
-using RenderingLibrary.Graphics;
 
 namespace LightsOut.Scripts.Gameplay.UI;
 
+// One bar with a text above it, like "HP: 80 / 100".
+// Sizes are in game pixels. GameplayScreen zooms Gum to fit the window.
 public class StatBar : StackPanel
 {
-    private readonly string _prefix;
-    private readonly float _lerpSpeed;
+    private const float BarWidth = 130f;
+    private const float BarHeight = 4f;
+
+    private readonly string _name;
     private readonly TextRuntime _label;
-    private readonly ColoredRectangleRuntime _track;
     private readonly ColoredRectangleRuntime _fill;
+    private float _targetWidth;
 
-    private float _displayedRatio;
-    private float _targetRatio;
-    private int _lastDisplayedInt = -1;
-    private int _lastMaxInt = -1;
-
-    public StatBar(
-        string prefix,
-        Color fillColor,
-        HorizontalAlignment labelAlignment,
-        float height = 18f,
-        float maxValue = 100f,
-        float initialValue = 50f,
-        float lerpSpeed = 8f)
+    public StatBar(string name, Color color)
     {
-        _prefix = prefix;
-        _lerpSpeed = lerpSpeed;
+        _name = name;
+        Spacing = 2f;
 
-        Orientation = Orientation.Vertical;
-        Spacing = 6f;
-
-        Visual.WidthUnits = DimensionUnitType.RelativeToParent;
-        Visual.Width = 0f;
-        Visual.HeightUnits = DimensionUnitType.RelativeToChildren;
-        Visual.Height = 0f;
-
-        _label = new TextRuntime
-        {
-            WidthUnits = DimensionUnitType.RelativeToParent,
-            HeightUnits = DimensionUnitType.Absolute,
-            Width = 0f,
-            Height = 24f,
-            HorizontalAlignment = labelAlignment,
-            VerticalAlignment = VerticalAlignment.Bottom,
-            Color = Color.White,
-            FontSize = 18
-        };
-
-        _track = new ColoredRectangleRuntime
-        {
-            WidthUnits = DimensionUnitType.RelativeToParent,
-            HeightUnits = DimensionUnitType.Absolute,
-            Width = 0f,
-            Height = height,
-            Color = new Color(0, 0, 0, 0.5f)
-        };
-
-        _fill = new ColoredRectangleRuntime
-        {
-            WidthUnits = DimensionUnitType.PercentageOfParent,
-            HeightUnits = DimensionUnitType.RelativeToParent,
-            Width = 0f,
-            Height = 0f,
-            X = 0f,
-            Y = 0f,
-            Color = fillColor
-        };
-
-        _track.AddChild(_fill);
+        _label = new TextRuntime();
+        _label.UseCustomFont = true;
+        _label.CustomFontFile = MenuUI.FontPath;
+        _label.FontScale = 0.5f;
         Visual.AddChild(_label);
-        Visual.AddChild(_track);
 
-        SetValue(initialValue, maxValue, instant: true);
+        // dark background of the bar
+        ColoredRectangleRuntime track = new ColoredRectangleRuntime();
+        track.Width = BarWidth;
+        track.Height = BarHeight;
+        track.Color = new Color(0, 0, 0, 128);
+        Visual.AddChild(track);
+
+        // colored part, drawn on top of the background
+        _fill = new ColoredRectangleRuntime();
+        _fill.Width = 0f;
+        _fill.Height = BarHeight;
+        _fill.Color = color;
+        track.AddChild(_fill);
     }
 
-    public void SetValue(float current, float max, bool instant = false)
+    public void SetValue(float current, float max)
     {
-        float safeMax = Math.Max(0f, max);
-        float clamped = MathHelper.Clamp(current, 0f, safeMax);
-        float ratio = safeMax > 0f ? clamped / safeMax : 0f;
-
-        _targetRatio = ratio;
-
-        if (instant)
-        {
-            _displayedRatio = ratio;
-            _fill.Width = _displayedRatio * 100f;
-        }
-
-        int displayedInt = (int)Math.Round(clamped);
-        int maxInt = (int)Math.Round(safeMax);
-        if (displayedInt != _lastDisplayedInt || maxInt != _lastMaxInt)
-        {
-            _lastDisplayedInt = displayedInt;
-            _lastMaxInt = maxInt;
-            _label.Text = $"{_prefix}: {displayedInt} / {maxInt}";
-        }
+        current = MathHelper.Clamp(current, 0f, max);
+        _targetWidth = max > 0f ? BarWidth * current / max : 0f;
+        _label.Text = $"{_name}: {(int)current} / {(int)max}";
     }
 
-    public void Update(float deltaSeconds)
+    // moves the bar smoothly toward the new value
+    public void Update()
     {
-        if (_displayedRatio == _targetRatio || deltaSeconds <= 0f)
-            return;
-
-        if (MathF.Abs(_targetRatio - _displayedRatio) <= 0.001f)
-        {
-            _displayedRatio = _targetRatio;
-        }
-        else
-        {
-            float t = 1f - MathF.Exp(-_lerpSpeed * deltaSeconds);
-            _displayedRatio = MathHelper.Lerp(_displayedRatio, _targetRatio, t);
-        }
-
-        _fill.Width = _displayedRatio * 100f;
+        _fill.Width = MathHelper.Lerp(_fill.Width, _targetWidth, 0.15f);
     }
 }
