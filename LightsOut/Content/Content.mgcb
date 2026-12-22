@@ -33,12 +33,12 @@
 /processorParam:Version=6.1.1.0
 /build:fonts/jersey_10.fnt
 
-#begin sfx/GravelFootstep.wav
+#begin sfx/Failure5.wav
 /importer:WavImporter
 /processor:SoundEffectProcessor
 /processorParam:Quality=Best
 /processorParam:Version=3.8.5.1
-/build:sfx/GravelFootstep.wav
+/build:sfx/Failure5.wav
 
 #begin sfx/GravelFootstep.wav
 /importer:WavImporter
@@ -74,20 +74,6 @@
 /processorParam:Quality=Best
 /processorParam:Version=3.8.5.1
 /build:sfx/PowerUp.wav
-
-#begin sfx/PowerUp.wav
-/importer:WavImporter
-/processor:SoundEffectProcessor
-/processorParam:Quality=Best
-/processorParam:Version=3.8.5.1
-/build:sfx/PowerUp.wav
-
-#begin sfx/SwordSwing.wav
-/importer:WavImporter
-/processor:SoundEffectProcessor
-/processorParam:Quality=Best
-/processorParam:Version=3.8.5.1
-/build:sfx/SwordSwing.wav
 
 #begin sfx/SwordSwing.wav
 /importer:WavImporter

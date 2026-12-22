@@ -135,10 +135,12 @@ public class PickerDialog : Dialog
     public override void Open()
     {
         _items = Items();
-        _typed = Message = "";
+        _typed = "";
+        Message = "";
         _scroll = 0;
         _detailsOf = null;
-        _detailTop.Text = _detailBottom.Text = "";
+        _detailTop.Text = "";
+        _detailBottom.Text = "";
         base.Open();
         if (_items.Length > 0) Field = FirstSave;
     }
@@ -147,6 +149,11 @@ public class PickerDialog : Dialog
     public override void Typed(char letter)
     {
         if (Field == NameBox) _typed = SaveStorage.TypeInto(_typed, letter);
+    }
+
+    protected override void BackspaceHeld()
+    {
+        Typed(Backspace);
     }
 
     protected override void Enter()
@@ -183,40 +190,61 @@ public class PickerDialog : Dialog
     {
         _scroll = Math.Clamp(_scroll + Ui.Wheel, 0, Math.Max(0, _items.Length - Rows));
 
-        _name.Text = Field == NameBox ? _typed + "_" : _typed != "" ? _typed : _defaultName;
+        ShowNameBox();
         _listArrow.Visible = Active && OnSave;
         _existing.Text = _items.Length > Rows ? "Existing : " + _items.Length + " files" : "Existing :";
-        _info.Text = _items.Length > 0 ? "" : EmptyText;
+        _info.Text = "";
+        if (_items.Length == 0) _info.Text = EmptyText;
         _backButton.Visible = ShowBack;
 
         for (int row = 0; row < Rows; row++)
         {
             bool used = _scroll + row < _items.Length;
-            _saveButtons[row].Visible = _editButtons[row].Visible = _deleteButtons[row].Visible = used;
+            _saveButtons[row].Visible = used;
+            _editButtons[row].Visible = used;
+            _deleteButtons[row].Visible = used;
             if (used) _saveButtons[row].Text = _items[_scroll + row];
         }
 
         ShowDetails();
     }
 
+    // typing: show a cursor. Not typing and empty: show the default name
+    private void ShowNameBox()
+    {
+        if (Field == NameBox) _name.Text = _typed + "_";
+        else if (_typed != "") _name.Text = _typed;
+        else _name.Text = _defaultName;
+    }
+
     // does this save file have a save state?
     private static string StateText(SaveInfo info)
     {
+        if (info.Died) return "You died";
         return info.Level == null ? "No state" : "Level " + info.Level;
     }
 
     // reads the file only when the selected save changes
     private void ShowDetails()
     {
-        int row = OnList ? Row : -1;
-        string save = row >= 0 && _scroll + row < _items.Length ? _items[_scroll + row] : null;
+        string save = null; // the save on the selected row, if any
+        if (OnList && _scroll + Row < _items.Length) save = _items[_scroll + Row];
+
         if (save == _detailsOf) return;
 
         _detailsOf = save;
         SaveInfo info = null;
         if (save != null && Details != null) info = Details(save);
 
-        _detailTop.Text = info == null ? "" : info.Difficulty + " - Seed : " + info.Seed;
-        _detailBottom.Text = info == null ? "" : StateText(info) + " - Saved : " + info.Saved.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture);
+        if (info == null)
+        {
+            _detailTop.Text = "";
+            _detailBottom.Text = "";
+            return;
+        }
+
+        string savedTime = info.Saved.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture);
+        _detailTop.Text = info.Difficulty + " - Seed : " + info.Seed;
+        _detailBottom.Text = StateText(info) + " - Saved : " + savedTime;
     }
 }

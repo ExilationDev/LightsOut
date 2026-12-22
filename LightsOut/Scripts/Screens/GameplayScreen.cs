@@ -1,6 +1,9 @@
+using RenderingLibrary.Graphics;
+using Gum.GueDeriving;
+using Gum.DataTypes;
+using Gum.Converters;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using LightsOut.Scripts.Debug;
 using LightsOut.Scripts.DebugCode;
 using LightsOut.Scripts.DualGridSystem;
@@ -13,6 +16,7 @@ using LightsOut.Scripts.Screens.File_menu;
 using LightsOut.Scripts.Sound;
 using LightsOut.Scripts.WorldGen;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using MonoGame.Extended;
@@ -57,6 +61,8 @@ public sealed class GameplayScreen : GameScreen
     bool pendingNextLevel = false;
 
     private PauseMenu pauseMenu;
+    private GameOverScreen gameOverScreen;
+    private bool isLeaving;
     private float oldZoom;
     public Action OnSaveAndQuit;
     private KeyboardState previousKeys;
@@ -91,7 +97,7 @@ public sealed class GameplayScreen : GameScreen
         bool pausePressed = keys.IsKeyDown(Keys.Escape) && previousKeys.IsKeyUp(Keys.Escape);
         previousKeys = keys;
 
-        if (pausePressed)
+        if (pausePressed && !player.IsDead) // no pause during the death animation
         {
             if (pauseMenu.IsOpen) pauseMenu.Close();
             else pauseMenu.Open();
@@ -156,10 +162,27 @@ public sealed class GameplayScreen : GameScreen
 
         UpdateDebugUI(gameTime);
 
+        if (player.IsDead) UpdateGameOver(dt);
+
         if (pendingNextLevel)
         {
             pendingNextLevel = false;
             LoadWorldLevel(currentLevel + 1);
+        }
+    }
+
+    // death animation first, then the blinking GAME OVER, then the main menu
+    private void UpdateGameOver(float dt)
+    {
+        if (!player.DeathAnimationFinished) return; // still animating
+
+        gameplayUI.IsVisible = false;
+        gameOverScreen.Update(dt);
+
+        if (gameOverScreen.IsFinished && !isLeaving)
+        {
+            isLeaving = true; // leave only once
+            ReturnToMainMenu();
         }
     }
 
@@ -219,14 +242,20 @@ public sealed class GameplayScreen : GameScreen
         gameplayUI = new GameplayUI();
         gameplayUI.AddToRoot();
 
+        SoundEffect failSound = Content.Load<SoundEffect>("sfx/Failure5");
+        gameOverScreen = new GameOverScreen(failSound);
+        gameOverScreen.AddToRoot();
+
         gameplayDebugUI = new GameplayDebugUI();
         gameplayDebugUI.AddToRoot();
 
-        pauseMenu = new PauseMenu(Game, SaveAndQuit);
+        pauseMenu = new PauseMenu(Game, ReturnToMainMenu);
         previousKeys = Keyboard.GetState();
 
         GameProgress saved = GameSession.Progress;
-        LoadWorldLevel(saved?.Level ?? currentLevel);
+        int startLevel = currentLevel;
+        if (saved != null) startLevel = saved.Level;
+        LoadWorldLevel(startLevel);
         if (saved != null) RestoreProgress(saved);
         GameSession.Capture = TakeProgress;
         soundManager = new SoundManager();
@@ -241,10 +270,11 @@ public sealed class GameplayScreen : GameScreen
     public override void UnloadContent()
     {
         GameSession.Capture = null;
-        pauseMenu?.Close();
+        if (pauseMenu != null) pauseMenu.Close();
         SetUIZoom(oldZoom);
-        gameplayUI?.RemoveFromRoot();
-        gameplayDebugUI?.RemoveFromRoot();
+        if (gameplayUI != null) gameplayUI.RemoveFromRoot();
+        if (gameOverScreen != null) gameOverScreen.RemoveFromRoot();
+        if (gameplayDebugUI != null) gameplayDebugUI.RemoveFromRoot();
     }
 
     public override void Draw(GameTime gameTime)
@@ -494,6 +524,7 @@ public sealed class GameplayScreen : GameScreen
         if (player.IsDead)
         {
             soundManager.Play(SfxId.PlayerDeath);
+            GameSession.ClearState(); // save file stays, save state is gone
             return;
         }
 
@@ -535,13 +566,13 @@ public sealed class GameplayScreen : GameScreen
     private GameProgress TakeProgress()
     {
         List<EntityProgress> enemies = new List<EntityProgress>();
-        foreach (Enemy enemy in entities.OfType<Enemy>())
+        foreach (Enemy enemy in FindEnemies())
         {
             if (!enemy.IsDead) enemies.Add(enemy.GetProgress());
         }
 
         List<EntityProgress> chests = new List<EntityProgress>();
-        foreach (Chest chest in entities.OfType<Chest>())
+        foreach (Chest chest in FindChests())
         {
             chests.Add(chest.GetProgress());
         }
@@ -576,7 +607,7 @@ public sealed class GameplayScreen : GameScreen
 
     private void RestoreChests(List<EntityProgress> saved)
     {
-        List<Chest> chests = entities.OfType<Chest>().ToList();
+        List<Chest> chests = FindChests();
         for (int i = 0; i < chests.Count && i < saved.Count; i++)
         {
             chests[i].SetProgress(saved[i]);
@@ -586,7 +617,7 @@ public sealed class GameplayScreen : GameScreen
     // enemies that were already killed are not in the save, so remove the extra ones
     private void RestoreEnemies(List<EntityProgress> saved)
     {
-        List<Enemy> enemies = entities.OfType<Enemy>().ToList();
+        List<Enemy> enemies = FindEnemies();
         for (int i = 0; i < enemies.Count; i++)
         {
             if (i < saved.Count)
@@ -601,7 +632,30 @@ public sealed class GameplayScreen : GameScreen
         }
     }
 
-    private void SaveAndQuit()
+    // only the enemies from the entity list
+    private List<Enemy> FindEnemies()
+    {
+        List<Enemy> found = new List<Enemy>();
+        foreach (Entity entity in entities)
+        {
+            if (entity is Enemy enemy) found.Add(enemy);
+        }
+        return found;
+    }
+
+    // only the chests from the entity list
+    private List<Chest> FindChests()
+    {
+        List<Chest> found = new List<Chest>();
+        foreach (Entity entity in entities)
+        {
+            if (entity is Chest chest) found.Add(chest);
+        }
+        return found;
+    }
+
+    // Game1 connects OnSaveAndQuit to "go to the main menu"
+    private void ReturnToMainMenu()
     {
         if (OnSaveAndQuit != null) OnSaveAndQuit();
     }
@@ -668,5 +722,74 @@ public class GameplayUI : Panel
     {
         _hpBar.Update();
         _xpBar.Update();
+    }
+}
+
+// The GAME OVER screen: a black screen with blinking red text.
+// Same idea as the pause panel in the MonoGame Gum tutorial:
+// a Panel that fills the screen, added with AddToRoot() and hidden until needed.
+public class GameOverScreen : Panel
+{
+    private const float DelayTime = 0.2f; // wait after the death animation
+    private const float ShowTime = 3.5f;  // how long GAME OVER stays
+
+    private readonly TextRuntime title;
+    private readonly SoundEffect failSound;
+    private float time;
+
+    public bool IsFinished { get { return time >= DelayTime + ShowTime; } }
+
+    public GameOverScreen(SoundEffect sound)
+    {
+        failSound = sound;
+        Dock(Gum.Wireframe.Dock.Fill);
+
+        ColoredRectangleRuntime background = new ColoredRectangleRuntime();
+        background.WidthUnits = DimensionUnitType.RelativeToParent;
+        background.HeightUnits = DimensionUnitType.RelativeToParent;
+        background.Width = 0f;
+        background.Height = 0f;
+        background.Color = Color.Black;
+        Visual.AddChild(background);
+
+        title = new TextRuntime();
+        title.UseCustomFont = true;
+        title.CustomFontFile = MenuUI.FontPath;
+        title.FontScale = 2f;
+        title.Text = "GAME OVER";
+        title.Color = Color.Red;
+        title.XUnits = GeneralUnitType.PixelsFromMiddle;
+        title.YUnits = GeneralUnitType.PixelsFromMiddle;
+        title.XOrigin = HorizontalAlignment.Center;
+        title.YOrigin = VerticalAlignment.Center;
+        Visual.AddChild(title);
+
+        IsVisible = false; // shown only after the death animation
+    }
+
+    // the quiet gaps in Failure5.wav, in seconds from the start of the sound
+    private bool IsBetweenNotes(float soundTime)
+    {
+        if (soundTime >= 0.45f && soundTime < 0.65f) return true;
+        if (soundTime >= 0.90f && soundTime < 1.00f) return true;
+        if (soundTime >= 1.45f && soundTime < 1.70f) return true;
+        return false;
+    }
+
+    // call every frame once the death animation is finished
+    public void Update(float seconds)
+    {
+        time += seconds;
+        if (time < DelayTime) return;
+
+        // runs only once, on the frame GAME OVER appears
+        if (!IsVisible)
+        {
+            IsVisible = true;
+            if (GameSession.SfxEnabled) failSound.Play();
+        }
+
+        // the text is on while a note plays and off between notes
+        title.Visible = !IsBetweenNotes(time - DelayTime);
     }
 }

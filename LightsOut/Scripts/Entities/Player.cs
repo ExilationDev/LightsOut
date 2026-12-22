@@ -7,6 +7,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using MonoGame.Extended.Animations;
 using MonoGame.Extended.Graphics;
 using MonoGame.Extended.Input;
 using nkast.Aether.Physics2D.Dynamics;
@@ -55,6 +56,7 @@ public class Player : Entity
         }
     }
     public bool IsDead { get { return PlayerHealth <= 0; } }
+    public bool DeathAnimationFinished { get; private set; }
     public int PlayerLevel { get; set; }
     public float PlayerXP { get; set; }
     public float PlayerSpeed { get { return entitySpeed; } }
@@ -281,7 +283,7 @@ public class Player : Entity
     {
         if (IsDead)
         {
-            if (animatedSprite.CurrentAnimation != "death") animatedSprite.SetAnimation("death");
+            if (animatedSprite.CurrentAnimation != "death") StartDeathAnimation();
             return;
         }
         bool isMoving = inputMovement.LengthSquared() > 0;
@@ -300,6 +302,19 @@ public class Player : Entity
             currentAnimation = nextAnimation;
             animatedSprite.SetAnimation(nextAnimation);
         }
+    }
+
+    // plays the death animation one time and waits for it to end
+    private void StartDeathAnimation()
+    {
+        IAnimationController controller = animatedSprite.SetAnimation("death");
+        controller.IsLooping = false;
+        controller.OnAnimationEvent += OnDeathAnimationEvent;
+    }
+
+    private void OnDeathAnimationEvent(IAnimationController sender, AnimationEventTrigger trigger)
+    {
+        if (trigger == AnimationEventTrigger.AnimationCompleted) DeathAnimationFinished = true;
     }
 
     private Color GetDrawColor()

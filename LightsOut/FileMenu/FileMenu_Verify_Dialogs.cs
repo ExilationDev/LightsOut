@@ -61,10 +61,21 @@ public class NewSaveDialog : Dialog
     // digits only; backspace on an empty seed goes back
     public override void Typed(char letter)
     {
-        if (letter == '\b' && _seed == "") if (Back != null) Back();
-        else if (Field != 0) return;
-        else if (letter == '\b') _seed = _seed.Substring(0, _seed.Length - 1);
-        else if (char.IsAsciiDigit(letter) && _seed.Length < MaxSeedLength) _seed += letter;
+        if (letter == Backspace)
+        {
+            if (_seed == "") GoBack();
+            else if (Field == 0) _seed = _seed.Substring(0, _seed.Length - 1);
+        }
+        else if (Field == 0 && char.IsAsciiDigit(letter) && _seed.Length < MaxSeedLength)
+        {
+            _seed += letter;
+        }
+    }
+
+    // holding only erases, it never goes back
+    protected override void BackspaceHeld()
+    {
+        if (_seed != "") Typed(Backspace);
     }
 
     protected override void Enter()
@@ -75,13 +86,19 @@ public class NewSaveDialog : Dialog
 
     protected override void Show()
     {
-        _seedRow.Text = "Seed : " + (Field == 0 ? _seed + "_" : _seed != "" ? _seed : "random");
+        if (Field == 0) _seedRow.Text = "Seed : " + _seed + "_";
+        else if (_seed != "") _seedRow.Text = "Seed : " + _seed;
+        else _seedRow.Text = "Seed : random";
+
         _difficultyRow.Text = "Difficulty : " + _difficulty;
     }
 
     private void Confirm()
     {
-        int seed = _seed == "" ? Random.Shared.Next(1, 1000000000) : int.Parse(_seed);
+        int seed;
+        if (_seed == "") seed = Random.Shared.Next(1, 1000000000);
+        else seed = int.Parse(_seed);
+
         Create(seed, _difficulty);
     }
 }
@@ -272,6 +289,11 @@ public class RenameDialog : Dialog
         _invalid.Text = "";
     }
 
+    protected override void BackspaceHeld()
+    {
+        Typed(Backspace);
+    }
+
     protected override void Enter()
     {
         if (Field == NameRow) Confirm();
@@ -281,7 +303,8 @@ public class RenameDialog : Dialog
     protected override void Show()
     {
         _oldText.Text = "Old : " + _oldName;
-        _nameRow.Text = "New : " + (Field == NameRow ? _typed + "_" : _typed);
+        _nameRow.Text = "New : " + _typed;
+        if (Field == NameRow) _nameRow.Text = "New : " + _typed + "_";
     }
 
     private void Confirm()
