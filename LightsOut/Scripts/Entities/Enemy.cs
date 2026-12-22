@@ -1,3 +1,4 @@
+using System;
 using LightsOut.Scripts.Effects;
 using LightsOut.Scripts.Pathfinding;
 using LightsOut.Scripts.Physics;
@@ -12,9 +13,17 @@ namespace LightsOut.Scripts.Entities;
 
 public class Enemy : Entity
 {
+    public event Action? IsKilled;
     private readonly EnemyPathAgent enemyPathAgent;
     private Vector2 inputMovement;
     private Vector2 prevMovement;
+
+    public bool IsStunned => stunTimer > 0f;
+    public bool IsDead { get; private set; }
+    private float stunTimer;
+    private float hitFlashTimer;
+    private bool destroyed;
+    private int worldLevel;
 
     public Vector2 Position { get => entityPosition; set => entityPosition = value; }
     public Vector2 InputMovement { get => inputMovement; set => inputMovement = value; }
@@ -24,7 +33,7 @@ public class Enemy : Entity
 
     public EnemyPhysicsController enemyPhysicsController;
 
-    public Enemy(World world, PathfindingGrid pathfindingGrid, Entity target)
+    public Enemy(World world, PathfindingGrid pathfindingGrid, Entity target, int worldLevel)
     {
         Target = target;
         enemyPathAgent = new EnemyPathAgent(pathfindingGrid);
@@ -33,6 +42,7 @@ public class Enemy : Entity
 
         StateMachine = new StateMachine(this);
         StateMachine.Initialize(new IdleState());
+        this.worldLevel = worldLevel;
     }
 
     public override void LoadContent(ContentManager content, (EntityData entityData, AnimatedSprite animatedSprite) data)
@@ -40,9 +50,9 @@ public class Enemy : Entity
         entityData = data.entityData;
         enemyPhysicsController.SetEntityData(entityData);
 
-        entityHealth = data.entityData.Health;
+        entityHealth = data.entityData.Health + (1 * worldLevel - 1);
         entitySpeed = data.entityData.Speed;
-        entityDamage = data.entityData.AttackDamage;
+        entityDamage = data.entityData.AttackDamage + (5 * worldLevel - 1);
         animatedSprite = data.animatedSprite;
 
         prevMovement = new Vector2(0, 1);
@@ -50,12 +60,28 @@ public class Enemy : Entity
 
     public override void Update(GameTime gameTime)
     {
+        if (IsDead) return;
+
+        float dt = (float)gameTime.ElapsedGameTime.TotalSeconds;
+
+        if (hitFlashTimer > 0f)
+            hitFlashTimer = MathF.Max(0f, hitFlashTimer - dt);
+
+        if (stunTimer > 0f)
+        {
+            stunTimer = MathF.Max(0f, stunTimer - dt);
+            enemyPhysicsController.ApplyVelocity(Vector2.Zero, 0f);
+            return;
+        }
+
         enemyPhysicsController.ApplyVelocity(NormalizeSafe(inputMovement), entitySpeed * 16 * (StateMachine.CurrentState is JumpAttackState ? 2f : 1f));
         if (inputMovement.LengthSquared() > 0) prevMovement = inputMovement;
     }
 
     public override void PostPhysicsUpdate(GameTime gameTime)
     {
+        if (IsDead) return;
+
         entityPosition = enemyPhysicsController.PixelPosition;
         enemyPhysicsController.UpdatePush(gameTime);
 
@@ -68,6 +94,7 @@ public class Enemy : Entity
     {
         float entityFeetY = entityPosition.Y + animatedSprite.TextureRegion.Height;
         animatedSprite.Depth = DepthHelper.GetYSortDepth(entityFeetY);
+        animatedSprite.Color = hitFlashTimer > 0f ? Color.OrangeRed : Color.White;
         spriteBatch.Draw(animatedSprite, entityPosition);
     }
 
@@ -128,6 +155,30 @@ public class Enemy : Entity
             AttackType.Jump => new JumpAttackState(),
             _ => new AttackState()
         };
+    }
+
+    public void TakeDamage(float amount, float stunDuration = 0.25f)
+    {
+        StateMachine.ChangeState(new IdleState());
+        entityHealth -= amount;
+        stunTimer = MathF.Max(stunTimer, stunDuration);
+        hitFlashTimer = 0.1f;
+
+        if (entityHealth == 0) { // is dead
+            IsDead = true;
+            enemyPhysicsController.Body.Enabled = false;
+            IsKilled?.Invoke();
+        }
+    }
+
+    public void Destroy(World world)
+    {
+        if (destroyed) return;
+
+        destroyed = true;
+
+        if (enemyPhysicsController?.Body != null) world.Remove(enemyPhysicsController.Body);
+        IsKilled = null;
     }
 
     Vector2 NormalizeSafe(Vector2 pos)

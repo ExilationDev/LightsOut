@@ -43,7 +43,9 @@ public sealed class GameplayScreen : GameScreen
     // camera go brr
     private OrthographicCamera camera;
     private CameraShake cameraShake;
+    private float hitstopTimer;
 
+    private MouseState previousMouse;
     private BoxingViewportAdapter viewportAdapter;
     private RenderTarget2D renderTarget;
     private Vector2 cameraPos;
@@ -97,8 +99,13 @@ public sealed class GameplayScreen : GameScreen
 
     public override void LoadContent()
     {
+        previousMouse = Mouse.GetState();
+        viewportAdapter.Reset();
+
         entityDataManager = new EntityDataManager(Content);
         renderTarget = new RenderTarget2D(GraphicsDevice, fixedWidth + 2, fixedHeight + 2);
+
+        LoadWorldLevel(currentLevel);
 
         // TODO: work pls
         gameplayUI = new GameplayUI();
@@ -140,6 +147,11 @@ public sealed class GameplayScreen : GameScreen
             else pauseMenu.Open();
         }
 
+        MouseState mouse = Mouse.GetState();
+        bool attackPressed = mouse.LeftButton == ButtonState.Pressed
+                             && previousMouse.LeftButton == ButtonState.Released;
+        previousMouse = mouse;
+
         if (pauseMenu.IsOpen)
         {
             pauseMenu.Update(dt);
@@ -147,28 +159,41 @@ public sealed class GameplayScreen : GameScreen
             return;
         }
 
-        PerfStats.Ai.Begin();
-        // update entities lol
-        player.Update(gameTime);
-        foreach (Entity entity in entities)
+        if (hitstopTimer > 0f)
         {
-            entity.Update(gameTime);
+            hitstopTimer = MathF.Max(0f, hitstopTimer - dt);
         }
-        PerfStats.Ai.End();
-
-        world.Step(dt);
-
-        PerfStats.Physics.Begin();
-        // now update their physics and stuff necessary after a frame update
-        player.PostPhysicsUpdate(gameTime);
-        foreach (Entity entity in entities)
+        else
         {
-            entity.PostPhysicsUpdate(gameTime);
-        }
-        PerfStats.Physics.End();
+            PerfStats.Ai.Begin();
+            player.Update(gameTime);
+            if (attackPressed)
+            {
+                player.TryAttack(GetMouseWorldPosition(mouse));
+            }
+            foreach (Entity entity in entities)
+            {
+                entity.Update(gameTime);
+            }
+            PerfStats.Ai.End();
 
-        PerfStats.Bodies = world.BodyList.Count;
-        PerfStats.Contacts = world.ContactCount;
+            world.Step(dt);
+
+            PerfStats.Physics.Begin();
+            player.PostPhysicsUpdate(gameTime);
+            foreach (Entity entity in entities)
+            {
+                entity.PostPhysicsUpdate(gameTime);
+            }
+            PerfStats.Physics.End();
+
+            PerfStats.Bodies = world.BodyList.Count;
+            PerfStats.Contacts = world.ContactCount;
+        }
+
+        if (hitstopTimer <= 0f) {
+            RemoveDestroyedEntities();
+        }
 
         PerfStats.EndUpdate();
 
@@ -190,9 +215,18 @@ public sealed class GameplayScreen : GameScreen
         camera.LookAt(roundedPos + cameraShake.Offset);
         // Debug.WriteLine(camera.Position);
         // Debug.WriteLine(player.PlayerPosition);
+        float xpGoal = 100 + 50 * player.PlayerLevel;
+        if (player.PlayerXP >= xpGoal)
+        {
+            player.PlayerLevel++;
+            player.PlayerXP -= xpGoal;
+            player.MaxHealth = player.MaxHealth + 15;
+            player.PlayerHealth = player.MaxHealth;
+        }
 
         gameplayUI.Update(gameTime);
         gameplayUI.SetHealth(player.PlayerHealth, player.MaxHealth);
+        gameplayUI.SetXp(player.PlayerXP, xpGoal);
 
         UpdateDebugUI(gameTime);
 
@@ -288,12 +322,14 @@ public sealed class GameplayScreen : GameScreen
                     case DungeonTile.Chest:
                         Chest chest = new Chest(world);
                         chest.interactablePhysicsController.Teleport(worldPos);
+                        chest.IsInteracted += () => player.PlayerXP += 50;
                         entities.Add(chest);
                         break;
 
                     case DungeonTile.Enemy:
-                        Enemy enemy = new Enemy(world, pathfindingGrid, player);
+                        Enemy enemy = new Enemy(world, pathfindingGrid, player, currentLevel);
                         enemy.enemyPhysicsController.Teleport(worldPos);
+                        enemy.IsKilled += () => player.PlayerXP += 20;
                         entities.Add(enemy);
                         break;
 
@@ -348,7 +384,13 @@ public sealed class GameplayScreen : GameScreen
             player.Damaged += () => {
                 if (!player.IsDead) cameraShake.AddTrauma(0.65f);
             };
+            player.Attacked += () =>
+            {
+                TriggerHitstop(0.075f);
+                cameraShake.AddTrauma(0.65f);
+            };
             player.LoadContent(Content, entityDataManager.CreateEntityVisuals("sprites/data/entities/jessiee", "idle_back"));
+            player.LoadSlashContent(entityDataManager.CreateEntityVisuals("sprites/data/effects/slash", "slash").Sprite);
         }
         else
         {
@@ -443,6 +485,36 @@ public sealed class GameplayScreen : GameScreen
                 0f
             );
     }
+
+    private Vector2 GetMouseWorldPosition(MouseState mouse)
+    {
+        Viewport vp = GraphicsDevice.Viewport;
+        if (vp.Width <= 0)
+            return cameraPos;
+
+        float scale = (float)vp.Width / fixedWidth;
+        Vector2 mouseInViewport = new Vector2(mouse.X - vp.X, mouse.Y - vp.Y);
+        Vector2 mouseVirtual = mouseInViewport / scale;
+
+        return (mouseVirtual - new Vector2(fixedWidth * 0.5f, fixedHeight * 0.5f)) / camera.Zoom + cameraPos;
+    }
+
+    private void TriggerHitstop(float duration)
+    {
+        hitstopTimer = MathF.Max(hitstopTimer, duration);
+    }
+
+    private void RemoveDestroyedEntities()
+    {
+        for (int i = entities.Count - 1; i >= 0; i--)
+        {
+            if (entities[i] is Enemy { IsDead: true } enemy)
+            {
+                enemy.Destroy(world);
+                entities.RemoveAt(i);
+            }
+        }
+    }
 }
 
 public class FixedViewportAdapter : ViewportAdapter
@@ -503,7 +575,7 @@ public class GameplayUI : Panel
             prefix: "HP",
             fillColor: Color.Red,
             labelAlignment: HorizontalAlignment.Right,
-            height: 18f,
+            height: 6f,
             maxValue: maxHp,
             initialValue: initialHp);
 
@@ -511,7 +583,7 @@ public class GameplayUI : Panel
             prefix: "XP",
             fillColor: new Color(0, 150, 255),
             labelAlignment: HorizontalAlignment.Left,
-            height: 18f,
+            height: 6f,
             maxValue: maxXp,
             initialValue: initialXp);
 

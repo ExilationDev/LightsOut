@@ -37,6 +37,8 @@
 		<ProjectReference Include="..\MonoGameLibrary\MonoGameLibrary.csproj" />
 	</ItemGroup>
 	<ItemGroup>
+		<Folder Include="Content\sfx\" />
+		<Folder Include="Content\sprites\data\effects\" />
 		<Folder Include="NewFolder\" />
 	</ItemGroup>
 	<ItemGroup>

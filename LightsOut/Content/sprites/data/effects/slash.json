@@ -1,0 +1,35 @@
+{
+    "name": "slash",
+    "spriteAtlas": "sprites/data/effects/slash_atlas",
+    "animations": {
+        "slash": {
+            "isLooping": false,
+            "frames": [
+                {
+                    "region": "slash_003",
+                    "duration": 0.05
+                },
+                {
+                    "region": "slash_004",
+                    "duration": 0.05
+                },
+                {
+                    "region": "slash_005",
+                    "duration": 0.08
+                },
+                {
+                    "region": "slash_002",
+                    "duration": 0.08
+                },
+                {
+                    "region": "slash_001",
+                    "duration": 0.08
+                },
+                {
+                    "region": "slash_006",
+                    "duration": 1
+                }
+            ]
+        }
+    }
+}
