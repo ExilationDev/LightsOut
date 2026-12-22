@@ -184,14 +184,18 @@ public class Player : Entity
         if (IsDead) return;
 
         // damage
-        if (other.Body?.Tag is EntityData data)
-        {
-            PlayerHealth -= data.AttackDamage;
-            System.Diagnostics.Debug.WriteLine(entityHealth);
-            hitFlashTimer = HitFlashDuration;
-            blinkTimer = 0f;
-            if (Damaged != null) Damaged();
-        }
+        Body? enemyBody = other.Body;
+        if (enemyBody is null)
+            return;
+
+        Enemy? target = FindEnemyByBody(enemyBody);
+        if (target is null)
+            return;
+
+        PlayerHealth -= target.entityDamage;
+        hitFlashTimer = HitFlashDuration;
+        blinkTimer = 0f;
+        if (Damaged != null) Damaged();
     }
 
     public bool TryAttack(Vector2 worldPixels)

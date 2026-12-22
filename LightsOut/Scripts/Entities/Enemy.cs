@@ -50,9 +50,9 @@ public class Enemy : Entity
         entityData = data.entityData;
         enemyPhysicsController.SetEntityData(entityData);
 
-        entityHealth = data.entityData.Health + (1 * worldLevel - 1);
+        entityHealth = data.entityData.Health + (1 * (worldLevel - 1));
         entitySpeed = data.entityData.Speed;
-        entityDamage = data.entityData.AttackDamage + (5 * worldLevel - 1);
+        entityDamage = data.entityData.AttackDamage + (5 * (worldLevel - 1));
         animatedSprite = data.animatedSprite;
 
         prevMovement = new Vector2(0, 1);
