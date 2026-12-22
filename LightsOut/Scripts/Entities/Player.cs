@@ -164,6 +164,98 @@ public class Player : Entity
         playerPhysicsController.Teleport(entityPosition / PixelsPerTile);
     }
 
+<<<<<<< Updated upstream
+=======
+    private void CheckKeyboardInput()
+    {
+        float speed = entitySpeed;
+
+        if (inputMovement.LengthSquared() > 0) prevMovement = inputMovement;
+        inputMovement = new Vector2(
+            (keyboardState.IsKeyDown(Keys.A) || keyboardState.IsKeyDown(Keys.Left) ? -1 : 0) +
+            (keyboardState.IsKeyDown(Keys.D) || keyboardState.IsKeyDown(Keys.Right) ? 1 : 0),
+            (keyboardState.IsKeyDown(Keys.W) || keyboardState.IsKeyDown(Keys.Up) ? -1 : 0) +
+            (keyboardState.IsKeyDown(Keys.S) || keyboardState.IsKeyDown(Keys.Down) ? 1 : 0)
+        );
+
+        // entityPosition += NormalizeSafe(inputMovement) * speed;
+        playerPhysicsController.ApplyVelocity(NormalizeSafe(inputMovement), speed * 16);
+    }
+
+    static Vector2 NormalizeSafe(Vector2 pos)
+    {
+        // this is to prevent NaN values
+        if (pos == Vector2.Zero) return Vector2.Zero;
+        pos.Normalize();
+        return pos;
+    }
+
+    private void OnDamaged(Fixture other)
+    {
+        if (IsDead) return;
+
+        // damage
+        Body? enemyBody = other.Body;
+        if (enemyBody is null)
+            return;
+
+        Enemy? target = FindEnemyByBody(enemyBody);
+        if (target is null)
+            return;
+
+        PlayerHealth -= target.entityDamage;
+        hitFlashTimer = HitFlashDuration;
+        blinkTimer = 0f;
+        if (Damaged != null) Damaged();
+    }
+
+    public bool TryAttack(Vector2 worldPixels)
+    {
+        if (IsDead || !playerAttackController.TryAttack(playerPhysicsController.ColliderCenterPixels, worldPixels)) return false;
+
+        slashAngle = playerAttackController.AimAngle;
+        slashDirection = playerAttackController.AimDirection;
+
+        if (slashSprite != null)
+        {
+            slashSprite.Effect = slashDirection.X < 0f
+                ? SpriteEffects.FlipVertically
+                : SpriteEffects.None;
+
+            isSlashPlaying = true;
+            slashSprite.SetAnimation("slash");
+        }
+
+        return true;
+    }
+
+    public void OnAttack(Fixture other, Vector2 attackDirection)
+    {
+        Body? enemyBody = other.Body;
+        if (enemyBody is null)
+            return;
+
+        Enemy? target = FindEnemyByBody(enemyBody);
+        if (target is null)
+            return;
+
+        target.TakeDamage(entityDamage);
+        target.enemyPhysicsController.Push(attackDirection, 300f);
+        if (Attacked != null) Attacked();
+    }
+
+    private Enemy? FindEnemyByBody(Body body)
+    {
+        for (int i = 0; i < worldEntities.Count; i++)
+        {
+            if (worldEntities[i] is Enemy enemy && enemy.enemyPhysicsController.Body == body)
+                return enemy;
+        }
+
+        return null;
+    }
+
+>>>>>>> Stashed changes
     public void RebuildPhysics(World newWorld)
     {
         if (playerPhysicsController != null)
