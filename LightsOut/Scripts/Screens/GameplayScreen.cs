@@ -107,6 +107,7 @@ public sealed class GameplayScreen : GameScreen
         LoadWorldLevel(currentLevel);
 
         // TODO: work pls
+        // yay it works
         gameplayUI = new GameplayUI(150, 150, 100 + 50 * player.PlayerLevel, 0);
         gameplayUI.AddToRoot();
 
@@ -212,7 +213,7 @@ public sealed class GameplayScreen : GameScreen
         {
             player.PlayerLevel++;
             player.PlayerXP -= xpGoal;
-            player.MaxHealth = player.MaxHealth + 15 * player.PlayerLevel;
+            player.MaxHealth = player.MaxHealth + 15;
             player.PlayerHealth = player.MaxHealth;
         }
 
@@ -313,7 +314,7 @@ public sealed class GameplayScreen : GameScreen
                         break;
 
                     case DungeonTile.Enemy:
-                        Enemy enemy = new Enemy(world, pathfindingGrid, player);
+                        Enemy enemy = new Enemy(world, pathfindingGrid, player, currentLevel);
                         enemy.enemyPhysicsController.Teleport(worldPos);
                         enemy.IsKilled += () => player.PlayerXP += 20;
                         entities.Add(enemy);
@@ -376,6 +377,7 @@ public sealed class GameplayScreen : GameScreen
                 cameraShake.AddTrauma(0.65f);
             };
             player.LoadContent(Content, entityDataManager.CreateEntityVisuals("sprites/data/entities/jessiee", "idle_back"));
+            player.LoadSlashContent(entityDataManager.CreateEntityVisuals("sprites/data/effects/slash", "slash").Sprite);
         }
         else
         {
