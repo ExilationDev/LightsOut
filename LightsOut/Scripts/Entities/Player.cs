@@ -70,6 +70,7 @@ public class Player : Entity
         entityMaxHealth = data.entityData.Health;
         entityHealth = data.entityData.Health;
         entitySpeed = data.entityData.Speed;
+        entityDamage = data.entityData.AttackDamage;
         animatedSprite = data.animatedSprite;
 
         prevMovement = new Vector2(0, 1);

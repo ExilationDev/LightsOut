@@ -37,7 +37,6 @@ public class PauseMenu
             _current = null;
             _game.Window.TextInput -= OnTyped;
             _ui?.Close();   // don't leave an empty black panel on screen
-            _game.IsMouseVisible = false;
         }
     }
 
@@ -67,7 +66,6 @@ public class PauseMenu
         _current = null;
         _game.Window.TextInput -= OnTyped;
         _ui.Close();
-        _game.IsMouseVisible = false;
     }
 
     public void Update(float seconds)

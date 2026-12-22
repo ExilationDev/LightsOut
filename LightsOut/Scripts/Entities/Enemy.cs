@@ -13,13 +13,16 @@ namespace LightsOut.Scripts.Entities;
 
 public class Enemy : Entity
 {
+    public event Action? IsKilled;
     private readonly EnemyPathAgent enemyPathAgent;
     private Vector2 inputMovement;
     private Vector2 prevMovement;
 
     public bool IsStunned => stunTimer > 0f;
+    public bool IsDead { get; private set; }
     private float stunTimer;
     private float hitFlashTimer;
+    private bool destroyed;
 
     public Vector2 Position { get => entityPosition; set => entityPosition = value; }
     public Vector2 InputMovement { get => inputMovement; set => inputMovement = value; }
@@ -55,6 +58,8 @@ public class Enemy : Entity
 
     public override void Update(GameTime gameTime)
     {
+        if (IsDead) return;
+
         float dt = (float)gameTime.ElapsedGameTime.TotalSeconds;
 
         if (hitFlashTimer > 0f)
@@ -73,6 +78,8 @@ public class Enemy : Entity
 
     public override void PostPhysicsUpdate(GameTime gameTime)
     {
+        if (IsDead) return;
+
         entityPosition = enemyPhysicsController.PixelPosition;
         enemyPhysicsController.UpdatePush(gameTime);
 
@@ -135,7 +142,6 @@ public class Enemy : Entity
 
     public IEnemyState CreateAttackState()
     {
-        if (IsStunned) return new IdleState();
         return entityData.AttackType switch
         {
             AttackType.Jump => new JumpAttackState(),
@@ -143,13 +149,28 @@ public class Enemy : Entity
         };
     }
 
-    public void TakeDamage(float amount, float stunDuration = 0.5f)
+    public void TakeDamage(float amount, float stunDuration = 0.25f)
     {
+        StateMachine.ChangeState(new IdleState());
         entityHealth -= amount;
         stunTimer = MathF.Max(stunTimer, stunDuration);
         hitFlashTimer = 0.1f;
 
-        if (entityHealth == 0) { } // is dead
+        if (entityHealth == 0) { // is dead
+            IsDead = true;
+            enemyPhysicsController.Body.Enabled = false;
+            IsKilled?.Invoke();
+        }
+    }
+
+    public void Destroy(World world)
+    {
+        if (destroyed) return;
+
+        destroyed = true;
+
+        if (enemyPhysicsController?.Body != null) world.Remove(enemyPhysicsController.Body);
+        IsKilled = null;
     }
 
     Vector2 NormalizeSafe(Vector2 pos)

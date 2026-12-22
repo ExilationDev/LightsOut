@@ -104,8 +104,10 @@ public sealed class GameplayScreen : GameScreen
         entityDataManager = new EntityDataManager(Content);
         renderTarget = new RenderTarget2D(GraphicsDevice, fixedWidth + 2, fixedHeight + 2);
 
+        LoadWorldLevel(currentLevel);
+
         // TODO: work pls
-        gameplayUI = new GameplayUI(fixedWidth, fixedHeight);
+        gameplayUI = new GameplayUI(150, 150, 100 + 50 * player.PlayerLevel, 0);
         gameplayUI.AddToRoot();
 
         gameplayDebugUI = new GameplayDebugUI();
@@ -113,8 +115,6 @@ public sealed class GameplayScreen : GameScreen
 
         pauseMenu = new PauseMenu(Game, () => OnSaveAndQuit?.Invoke());
         previousKeys = Keyboard.GetState();
-
-        LoadWorldLevel(currentLevel);
     }
 
     // what the heck does this even do
@@ -183,6 +183,10 @@ public sealed class GameplayScreen : GameScreen
             PerfStats.Contacts = world.ContactCount;
         }
 
+        if (hitstopTimer <= 0f) {
+            RemoveDestroyedEntities();
+        }
+
         PerfStats.EndUpdate();
 
         float t = 1f - MathF.Exp(-10f * dt); // amount w/ delta time
@@ -207,7 +211,7 @@ public sealed class GameplayScreen : GameScreen
         if (player.PlayerXP >= xpGoal)
         {
             player.PlayerLevel++;
-            player.PlayerXP = 0;
+            player.PlayerXP -= xpGoal;
             player.MaxHealth = player.MaxHealth + 15 * player.PlayerLevel;
             player.PlayerHealth = player.MaxHealth;
         }
@@ -311,6 +315,7 @@ public sealed class GameplayScreen : GameScreen
                     case DungeonTile.Enemy:
                         Enemy enemy = new Enemy(world, pathfindingGrid, player);
                         enemy.enemyPhysicsController.Teleport(worldPos);
+                        enemy.IsKilled += () => player.PlayerXP += 20;
                         entities.Add(enemy);
                         break;
 
@@ -425,6 +430,18 @@ public sealed class GameplayScreen : GameScreen
     {
         hitstopTimer = MathF.Max(hitstopTimer, duration);
     }
+
+    private void RemoveDestroyedEntities()
+    {
+        for (int i = entities.Count - 1; i >= 0; i--)
+        {
+            if (entities[i] is Enemy { IsDead: true } enemy)
+            {
+                enemy.Destroy(world);
+                entities.RemoveAt(i);
+            }
+        }
+    }
 }
 
 public class FixedViewportAdapter : ViewportAdapter
@@ -485,7 +502,7 @@ public class GameplayUI : Panel
             prefix: "HP",
             fillColor: Color.Red,
             labelAlignment: HorizontalAlignment.Right,
-            height: 18f,
+            height: 6f,
             maxValue: maxHp,
             initialValue: initialHp);
 
@@ -493,7 +510,7 @@ public class GameplayUI : Panel
             prefix: "XP",
             fillColor: new Color(0, 150, 255),
             labelAlignment: HorizontalAlignment.Left,
-            height: 18f,
+            height: 6f,
             maxValue: maxXp,
             initialValue: initialXp);
 
