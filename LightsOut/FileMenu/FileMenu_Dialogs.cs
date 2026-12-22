@@ -18,6 +18,8 @@ public class Dialog
     private const int BarHeight = 16;
     private const int MessageX = 16;
     private const int MessageStartY = 8;
+    private const float RepeatDelay = 0.4f;  // hold this long before Backspace repeats
+    private const float RepeatRate = 0.05f;  // then erase one letter this often
 
     protected readonly MenuUI Ui;
     protected readonly ContainerRuntime Layer;
@@ -30,6 +32,8 @@ public class Dialog
     private readonly TextRuntime _message;
     private KeyboardState _keys;
     private Vector2 _lastMouse;
+    private bool _holdingBackspace;
+    private float _repeatTimer;
 
     public string Message
     {
@@ -76,6 +80,7 @@ public class Dialog
         Active = false;
         _lastMouse = Ui.MousePoint;
         _keys = Keyboard.GetState(); // so held keys don't count again
+        _holdingBackspace = false;
         Layer.Visible = true;
         Refresh(0);
     }
@@ -92,7 +97,7 @@ public class Dialog
         _keys = Keyboard.GetState();
 
         HandleMoveKeys(before);
-        if (JustPressed(Keys.Back, before)) Typed(Backspace);
+        HandleBackspace(before, seconds);
 
         if (JustPressed(Keys.Enter, before)) Enter();
         else Refresh(seconds);
@@ -103,29 +108,50 @@ public class Dialog
         return _keys.IsKeyDown(key) && before.IsKeyUp(key);
     }
 
+    // press = once, hold = repeat
+    private void HandleBackspace(KeyboardState before, float seconds)
+    {
+        if (JustPressed(Keys.Back, before))
+        {
+            _holdingBackspace = true;
+            _repeatTimer = RepeatDelay;
+            Typed(Backspace);
+        }
+        else if (_keys.IsKeyUp(Keys.Back))
+        {
+            _holdingBackspace = false;
+        }
+        else if (_holdingBackspace)
+        {
+            _repeatTimer -= seconds;
+            if (_repeatTimer <= 0)
+            {
+                _repeatTimer = RepeatRate;
+                BackspaceHeld();
+            }
+        }
+    }
+
     private void HandleMoveKeys(KeyboardState before)
     {
         if (JustPressed(Keys.Tab, before))
         {
-            Active = true;
-            Move(_keys.IsKeyDown(Keys.LeftShift) ? Backward : Forward);
+            if (_keys.IsKeyDown(Keys.LeftShift)) SelectNext(Backward);
+            else SelectNext(Forward);
         }
 
-        if (JustPressed(Keys.Down, before))
-        {
-            Active = true;
-            Move(Columns);
-        }
-
-        if (JustPressed(Keys.Up, before))
-        {
-            Active = true;
-            Move(-Columns);
-        }
+        if (JustPressed(Keys.Down, before)) SelectNext(Columns);
+        if (JustPressed(Keys.Up, before)) SelectNext(-Columns);
 
         bool rightWorked = JustPressed(Keys.Right, before) && Side(Forward);
         bool leftWorked = JustPressed(Keys.Left, before) && Side(Backward);
         if (rightWorked || leftWorked) Active = true;
+    }
+
+    private void SelectNext(int step)
+    {
+        Active = true;
+        Move(step);
     }
 
     // update texts then animate all buttons
@@ -155,6 +181,7 @@ public class Dialog
 
     // ------------------------------------------------------------ child dialogs override these
     public virtual void Typed(char letter) { }   // Backspace = '\b'
+    protected virtual void BackspaceHeld() { }   // only text boxes use this
 
     protected virtual void Enter()
     {

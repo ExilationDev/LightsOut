@@ -7,10 +7,10 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using MonoGame.Extended.Animations;
 using MonoGame.Extended.Graphics;
 using MonoGame.Extended.Input;
 using nkast.Aether.Physics2D.Dynamics;
-
 
 namespace LightsOut.Scripts.Entities;
 
@@ -41,28 +41,31 @@ public class Player : Entity
 
     public float MaxHealth
     {
-        get => entityMaxHealth;
+        get { return entityMaxHealth; }
         set
         {
             entityMaxHealth = value;
         }
     }
-    public float PlayerHealth {
-        get => entityHealth;
-        set {
+    public float PlayerHealth
+    {
+        get { return entityHealth; }
+        set
+        {
             entityHealth = MathF.Max(value, 0);
         }
     }
-    public bool IsDead => PlayerHealth <= 0;
+    public bool IsDead { get { return PlayerHealth <= 0; } }
+    public bool DeathAnimationFinished { get; private set; }
     public int PlayerLevel { get; set; }
     public float PlayerXP { get; set; }
-    public float PlayerSpeed { get => entitySpeed; }
-    public float PlayerDamage { get => entityDamage; set => entityDamage = value; }
-    public Vector2 PlayerPosition { get => entityPosition; }
-    public Vector2 InputMovement { get => inputMovement; }
-    public Vector2 PreviousMovement { get => prevMovement; }
-    public Vector2 PlayerVelocity { get => playerPhysicsController.PixelVelocity; }
-    public string AnimationState { get => animatedSprite.CurrentAnimation; }
+    public float PlayerSpeed { get { return entitySpeed; } }
+    public float PlayerDamage { get { return entityDamage; } set { entityDamage = value; } }
+    public Vector2 PlayerPosition { get { return entityPosition; } }
+    public Vector2 InputMovement { get { return inputMovement; } }
+    public Vector2 PreviousMovement { get { return prevMovement; } }
+    public Vector2 PlayerVelocity { get { return playerPhysicsController.PixelVelocity; } }
+    public string AnimationState { get { return animatedSprite.CurrentAnimation; } }
 
     public Player(World world, List<Entity> entities)
     {
@@ -146,22 +149,95 @@ public class Player : Entity
         if (isSlashPlaying && slashSprite != null) slashSprite.Update(gameTime);
     }
 
-    public override void Draw(SpriteBatch spriteBatch)
-    {
-        float entityFeetY = entityPosition.Y + animatedSprite.TextureRegion.Height;
-        animatedSprite.Depth = DepthHelper.GetYSortDepth(entityFeetY);
-        animatedSprite.Color = GetDrawColor();
-        spriteBatch.Draw(
-            animatedSprite,
-            entityPosition
-        );
-
-        DrawSlash(spriteBatch, animatedSprite.Depth);
-    }
     public override void SetProgress(EntityProgress progress)
     {
         base.SetProgress(progress);
         playerPhysicsController.Teleport(entityPosition / PixelsPerTile);
+    }
+
+    private void CheckKeyboardInput()
+    {
+        float speed = entitySpeed;
+
+        if (inputMovement.LengthSquared() > 0) prevMovement = inputMovement;
+        inputMovement = new Vector2(
+            (keyboardState.IsKeyDown(Keys.A) || keyboardState.IsKeyDown(Keys.Left) ? -1 : 0) +
+            (keyboardState.IsKeyDown(Keys.D) || keyboardState.IsKeyDown(Keys.Right) ? 1 : 0),
+            (keyboardState.IsKeyDown(Keys.W) || keyboardState.IsKeyDown(Keys.Up) ? -1 : 0) +
+            (keyboardState.IsKeyDown(Keys.S) || keyboardState.IsKeyDown(Keys.Down) ? 1 : 0)
+        );
+
+        // entityPosition += NormalizeSafe(inputMovement) * speed;
+        playerPhysicsController.ApplyVelocity(NormalizeSafe(inputMovement), speed * 16);
+    }
+
+    static Vector2 NormalizeSafe(Vector2 pos)
+    {
+        // this is to prevent NaN values
+        if (pos == Vector2.Zero) return Vector2.Zero;
+        pos.Normalize();
+        return pos;
+    }
+
+    private void OnDamaged(Fixture other)
+    {
+        if (IsDead) return;
+
+        // damage
+        if (other.Body?.Tag is EntityData data)
+        {
+            PlayerHealth -= data.AttackDamage;
+            System.Diagnostics.Debug.WriteLine(entityHealth);
+            hitFlashTimer = HitFlashDuration;
+            blinkTimer = 0f;
+            if (Damaged != null) Damaged();
+        }
+    }
+
+    public bool TryAttack(Vector2 worldPixels)
+    {
+        if (IsDead || !playerAttackController.TryAttack(playerPhysicsController.ColliderCenterPixels, worldPixels)) return false;
+
+        slashAngle = playerAttackController.AimAngle;
+        slashDirection = playerAttackController.AimDirection;
+
+        if (slashSprite != null)
+        {
+            slashSprite.Effect = slashDirection.X < 0f
+                ? SpriteEffects.FlipVertically
+                : SpriteEffects.None;
+
+            isSlashPlaying = true;
+            slashSprite.SetAnimation("slash");
+        }
+
+        return true;
+    }
+
+    public void OnAttack(Fixture other, Vector2 attackDirection)
+    {
+        Body? enemyBody = other.Body;
+        if (enemyBody is null)
+            return;
+
+        Enemy? target = FindEnemyByBody(enemyBody);
+        if (target is null)
+            return;
+
+        target.TakeDamage(entityDamage);
+        target.enemyPhysicsController.Push(attackDirection, 300f);
+        if (Attacked != null) Attacked();
+    }
+
+    private Enemy? FindEnemyByBody(Body body)
+    {
+        for (int i = 0; i < worldEntities.Count; i++)
+        {
+            if (worldEntities[i] is Enemy enemy && enemy.enemyPhysicsController.Body == body)
+                return enemy;
+        }
+
+        return null;
     }
 
     public void RebuildPhysics(World newWorld)
@@ -190,11 +266,24 @@ public class Player : Entity
         isSlashPlaying = false;
     }
 
+    public override void Draw(SpriteBatch spriteBatch)
+    {
+        float entityFeetY = entityPosition.Y + animatedSprite.TextureRegion.Height;
+        animatedSprite.Depth = DepthHelper.GetYSortDepth(entityFeetY);
+        animatedSprite.Color = GetDrawColor();
+        spriteBatch.Draw(
+            animatedSprite,
+            entityPosition
+        );
+
+        DrawSlash(spriteBatch, animatedSprite.Depth);
+    }
+
     private void UpdateAnimation()
     {
         if (IsDead)
         {
-            if (animatedSprite.CurrentAnimation != "death") animatedSprite.SetAnimation("death");
+            if (animatedSprite.CurrentAnimation != "death") StartDeathAnimation();
             return;
         }
         bool isMoving = inputMovement.LengthSquared() > 0;
@@ -203,12 +292,9 @@ public class Player : Entity
         animatedSprite.Effect = dir.X < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
         string action = isMoving ? "walk" : "idle";
-        string facing = dir.Y switch
-        {
-            > 0 => "back",
-            < 0 => "front",
-            _ => "side"
-        };
+        string facing = "side";
+        if (dir.Y > 0) facing = "back";
+        if (dir.Y < 0) facing = "front";
 
         string nextAnimation = $"{action}_{facing}";
         if (currentAnimation != nextAnimation)
@@ -218,80 +304,17 @@ public class Player : Entity
         }
     }
 
-    private void CheckKeyboardInput()
+    // plays the death animation one time and waits for it to end
+    private void StartDeathAnimation()
     {
-        float speed = entitySpeed;
-
-        if (inputMovement.LengthSquared() > 0) prevMovement = inputMovement;
-        inputMovement = new Vector2(
-            (keyboardState.IsKeyDown(Keys.A) || keyboardState.IsKeyDown(Keys.Left) ? -1 : 0) +
-            (keyboardState.IsKeyDown(Keys.D) || keyboardState.IsKeyDown(Keys.Right) ? 1 : 0),
-            (keyboardState.IsKeyDown(Keys.W) || keyboardState.IsKeyDown(Keys.Up) ? -1 : 0) +
-            (keyboardState.IsKeyDown(Keys.S) || keyboardState.IsKeyDown(Keys.Down) ? 1 : 0)
-        );
-
-        // entityPosition += NormalizeSafe(inputMovement) * speed;
-        playerPhysicsController.ApplyVelocity(NormalizeSafe(inputMovement), speed * 16);
+        IAnimationController controller = animatedSprite.SetAnimation("death");
+        controller.IsLooping = false;
+        controller.OnAnimationEvent += OnDeathAnimationEvent;
     }
 
-    private void OnDamaged(Fixture other)
+    private void OnDeathAnimationEvent(IAnimationController sender, AnimationEventTrigger trigger)
     {
-        // damage
-        if (other.Body?.Tag is EntityData data)
-        {
-            PlayerHealth -= data.AttackDamage;
-            System.Diagnostics.Debug.WriteLine(entityHealth);
-            hitFlashTimer = HitFlashDuration;
-            blinkTimer = 0f;
-            Damaged?.Invoke();
-        }
-    }
-
-    public bool TryAttack(Vector2 worldPixels)
-    {
-        if (IsDead || !playerAttackController.TryAttack(playerPhysicsController.ColliderCenterPixels, worldPixels)) return false;
-
-        slashAngle = playerAttackController.AimAngle;
-        slashDirection = playerAttackController.AimDirection;
-
-        if (slashSprite != null)
-        {
-            slashSprite.Effect = slashDirection.X < 0f
-                ? SpriteEffects.FlipVertically
-                : SpriteEffects.None;
-
-            isSlashPlaying = true;
-        }
-
-        slashSprite.SetAnimation("slash");
-
-        return true;
-    }
-
-    public void OnAttack(Fixture other, Vector2 attackDirection)
-    {
-        Body? enemyBody = other.Body;
-        if (enemyBody is null)
-            return;
-
-        Enemy? target = FindEnemyByBody(enemyBody);
-        if (target is null)
-            return;
-
-        target.TakeDamage(entityDamage);
-        target.enemyPhysicsController.Push(attackDirection, 300f);
-        Attacked?.Invoke();
-    }
-
-    private Enemy? FindEnemyByBody(Body body)
-    {
-        for (int i = 0; i < worldEntities.Count; i++)
-        {
-            if (worldEntities[i] is Enemy enemy && enemy.enemyPhysicsController.Body == body)
-                return enemy;
-        }
-
-        return null;
+        if (trigger == AnimationEventTrigger.AnimationCompleted) DeathAnimationFinished = true;
     }
 
     private Color GetDrawColor()
@@ -322,13 +345,5 @@ public class Player : Entity
         Vector2 slashPos = playerPhysicsController.ColliderCenterPixels + slashDirection * SlashOffsetPixels;
         slashSprite.Depth = slashLayerDepth;
         spriteBatch.Draw(slashSprite, slashPos, slashAngle, Vector2.One);
-    }
-
-    static Vector2 NormalizeSafe(Vector2 pos)
-    {
-        // this is to prevent NaN values
-        if (pos == Vector2.Zero) return Vector2.Zero;
-        pos.Normalize();
-        return pos;
     }
 }

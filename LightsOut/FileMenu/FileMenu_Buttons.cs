@@ -73,9 +73,13 @@ public class MenuButton
             _arrow = MenuUI.AddText(_root, ">", ArrowX, 0);
         }
 
-        // "delegate { }" = run this when clicked, we don't need the click info
-        _root.Click += delegate { Press(); };
+        _root.Click += OnClick; // Gum calls OnClick when the mouse clicks the button
         layer.Children.Add(_root);
+    }
+
+    private void OnClick(object sender, EventArgs e)
+    {
+        Press();
     }
 
     private void CenterTheLabel(int width)
@@ -99,7 +103,7 @@ public class MenuButton
     public void Press()
     {
         PlayBlip();
-        _onClick?.Invoke();
+        if (_onClick != null) _onClick();
     }
 
     // runs every frame, returns true if the mouse is on the button

@@ -9,13 +9,13 @@ public sealed partial class FileMenu_Screen
     private void OnTyped(object sender, TextInputEventArgs e)
     {
         char letter = e.Character < ' ' ? '\0' : e.Character;
-        _current?.Typed(letter);
+        if (_current != null) _current.Typed(letter);
     }
 
     // ---------------- showing dialogs
     private void ShowDialog(Dialog dialog)
     {
-        _current?.Hide();
+        if (_current != null) _current.Hide();
         _current = dialog;
         dialog.Open();
     }
@@ -35,7 +35,8 @@ public sealed partial class FileMenu_Screen
                 AskPopup("Are you sure you want to quit?", "");
                 break;
             case MenuPage.NoSaves:
-                _message.Set("Load Game", "No save data found");
+                if (SaveStorage.HasDied(GameSession.SaveName)) _message.Set("You just died in that run.", "Create a new run.");
+                else _message.Set("Load Game", "No save data found");
                 ShowDialog(_message);
                 break;
             default:
@@ -70,24 +71,25 @@ public sealed partial class FileMenu_Screen
     private void ConfirmPopup()
     {
         CloseMenu();
-        OnConfirm?.Invoke();
+        if (OnConfirm != null) OnConfirm();
     }
 
     // ---------------- load / create
-    // Load: the save file and its save state are read.
-    // New Game: the file is kept but its save state is replaced (asks first if there is progress to lose)
+    // an existing save is picked and kept as it is (from Load Game or New Game)
+    // only a run where the player died can start over
     private void LoadSave(string name)
     {
         _chosenSave = SaveStorage.Load(name);
 
-        if (Page != MenuPage.NewGameSaves) ShowLoading("Loading save file");
-        else if (_chosenSave.Progress == null) StartOver();
-        else AskStartOver();
+        if (SaveStorage.HasDied(name)) AskNewGame();
+        else if (_chosenSave.Progress == null) StartOver(); // nothing saved yet
+        else ShowLoading("Loading save file");
     }
 
-    private void AskStartOver()
+    // the player died on this file: ask before making a new run
+    private void AskNewGame()
     {
-        _confirm.Set("Start over on " + _chosenSave.Name + "?", "Its saved progress is replaced.", "Yes, start over", StartOver, ShowSavePicker);
+        _confirm.Set("You died here.", "Create a new game?", "Yes", StartOver, ShowSavePicker);
         ShowDialog(_confirm);
     }
 
@@ -126,7 +128,7 @@ public sealed partial class FileMenu_Screen
     {
         _renameTo = newName;
         string finalName = SaveStorage.FreeName(newName); // a taken name becomes Name(2)
-        _confirm.Set("Rename " + _nameToEdit + "?", "New name : " + finalName, "Yes, rename", RenameSave, ShowRename);
+        _confirm.Set("Rename " + _nameToEdit + "?", "New name : " + finalName, "Yes", RenameSave, ShowRename);
         ShowDialog(_confirm);
     }
 
@@ -146,7 +148,7 @@ public sealed partial class FileMenu_Screen
     private void AskDelete(string name)
     {
         _nameToDelete = name;
-        _confirm.Set("Delete " + name + "?", "This cannot be undone.", "Yes, delete", DeleteSave, ShowSavePicker);
+        _confirm.Set("Delete " + name + "?", "This cannot be undone.", "Yes", DeleteSave, ShowSavePicker);
         ShowDialog(_confirm);
     }
 
@@ -164,13 +166,13 @@ public sealed partial class FileMenu_Screen
         GameSession.Difficulty = save.Difficulty;
         GameSession.Progress = save.Progress;
         CloseMenu();
-        OnNewGame?.Invoke();
+        if (OnNewGame != null) OnNewGame();
     }
 
     private void LeaveToMainMenu()
     {
         CloseMenu();
-        OnBackToMainMenu?.Invoke();
+        if (OnBackToMainMenu != null) OnBackToMainMenu();
     }
 
     private void CloseMenu()

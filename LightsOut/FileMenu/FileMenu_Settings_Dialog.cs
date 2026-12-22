@@ -56,7 +56,7 @@ public class OptionsDialog : Dialog
 
     private void GoBack()
     {
-        Back?.Invoke();
+        if (Back != null) Back();
     }
 
     // handles the events of one slider
@@ -108,7 +108,7 @@ public class OptionsDialog : Dialog
 
     public override void Typed(char letter)
     {
-        if (letter == '\b') Back?.Invoke();
+        if (letter == '\b') if (Back != null) Back();
     }
 
     protected override bool Side(int direction)

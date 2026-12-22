@@ -23,7 +23,6 @@ public class EntranceScreen
     private ColoredRectangleRuntime _loadingBar;
 
     private EntranceTitle _title;
-    private SkipButton _skipButton;
 
     private GraphicsDevice _device;
     private Action _whenFinished;
@@ -43,7 +42,6 @@ public class EntranceScreen
         }
 
         _title.Reset();
-        _skipButton.Reset();
 
         if (!_isShown)
         {
@@ -87,8 +85,7 @@ public class EntranceScreen
         float endTime = _title.GetEndTime();
         _loadingBar.Width = BarWidth * Math.Min(_time / endTime, 1f);
 
-        bool skipped = _skipButton.WasPressed();
-        if (_time >= endTime || skipped)
+        if (_time >= endTime)
         {
             Finish();
         }
@@ -102,7 +99,6 @@ public class EntranceScreen
         _box = MenuUI.Box(0, 0, DesignWidth, DesignHeight);
         _title = new EntranceTitle(_box, DesignWidth);
         _loadingBar = MenuUI.AddRect(_box, BarX, BarY, 0, 2, EntranceTitle.FlameColor);
-        _skipButton = new SkipButton();
     }
 
     private void Finish()

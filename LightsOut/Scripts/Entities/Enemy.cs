@@ -18,18 +18,18 @@ public class Enemy : Entity
     private Vector2 inputMovement;
     private Vector2 prevMovement;
 
-    public bool IsStunned => stunTimer > 0f;
+    public bool IsStunned { get { return stunTimer > 0f; } }
     public bool IsDead { get; private set; }
     private float stunTimer;
     private float hitFlashTimer;
     private bool destroyed;
     private int worldLevel;
 
-    public Vector2 Position { get => entityPosition; set => entityPosition = value; }
-    public Vector2 InputMovement { get => inputMovement; set => inputMovement = value; }
+    public Vector2 Position { get { return entityPosition; } set { entityPosition = value; } }
+    public Vector2 InputMovement { get { return inputMovement; } set { inputMovement = value; } }
     public Entity Target { get; set; }
     public StateMachine StateMachine { get; set; }
-    public AnimatedSprite AnimatedSprite { get => animatedSprite; }
+    public AnimatedSprite AnimatedSprite { get { return animatedSprite; } }
 
     public EnemyPhysicsController enemyPhysicsController;
 
@@ -133,12 +133,9 @@ public class Enemy : Entity
         animatedSprite.Effect = dir.X < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
         string action = isMoving ? "walk" : "idle";
-        string facing = dir.Y switch
-        {
-            > 0.5f => "back",
-            < -0.5f => "front",
-            _ => "side"
-        };
+        string facing = "side";
+        if (dir.Y > 0.5f) facing = "back";
+        if (dir.Y < -0.5f) facing = "front";
 
         string nextAnimation = $"{action}_{facing}";
         if (currentAnimation != nextAnimation)
@@ -150,24 +147,24 @@ public class Enemy : Entity
 
     public IEnemyState CreateAttackState()
     {
-        return entityData.AttackType switch
-        {
-            AttackType.Jump => new JumpAttackState(),
-            _ => new AttackState()
-        };
+        if (entityData.AttackType == AttackType.Jump) return new JumpAttackState();
+        return new AttackState();
     }
 
     public void TakeDamage(float amount, float stunDuration = 0.25f)
     {
+        if (IsDead) return; // the kill reward is given only once
+
         StateMachine.ChangeState(new IdleState());
         entityHealth -= amount;
         stunTimer = MathF.Max(stunTimer, stunDuration);
         hitFlashTimer = 0.1f;
 
-        if (entityHealth == 0) { // is dead
+        if (entityHealth <= 0)
+        { // is dead
             IsDead = true;
             enemyPhysicsController.Body.Enabled = false;
-            IsKilled?.Invoke();
+            if (IsKilled != null) IsKilled();
         }
     }
 
@@ -190,6 +187,13 @@ public class Enemy : Entity
     }
 }
 
+public interface IEnemyState
+{
+    public void Enter(Enemy enemy);
+    public void Update(Enemy enemy, GameTime gameTime);
+    public void Exit(Enemy enemy);
+}
+
 public class IdleState : IEnemyState
 {
     public void Enter(Enemy enemy)
@@ -210,7 +214,7 @@ public class IdleState : IEnemyState
 
 public class ChaseState : IEnemyState
 {
-    public void Enter(Enemy enemy) {}
+    public void Enter(Enemy enemy) { }
 
     public void Update(Enemy enemy, GameTime gameTime)
     {
@@ -237,7 +241,7 @@ public class ChaseState : IEnemyState
         enemy.InputMovement = enemy.FollowTarget(gameTime);
     }
 
-    public void Exit(Enemy enemy) {}
+    public void Exit(Enemy enemy) { }
 }
 
 public class AttackState : IEnemyState
@@ -313,7 +317,8 @@ public class AttackState : IEnemyState
         }
     }
 
-    public void Exit(Enemy enemy) {
+    public void Exit(Enemy enemy)
+    {
         if (activeController != null)
         {
             activeController.OnAnimationEvent -= OnAttackAnimationEvent;
@@ -338,7 +343,7 @@ public class JumpAttackState : IEnemyState
     private Vector2 jumpDirection;
     private IAnimationController activeController;
 
-    public bool isAttacking => jumpPhase == JumpPhase.Jumping;
+    public bool isAttacking { get { return jumpPhase == JumpPhase.Jumping; } }
 
     public void Enter(Enemy enemy)
     {
@@ -437,11 +442,4 @@ public class JumpAttackState : IEnemyState
         enemy.InputMovement = Vector2.Zero;
         enemy = null;
     }
-}
-
-public interface IEnemyState
-{
-    public void Enter(Enemy enemy);
-    public void Update(Enemy enemy, GameTime gameTime);
-    public void Exit(Enemy enemy);
 }

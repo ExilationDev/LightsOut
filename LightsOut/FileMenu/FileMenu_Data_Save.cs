@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using LightsOut.Scripts.Entities;
@@ -29,12 +28,20 @@ public static class GameSession
     public static bool MusicEnabled { get; set; } = true;
     public static bool VfxEnabled { get; set; } = true;
 
+    // game over: the save file stays, but its save state is removed
+    public static void ClearState()
+    {
+        Progress = null;
+        Capture = null;
+        if (SaveName != "") SaveStorage.ClearState(SaveName, Seed, Difficulty);
+    }
+
     // writes the current save file again (same name, seed and difficulty + the progress of the run)
     public static void SaveNow()
     {
         if (SaveName == "") return;
 
-        Progress = Capture?.Invoke() ?? Progress;
+        if (Capture != null) Progress = Capture();
         SaveStorage.Save(SaveName, Seed, Difficulty, Progress);
     }
 }
@@ -48,12 +55,15 @@ public class GameProgress
 {
     public int Level { get; set; } = 1;   // the portal moves you up a level, so this is the portal progress
     public EntityProgress Player { get; set; }
+    public int PlayerLevel { get; set; }          // player's level, XP and max HP
+    public float PlayerXP { get; set; }
+    public float PlayerMaxHealth { get; set; }    // 0 = old save without it
     public List<EntityProgress> Enemies { get; set; } = new();
     public List<EntityProgress> Chests { get; set; } = new();
 }
 
 // what the save picker shows under the list
-public record SaveInfo(int Seed, Difficulty Difficulty, DateTime Saved, int? Level); // Level null = no save state
+public record SaveInfo(int Seed, Difficulty Difficulty, DateTime Saved, int? Level, bool Died); // Level null = no save state
 
 // Two different things:
 //   SAVE FILE  = the named .json file (name, seed, difficulty)
@@ -87,6 +97,7 @@ public static class SaveStorage
         public int Seed { get; set; }
         public Difficulty Difficulty { get; set; } = Difficulty.Normal;
         public GameProgress Progress { get; set; }
+        public bool Died { get; set; }   // true = the player died in this run
     }
 
     // ------------------------------------------------------------ public
@@ -96,10 +107,21 @@ public static class SaveStorage
         CreateFolder();
         if (!Directory.Exists(Root)) return Array.Empty<string>();
 
-        return Directory.GetFiles(Root, SearchPattern)
-            .OrderByDescending(File.GetLastWriteTime)
-            .Select(Path.GetFileNameWithoutExtension)
-            .ToArray();
+        string[] files = Directory.GetFiles(Root, SearchPattern);
+        Array.Sort(files, CompareNewestFirst);
+
+        string[] names = new string[files.Length];
+        for (int i = 0; i < files.Length; i++)
+        {
+            names[i] = Path.GetFileNameWithoutExtension(files[i]);
+        }
+        return names;
+    }
+
+    // used for sorting: the file saved last goes first
+    private static int CompareNewestFirst(string first, string second)
+    {
+        return File.GetLastWriteTime(second).CompareTo(File.GetLastWriteTime(first));
     }
 
     // makes a new save file with a fresh save state, adds a number if the name is taken
@@ -117,7 +139,7 @@ public static class SaveStorage
         SaveData file = Load(name);
         GameProgress freshState = new GameProgress();
         WriteFile(name, file.Seed, file.Difficulty, freshState);
-        return file with { Progress = freshState };
+        return new SaveData(name, file.Seed, file.Difficulty, freshState);
     }
 
     // reads a save, defaults if the file is bad
@@ -131,21 +153,29 @@ public static class SaveStorage
     public static SaveInfo GetInfo(string name)
     {
         SaveData data = Load(name);
-        return new SaveInfo(data.Seed, data.Difficulty, File.GetLastWriteTime(FilePath(name)), data.Progress?.Level);
+        DateTime saved = File.GetLastWriteTime(FilePath(name));
+
+        int? level = null; // stays null if there is no save state
+        if (data.Progress != null) level = data.Progress.Level;
+
+        return new SaveInfo(data.Seed, data.Difficulty, saved, level, HasDied(name));
     }
 
     // renames a save file. A taken name becomes Name(2). Returns the name that was used
     public static string Rename(string oldName, string newName)
     {
         string finalName = FreeName(newName);
-        Quietly(() => File.Move(FilePath(oldName), FilePath(finalName)));
+        // file errors are ignored, no crash
+        try { File.Move(FilePath(oldName), FilePath(finalName)); }
+        catch (Exception) { }
+
         return finalName;
     }
 
     // the name box rule: letters and numbers only, space becomes _, backspace erases
     public static string TypeInto(string name, char letter)
     {
-        if (letter == '\b') return name[..Math.Max(0, name.Length - 1)];
+        if (letter == '\b') return name.Substring(0, Math.Max(0, name.Length - 1));
         if (name.Length >= MaxNameLength || letter >= 128) return name;
 
         if (char.IsLetterOrDigit(letter)) return name + letter;
@@ -156,22 +186,35 @@ public static class SaveStorage
     // no progress given = keep the one already in the file
     public static void Save(string name, int seed, Difficulty difficulty, GameProgress progress = null)
     {
-        WriteFile(name, seed, difficulty, progress ?? ReadFile(name).Progress);
+        SaveFile old = ReadFile(name);
+        bool died = false;
+
+        if (progress == null)
+        {
+            progress = old.Progress;
+            died = old.Died;
+        }
+        WriteFile(name, seed, difficulty, progress, died);
+    }
+
+    // writes the file without any save state
+    public static void ClearState(string name, int seed, Difficulty difficulty)
+    {
+        WriteFile(name, seed, difficulty, null, true);
+    }
+
+    public static bool HasDied(string name)
+    {
+        return name != "" && ReadFile(name).Died;
     }
 
     public static void Delete(string name)
     {
-        Quietly(() => File.Delete(FilePath(name)));
-    }
-
-    // ------------------------------------------------------------ private
-    // file errors are ignored, no crash
-    private static void Quietly(Action action)
-    {
-        try { action(); }
+        try { File.Delete(FilePath(name)); }
         catch (Exception) { }
     }
 
+    // ------------------------------------------------------------ private
     private static string FilePath(string name)
     {
         return Path.Combine(Root, name + FileExtension);
@@ -179,15 +222,17 @@ public static class SaveStorage
 
     private static void CreateFolder()
     {
-        Quietly(() => Directory.CreateDirectory(Root));
+        try { Directory.CreateDirectory(Root); }
+        catch (Exception) { }
     }
 
-    private static void WriteFile(string name, int seed, Difficulty difficulty, GameProgress progress)
+    private static void WriteFile(string name, int seed, Difficulty difficulty, GameProgress progress, bool died = false)
     {
         CreateFolder();
-        SaveFile file = new SaveFile { Seed = seed, Difficulty = difficulty, Progress = progress };
+        SaveFile file = new SaveFile { Seed = seed, Difficulty = difficulty, Progress = progress, Died = died };
 
-        Quietly(() => File.WriteAllText(FilePath(name), JsonSerializer.Serialize(file, Json)));
+        try { File.WriteAllText(FilePath(name), JsonSerializer.Serialize(file, Json)); }
+        catch (Exception) { }
     }
 
     private static SaveFile ReadFile(string name)
@@ -195,7 +240,9 @@ public static class SaveStorage
         try
         {
             string text = File.ReadAllText(FilePath(name));
-            return JsonSerializer.Deserialize<SaveFile>(text, Json) ?? new SaveFile();
+            SaveFile file = JsonSerializer.Deserialize<SaveFile>(text, Json);
+            if (file == null) return new SaveFile();
+            return file;
         }
         catch (Exception)
         {
