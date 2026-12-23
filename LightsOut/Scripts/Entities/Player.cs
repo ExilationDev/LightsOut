@@ -29,6 +29,9 @@ public class Player : Entity
     private float blinkTimer;
     private const float HitFlashDuration = 0.1f;
     private const float BlinkRateHz = 14f;
+    private const float dashCooldown = 3f;
+    private float dashTimer = dashCooldown;
+    private bool isDashing = true;
 
     private AnimatedSprite slashSprite;
     private bool isSlashPlaying;
@@ -136,6 +139,15 @@ public class Player : Entity
                 closestInteractable.Interact(this);
             }
         }
+        if (!isDashing)
+        {
+            dashTimer -= dt;
+            if (dashTimer < 0)
+            {
+                isDashing = true;
+                dashTimer = dashCooldown;
+            }
+        }
     }
 
     public override void PostPhysicsUpdate(GameTime gameTime)
@@ -158,6 +170,12 @@ public class Player : Entity
     private void CheckKeyboardInput()
     {
         float speed = entitySpeed;
+
+        if(keyboardState.WasKeyPressed(Keys.Space) && isDashing)
+        {
+            speed += 500;
+            isDashing = false;
+        }
 
         if (inputMovement.LengthSquared() > 0) prevMovement = inputMovement;
         inputMovement = new Vector2(
