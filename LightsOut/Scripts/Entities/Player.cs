@@ -10,6 +10,7 @@ using Microsoft.Xna.Framework.Input;
 using MonoGame.Extended.Animations;
 using MonoGame.Extended.Graphics;
 using MonoGame.Extended.Input;
+using MonoGame.Extended.Timers;
 using nkast.Aether.Physics2D.Dynamics;
 
 namespace LightsOut.Scripts.Entities;
@@ -31,7 +32,10 @@ public class Player : Entity
     private const float BlinkRateHz = 14f;
     private const float dashCooldown = 3f;
     private float dashTimer = dashCooldown;
-    private bool isDashing = true;
+    private float dashDuration = 0.2f;
+    private bool canDash = true;
+    private bool startDash = false;
+    
 
     private AnimatedSprite slashSprite;
     private bool isSlashPlaying;
@@ -139,17 +143,30 @@ public class Player : Entity
                 closestInteractable.Interact(this);
             }
         }
-        if (!isDashing)
+        if (!canDash)
         {
             dashTimer -= dt;
             if (dashTimer < 0)
             {
-                isDashing = true;
+                canDash = true;
                 dashTimer = dashCooldown;
             }
         }
-    }
+        if(startDash)
+        {
+            entitySpeed = 50f;
+            dashDuration -= dt;
+            if (dashDuration < 0)
+            {
+                entitySpeed = 10f;
+                dashDuration = 0.2f;
+                startDash = false;
+            }
+            
+        }
 
+    }
+   
     public override void PostPhysicsUpdate(GameTime gameTime)
     {
         entityPosition = playerPhysicsController.PixelPosition;
@@ -171,10 +188,10 @@ public class Player : Entity
     {
         float speed = entitySpeed;
 
-        if(keyboardState.WasKeyPressed(Keys.Space) && isDashing)
+        if(keyboardState.WasKeyPressed(Keys.Space) && canDash)
         {
-            speed += 500;
-            isDashing = false;
+            startDash = true;
+            canDash = false;
         }
 
         if (inputMovement.LengthSquared() > 0) prevMovement = inputMovement;
